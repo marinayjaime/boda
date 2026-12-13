@@ -9,6 +9,14 @@ Historial de todo lo que se ha ido haciendo en el proyecto, sesión a sesión. L
 
 Descartadas (2026-08-20, decisión explícita del usuario, no reabrir sin que lo pida): email de confirmación automático al invitado, cierre automático del formulario tras el 1 de mayo de 2027, botón de compartir por WhatsApp.
 
+## 2026-12-13 (8) (la foto nace de la nada, pintada; fuera el retrato dibujado)
+
+Jaime, al ver el retrato a pluma y aguada: "dios qué horror el dibujo de la foto. Es como que la secuencia tiene que pintar desde el principio, como la isla de Mallorca, que nace de la nada".
+
+- **Fuera el retrato dibujado** (trazos y aguada sacados automáticamente de la foto) y su generador `tools/retrato.py`. No se vuelve a convertir la foto en dibujo.
+- **El arranque parte del papel en blanco**: un pincel ancho va y viene y deja pintada **la foto real**, con borde irregular de aguada y su cerco de pigmento (`drawPhoto` en `film.js`). Al acabar, la cámara viaja sin corte del último brochazo al primer trazo de la costa y se abre al plano general. El arranque dura 6,8 s; la cabecera, 38,8 s (≈4,9 MB), en bucle.
+- En la web, al entrar solo se ven los nombres y el papel; en cuanto la foto empieza a pintarse entran el menú, la fecha y el botón.
+
 ## 2026-12-13 (7) (la foto se dibuja a mano y la cámara viaja hasta la isla; ermita y finca, fijas)
 
 Jaime rectifica lo anterior: no quería que la foto se deshiciera con una transición, sino que se dibujara a mano y que la cámara fuera de su último trazo al primero de la isla. Y los dibujos de la ermita y la finca, fijos.

@@ -4,13 +4,13 @@ import {ArrowDown} from '@phosphor-icons/react';
 // Portada: a la izquierda los nombres y la fecha; a la derecha, la película del trayecto en un panel sin marco
 // (codigo/trayecto-portals con ?panel=1&intro=1; `sh build.sh` allí regenera public/video/cabecera*), en bucle y sin
 // controles. En móvil, nombres arriba y la película debajo.
-// La película empieza con una foto de Marina y Jaime: la pluma la dibuja encima, llega la aguada y la cámara viaja,
-// sin corte, del último trazo del retrato al primer trazo de la isla. Todo eso va dentro del propio vídeo.
-// Al entrar solo se ven los nombres y la foto; cuando la pluma empieza a dibujar entran el menú, la fecha y el botón.
+// La película empieza en el papel en blanco: un pincel pinta una foto de Marina y Jaime, que nace de la nada como la
+// isla, y la cámara viaja, sin corte, del último brochazo al primer trazo de la costa. Todo eso va dentro del vídeo.
+// Al entrar solo se ven los nombres y el papel; en cuanto la foto empieza a pintarse entran el menú, la fecha y el botón.
 // Cualquier gesto lo adelanta. Sin movimiento no hay vídeo: se enseña la lámina terminada.
-const FILM={src:'./video/cabecera.mp4',first:'./video/cabecera-inicio.jpg',still:'./video/cabecera.jpg',size:1200};
-const HOLD=1500,OPEN=3000;      // lo que se sostiene la foto sola (la pluma empieza en el segundo 1,4) y lo que tarda en entrar lo demás
-const ALT="Una foto de Marina y Jaime que una pluma convierte en dibujo; después, Mallorca dibujada a pluma y acuarela: la Ermita de Portals, en Portals Nous, donde es la ceremonia, y una línea roja que cruza la isla hasta la Finca S'Olivaret, en Alaró, donde es la celebración.";
+const FILM={src:'./video/cabecera.mp4',still:'./video/cabecera.jpg',size:1200};
+const HOLD=1300,OPEN=3000;      // lo que tarda en entrar lo demás desde que arranca la película, y lo que dura esa entrada
+const ALT="Una foto de Marina y Jaime riéndose, pintada a brochazos sobre el papel; después, Mallorca dibujada a pluma y acuarela: la Ermita de Portals, en Portals Nous, donde es la ceremonia, y una línea roja que cruza la isla hasta la Finca S'Olivaret, en Alaró, donde es la celebración.";
 const ALT_STILL="Mallorca dibujada a pluma y acuarela: la Ermita de Portals, en Portals Nous, donde es la ceremonia, y una línea roja que cruza la isla hasta la Finca S'Olivaret, en Alaró, donde es la celebración.";
 
 export default function HeroExperience({motion}){
@@ -54,7 +54,7 @@ export default function HeroExperience({motion}){
   </div>
   <div className="cine-panel">
    {motion
-    ?<video ref={vid} className="cine-film" muted loop playsInline preload="auto" poster={stalled?FILM.still:FILM.first} width={FILM.size} height={FILM.size} aria-label={`Vídeo sin sonido, en bucle. ${ALT}`} disablePictureInPicture tabIndex={-1} onPlaying={()=>setRolling(true)}><source src={FILM.src} type="video/mp4"/></video>
+    ?<video ref={vid} className="cine-film" muted loop playsInline preload="auto" poster={stalled?FILM.still:undefined} width={FILM.size} height={FILM.size} aria-label={`Vídeo sin sonido, en bucle. ${ALT}`} disablePictureInPicture tabIndex={-1} onPlaying={()=>setRolling(true)}><source src={FILM.src} type="video/mp4"/></video>
     :<img className="cine-film" src={FILM.still} width={FILM.size} height={FILM.size} alt={ALT_STILL}/>}
   </div>
  </section>;

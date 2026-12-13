@@ -3,7 +3,7 @@ import { clamp, lerp, ss, TAU, rng, n2, hex, mix3, INK, PAPER, rgba, rough, arri
 import { T, IS_HERO, IS_PANEL, IS_INTRO, INTRO } from './time.js';
 // ?notext=1: sin rótulos, para sacar los recortes de la ermita y de la finca que van en la sección de los dos sitios
 const NOTEXT = new URLSearchParams(location.search).has('notext');
-import { CW, CH, PORTRAIT, W, H, P, F, EV, FV, PALMA, COMPASS, TRAIL, trailAt, headU, headTime, strokes, addStroke, schedule, buildSea, buildColor, SEA_SKIP, C } from './map.js';
+import { CW, CH, PORTRAIT, W, H, P, F, EV, FV, PALMA, COMPASS, TRAIL, trailAt, headU, headTime, strokes, addStroke, buildSea, buildColor, SEA_SKIP, C } from './map.js';
 import { ermita, finca } from './vignettes.js';
 
 const canvas = document.getElementById('c'); canvas.width = CW; canvas.height = CH;
@@ -53,33 +53,43 @@ function drawWashes(c, v, t, tb, zk) {
   c.restore();
 }
 
-// ---------- El retrato del arranque (solo en la cabecera de la web) ----------
-// La foto, sus trazos de pluma y su aguada salen de tools/retrato.py. Vive fuera de la página, a la izquierda de la
-// isla: en el plano general no se ve.
+// ---------- La foto del arranque (solo en la cabecera de la web) ----------
+// Nace de la nada, como la isla: sobre el papel en blanco, un pincel ancho va y viene y deja pintada la foto de Marina
+// y Jaime. Es una aguada: el borde de lo pintado lo decide un ruido (irregular, como el agua sobre el papel) y lleva su
+// cerco de pigmento. Vive fuera de la página, a la izquierda de la isla: en el plano general no se ve.
 const PV = { w: 620 }, ZP = .86 * 1080 / (620 * 802 / 642);
-let PHOTO = null, WASH = null;
+let BR = null;
 if (IS_INTRO) {
-  const img = async u => { const i = new Image(); i.src = u; await i.decode(); return i; };
-  const [ph, wa, js] = await Promise.all([img('./assets/retrato-foto.jpg'), img('./assets/retrato-aguada.png'), fetch('./assets/retrato-lineas.json').then(r => r.json())]);
-  PHOTO = ph; WASH = wa; PV.h = PV.w * js.aspect;
+  const im = new Image(); im.src = './assets/retrato-foto.jpg'; await im.decode();
+  PV.h = PV.w * im.height / im.width;
   PV.x = 1505 - 540 / .335 - 300 - PV.w; PV.y = P[1] - 110 - PV.h / 2; PV.cx = PV.x + PV.w / 2; PV.cy = PV.y + PV.h / 2;
-  const list = js.lines.map((l, i) => addStroke(l.map(p => [PV.x + p[0] * PV.w, PV.y + p[1] * PV.w]), { w: 1.55, wob: .4, over: 2, seed: 900 + i, freq: .03 }, 0, 0, { k: 'retrato' }));
-  schedule(list, INTRO.lines[0], INTRO.lines[1], 9);
+  const MS = 1.25, mw = Math.round(PV.w * MS), mh = Math.round(PV.h * MS), mk = (w, h) => { const cv = document.createElement('canvas'); cv.width = w; cv.height = h; return [cv, cv.getContext('2d', { willReadFrequently: true })]; };
+  const [cov, cx] = mk(mw, mh), [out, ox] = mk(mw, mh);
+  ox.drawImage(im, 0, 0, mw, mh); const photo = ox.getImageData(0, 0, mw, mh).data;
+  // el ruido que hace de agua: una mancha grande y un grano fino
+  const NZ = new Float32Array(mw * mh); for (let y = 0; y < mh; y++) for (let x = 0; x < mw; x++) NZ[y * mw + x] = (n2(x * .011, y * .011, 41) - .5) * .62 + (n2(x * .045, y * .045, 42) - .5) * .3 + (n2(x * .19, y * .19, 43) - .5) * .12;
+  // el recorrido del pincel: seis pasadas en zigzag, algo inclinadas, de arriba abajo
+  const N = 6, bw = 196, m = bw / 2 + 18, sp = (PV.h - 2 * m) / (N - 1), path = [];
+  for (let i = 0; i < N; i++) { const y = m + sp * i, l = [m, y + 20], r = [PV.w - m, y - 20], go = i % 2 ? [r, l] : [l, r]; for (let k = 0; k <= 14; k++) { const u = k / 14; path.push([lerp(go[0][0], go[1][0], u), lerp(go[0][1], go[1][1], u) + Math.sin(u * 5 + i * 2.1) * 9]); } }
+  const S = [0]; for (let i = 1; i < path.length; i++) S.push(S[i - 1] + Math.hypot(path[i][0] - path[i - 1][0], path[i][1] - path[i - 1][1]));
+  BR = { cov, cx, out, ox, mw, mh, MS, photo, NZ, path, S, L: S[S.length - 1], bw, img: ox.createImageData(mw, mh) };
 }
-function drawPortrait(c, t, z) {
-  const a = 1 - ss(seg(t, ...INTRO.fade));
-  c.save(); c.globalCompositeOperation = 'multiply';
-  if (a > 0) {
-    c.globalAlpha = a; c.shadowColor = 'rgba(70,54,24,.42)'; c.shadowBlur = 30 * z; c.shadowOffsetY = 14 * z;
-    c.fillStyle = '#fff'; c.fillRect(PV.x, PV.y, PV.w, PV.h); c.shadowColor = 'transparent';
-    c.drawImage(PHOTO, PV.x, PV.y, PV.w, PV.h); c.globalAlpha = 1;
+function drawPhoto(c, t) {
+  const p = seg(t, ...INTRO.paint); if (p <= 0) return;
+  const { cov, cx, out, ox, mw, mh, MS, photo, NZ, path, S, L, bw, img } = BR, end = L * (.12 * p + .88 * ss(p)) * 1.001;
+  cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, mw, mh); cx.filter = `blur(${Math.round(15 * MS)}px)`; cx.lineCap = 'round'; cx.lineJoin = 'round'; cx.strokeStyle = '#000'; cx.lineWidth = bw * MS;
+  cx.beginPath(); cx.moveTo(path[0][0] * MS, path[0][1] * MS);
+  for (let i = 1; i < path.length; i++) { if (S[i] <= end) { cx.lineTo(path[i][0] * MS, path[i][1] * MS); continue; } const k = (end - S[i - 1]) / (S[i] - S[i - 1]); cx.lineTo(lerp(path[i - 1][0], path[i][0], k) * MS, lerp(path[i - 1][1], path[i][1], k) * MS); break; }
+  cx.stroke(); cx.filter = 'none';
+  const cv = cx.getImageData(0, 0, mw, mh).data, d = img.data;
+  for (let i = 0, n = mw * mh; i < n; i++) {
+    const f = cv[i * 4 + 3] / 255 + NZ[i], a = f <= .44 ? 0 : f >= .52 ? 1 : (f - .44) / .08;
+    if (a <= 0) { d[i * 4 + 3] = 0; continue; }
+    const rim = f < .7 ? 1 - .3 * (1 - Math.abs(f - .56) / .14 > 0 ? 1 - Math.abs(f - .56) / .14 : 0) : 1;      // el cerco: donde el agua se paró
+    d[i * 4] = photo[i * 4] * rim; d[i * 4 + 1] = photo[i * 4 + 1] * rim; d[i * 4 + 2] = photo[i * 4 + 2] * rim; d[i * 4 + 3] = a * 255;
   }
-  const r = (t - INTRO.wash) * 560;
-  if (r > 0) {
-    if (r < 900) { c.beginPath(); for (let i = 0; i <= 56; i++) { const an = i / 56 * TAU, rr = r * (1 + (n2(Math.cos(an) * 2.4 + 15, Math.sin(an) * 2.4 + 3, 7) - .5) * .7); const x = PV.cx - 60 + Math.cos(an) * rr, y = PV.cy - 40 + Math.sin(an) * rr; i ? c.lineTo(x, y) : c.moveTo(x, y); } c.closePath(); c.clip(); }
-    c.drawImage(WASH, PV.x, PV.y, PV.w, PV.h);
-  }
-  c.restore();
+  ox.putImageData(img, 0, 0);
+  c.save(); c.globalCompositeOperation = 'multiply'; c.imageSmoothingQuality = 'high'; c.drawImage(out, PV.x, PV.y, PV.w, PV.h); c.restore();
 }
 
 // ---------- Corazón y línea roja ----------
@@ -159,7 +169,7 @@ function frame(c, t) {
   const co = Math.cos(rot), si = Math.sin(rot);
   c.setTransform(z * co, z * si, -z * si, z * co, CW / 2 - z * (co * cam.cx - si * cam.cy), CH / 2 - z * (si * cam.cx + co * cam.cy));
   const hw = CW / 2 / z + 40, hh = CH / 2 / z + 40, vr = [cam.cx - hw, cam.cy - hh, cam.cx + hw, cam.cy + hh];
-  if (IS_INTRO && PV.x + PV.w + 60 > vr[0]) drawPortrait(c, t, z);
+  if (IS_INTRO && PV.x + PV.w + 60 > vr[0]) drawPhoto(c, t);
   // aguadas de las viñetas (llegan desde un punto, con borde irregular)
   drawWashes(c, ERM, t, T.ermBloom, zk); drawWashes(c, FIN, t, T.finBloom, zk);
   // tinta
