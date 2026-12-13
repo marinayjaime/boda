@@ -1,5 +1,5 @@
 import {useEffect,useRef,useState} from 'react';
-import {ArrowDown,ArrowUpRight} from '@phosphor-icons/react';
+import {ArrowDown} from '@phosphor-icons/react';
 
 // Portada: a la izquierda los nombres y la fecha; a la derecha, la película del trayecto en un panel sin marco
 // (codigo/trayecto-portals con ?panel=1; `sh build.sh` allí regenera public/video/cabecera.*), en bucle y sin
@@ -47,7 +47,7 @@ export default function HeroExperience({motion}){
    <h1 id="hero-title">Marina <em>&</em> Jaime</h1>
    <p className="cine-date">Sábado, 3 de julio de 2027</p>
    <p className="cine-place">Mallorca</p>
-   <div className="cine-actions"><a href="#confirmar" className="button">Confirmar asistencia <ArrowUpRight size={18}/></a><a href="#detalles" className="text-link">Ver los detalles <ArrowDown size={16}/></a></div>
+   <div className="cine-actions"><a href="#confirmar" className="button">Confirmar asistencia</a><a href="#detalles" className="text-link">Ver los detalles <ArrowDown size={16}/></a></div>
   </div>
   <div className="cine-panel">
    {motion

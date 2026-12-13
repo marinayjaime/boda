@@ -17,6 +17,7 @@ Jaime, tras ver la película ocupando toda la cabecera: "me gustaba como estaba 
 - Versión propia de la película para esto (`?panel=1` en `codigo/trayecto-portals`, 1200×1200, ≈4,5 MB): composición vertical, sin la fecha ni "Mallorca" dibujadas (ya están en HTML, al lado), sin flecha del norte y con un fundido final a papel para que el bucle no dé un salto. `sh build.sh` la deja en `public/video/cabecera.mp4` y `.jpg`. Se retiran de la web `trayecto*.mp4`.
 - **Se mantiene la foto que se abre al entrar** (la tapa de la invitación); la película empieza justo al abrirse, así que siempre se ve desde el principio (antes, con la portada de la isla sola, a Jaime "solo le hacía la línea roja").
 - El menú vuelve a decir "M&J": los nombres completos están otra vez en la portada.
+- Retoques posteriores, pedidos por Jaime el mismo día: debajo de la fecha solo "Mallorca" (antes "Mallorca · Portals Nous · Alaró"), y el botón "Confirmar asistencia" de la portada va sin flecha y con el texto centrado.
 
 ## 2026-12-13 (4) (la película como cabecera, con una foto que se abre)
 
