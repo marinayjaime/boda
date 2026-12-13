@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "trayecto-portals/index.html"
+        ],
+        "createdAt": "2026-12-13T16:36:53.820Z",
+        "reason": "agente: no es una interfaz, es la página que renderiza el vídeo; el papel crema #f5eede es un invariante del estilo Urban Sketch · Pen & Wash elegido para la película"
+      }
+    ]
+  }
+}

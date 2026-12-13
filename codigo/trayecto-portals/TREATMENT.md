@@ -1,0 +1,45 @@
+# De Portals a Alaró — tratamiento
+
+**Para qué.** Vídeo de la sección «Cómo llegar» de la web de la boda de Marina y Jaime (sábado, 3 de julio de 2027). Cuenta, sin sonido y de una sola vez, los dos escenarios del día y el camino entre ellos: la ceremonia en la Ermita de Portals, junto al mar, y la celebración en la Finca S'Olivaret, en Alaró. Los horarios no salen en el vídeo (decisión de los novios tras ver la primera versión): están en el texto de la web.
+
+**Estilo.** Urban Sketch · Pen & Wash: una sola tinta sepia, papel crema, primero la línea y después la aguada. El texto va compuesto en Jost, la sans de la web (los novios descartaron la letra manuscrita de la primera versión): poco, pequeño y pegado a la página.
+
+**Formato.** 32 s, 24 fps, sin audio. Horizontal 1920×1080 y vertical 1080×1920 (la web sirve 1280×720 y 720×1280).
+
+## La idea
+
+Una única página de cuaderno. La pluma dibuja Mallorca; la cámara se lanza a Portals y allí, sobre su punto exacto de la costa, la pluma dibuja la ermita de verdad, como en los mapas de invitación de boda: el edificio a línea fina, el nombre en versales espaciadas y la dirección debajo. Después una línea roja a trazos —el único rojo de la página— sale del pie de la ermita, va recta hasta Alaró y termina en un corazón; la cámara vuelve a lanzarse y la pluma dibuja la finca con el mismo tratamiento. Al final la cámara se aleja y queda la página entera, que es también el póster. Sin flechas, sin cruces, sin horarios.
+
+## Reglas de esta película
+
+- **Una página, una cámara.** No hay cortes ni fundidos: todo son viajes de cámara sobre el mismo dibujo.
+- **La línea primero.** El color no aparece hasta que el dibujo de la ermita está terminado (8,4 s). Llega como una mancha que crece desde un punto, con borde irregular.
+- **El color sigue al relato.** Florece en la ermita, avanza por detrás de la línea roja como una estela y florece otra vez en la finca. El resto de la isla solo se pinta cuando la cámara se aleja.
+- **Un solo rojo.** La línea del autobús y el corazón de la llegada. Nada más.
+- **Dos zooms bruscos, iguales.** Un pequeño retroceso, medio segundo de zoom con desenfoque de movimiento real, y un aterrizaje con rebote. El de Portals y el de Alaró son el mismo gesto: así se entiende que son los dos sitios del día.
+- **Los dos dibujos, del natural.** La ermita se dibuja desde la foto de tres cuartos (el muro largo de marès con sus seis contrafuertes, el anexo con la puerta ojival, la espadaña pequeña, los pinos y el murete de piedra seca). La finca, desde la vista aérea (las casas escalonadas, el pabellón, el salón grande con su cristalera, la piscina, los olivos y el pinar detrás).
+- **Papel a la vista.** Nada se pinta de borde a borde; los márgenes y el interior de la isla dejan ver el papel.
+
+## Guion
+
+| Tiempo | Qué pasa | Texto |
+|---|---|---|
+| 0,0 – 4,4 | Página en blanco. La pluma sale de Portals, da la vuelta a la costa y se cierra otra vez en Portals. Sierra de Tramuntana, rayas de mar, veleros, el norte. | «SÁBADO, 3 DE JULIO DE 2027» · «Mallorca» |
+| 4,4 – 5,0 | Zoom brusco a Portals. | |
+| 5,0 – 8,5 | La pluma dibuja la ermita en su sitio: volúmenes, contrafuertes, tejas, huecos, murete, pinos. | |
+| 8,5 – 12,9 | Llega el color. Rótulo. Se sostiene. | «ERMITA DE PORTALS» · «La ceremonia · Carrer Oratori, 1 · Portals Nous» |
+| 12,9 – 14,4 | La cámara se aleja a plano medio. Se dibuja Palma. | «Palma» |
+| 14,4 – 19,0 | La línea roja sale del pie de la ermita y cruza el llano hacia la sierra; la cámara la sigue con retraso; el color llega detrás; árboles, pueblos y montes se dibujan a su paso. Termina en un corazón. | |
+| 18,9 – 19,5 | Zoom brusco a la finca. | |
+| 19,4 – 22,8 | La pluma dibuja S'Olivaret: casas, pabellón, salón, piscina, mesas, olivos, pinar. | |
+| 22,8 – 27,4 | Llega el color. Rótulo. Se sostiene. | «FINCA S'OLIVARET» · «La celebración · Ctra. Alaró – Orient, km 3 · Alaró» |
+| 27,4 – 32,0 | La cámara se aleja hasta la página entera; el color termina de llegar a toda la isla. | |
+
+## Decisiones
+
+- **La línea es recta, no la carretera.** Es un apunte de cuaderno, no un navegador: lo que importa es de dónde a dónde y a qué hora.
+- **Termina en Alaró.** La vuelta a Palma al acabar la fiesta se explica en el texto de la sección; meterla aquí alargaría el vídeo y emborronaría el mensaje.
+- **Sin sonido ni voz.** En la web se reproduce en silencio.
+- **Letra.** Jost, la misma sans de la web: versales espaciadas para la fecha y los nombres de los sitios, caja baja para el título y las direcciones.
+- **Cambios tras la primera versión** (pedidos por los novios): tipografía sans serif; fuera las flechas, la cruz de Portals, los horarios (17:00, 18:15, 18:45 – 19:00), el rótulo final «Portals Nous · 17:00» y «Marina & Jaime»; la ermita, dibujada sobre su punto y con más zoom.
+- **Costa.** Natural Earth 1:10m, proyectada a 39,6° N; los dos puntos están en su sitio real (ermita 39,5326 N 2,5739 E; finca 39,7355 N 2,8030 E).

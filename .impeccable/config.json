@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-13T15:29:04.740Z",
+        "reason": "Decisión de diseño registrada en codigo/AGENTS.md (Decisiones de Jaime): dirección Atlas de luz, papel, tonos claros y oliva; anterior a esta sesión"
+      }
+    ]
+  }
+}

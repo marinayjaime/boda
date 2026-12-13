@@ -1,0 +1,5 @@
+# Renders intermedios y vídeos a tamaño completo: se regeneran con `sh build.sh`.
+# Las versiones que usa la web están en ../public/video/.
+out/
+de-portals-a-alaro.mp4
+de-portals-a-alaro-vertical.mp4

@@ -1,0 +1,20 @@
+De Portals a Alaró — créditos y materiales de terceros
+
+DATOS
+- Línea de costa de Mallorca y Cabrera: Natural Earth, «Land» 1:10m (naturalearthdata.com).
+  Dominio público. Archivos: data/mallorca_ne.json, data/cabrera_ne.json.
+
+TIPOGRAFÍA (SIL Open Font License 1.1; el texto de la licencia va junto a la fuente)
+- Jost (Regular y Medium), la misma sans de la web — © 2020 The Jost Project Authors. fonts/OFL-Jost.txt
+
+CÓDIGO
+- engine.js: motor de dibujo a pluma y aguada del estilo «Urban Sketch · Pen & Wash»
+  de la biblioteca Lemo-Opuscar (github.com/lemomo-ai/lemo-opuscar), copiado y adaptado
+  para esta película. Su licencia es la de esa biblioteca.
+
+REFERENCIAS
+- Los dibujos de la Ermita de Portals y de la Finca S'Olivaret están trazados a mano en
+  código (vignettes.js) a partir de fotografías de referencia aportadas por los novios.
+  Las fotografías no forman parte de la película ni de esta carpeta.
+
+Sin música, sin voz y sin imágenes generadas.

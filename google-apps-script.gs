@@ -49,7 +49,9 @@ function doPost(e) {
   sheet.appendRow([
     new Date(),
     p['Nombre'] || '',
-    p['Email'] || '',
+    // Tercera columna: nombre del acompañante. La web ya no pide el correo (13-12-2026) y envía
+    // el acompañante también como 'Email', para que la versión ya publicada de este script lo siga guardando.
+    p['Acompañante'] || p['Email'] || '',
     p['Asistencia'] || '',
     p['Transporte'] || '',
     p['Alergias'] || '',
@@ -69,7 +71,7 @@ function getOrCreateSheet_() {
     sheet.appendRow([
       'Fecha de envío',
       'Nombre',
-      'Email',
+      'Acompañante',
       'Asistencia',
       'Transporte',
       'Alergias',

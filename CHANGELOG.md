@@ -5,10 +5,26 @@ Historial de todo lo que se ha ido haciendo en el proyecto, sesión a sesión. L
 ## Ideas propuestas, aún sin implementar
 
 - Revisión de accesibilidad (contraste, navegación por teclado en menú y FAQ).
-- **Rehacer el vídeo del trayecto** saliendo de la Ermita de Portals (Portals Nous) hacia la finca. Recorrido: Ermita de Portals → Alaró → vuelta a Palma. Jaime pidió esperar ("aún no hagas el montaje"). Ver entrada del 2026-12-13.
 - Otras ideas de "sorprender a los invitados" propuestas el 2026-08-26 y aún no elegidas: playlist colaborativa de Spotify, quiz/trivia sobre la pareja, easter egg en el sello de lacre, álbum de fotos colaborativo (QR), recomendaciones locales en Mallorca, itinerario del fin de semana, mensaje/animación de agradecimiento al confirmar en el RSVP.
 
 Descartadas (2026-08-20, decisión explícita del usuario, no reabrir sin que lo pida): email de confirmación automático al invitado, cierre automático del formulario tras el 1 de mayo de 2027, botón de compartir por WhatsApp.
+
+## 2026-12-13 (2) (vídeo nuevo del trayecto y nueve ajustes de la web)
+
+Hecho en local y compilado, sin commit ni push hasta que Jaime vea el vídeo y dé el visto bueno.
+
+- **Vídeo nuevo del trayecto** (`codigo/trayecto-portals/`, hecho con la skill lemo-opuscar, estilo Urban Sketch · Pen & Wash): 32 s, sin sonido. La pluma dibuja Mallorca; zoom brusco a Portals y, sobre su punto de la costa, se dibuja la **Ermita de Portals** (del natural, desde la foto que pasó Jaime) con su rótulo ("La ceremonia · Carrer Oratori, 1 · Portals Nous"); una línea roja a trazos sale de la ermita y va recta hasta Alaró; zoom brusco y se dibuja la **Finca S'Olivaret** (desde la vista aérea) con su rótulo; página entera. `sh build.sh` en esa carpeta lo regenera todo, incluidas las versiones web de `public/video/` (1280×720 y 720×1280). Costa: Natural Earth (dominio público). Ver `TREATMENT.md` y `CREDITS` allí.
+  - Segunda versión, tras verla Jaime y Marina ("me gusta la primera versión", con cambios): **tipografía sans serif** (Jost, la de la web) en vez de letra manuscrita; **fuera** las flechas, la cruz de Portals, los horarios (17:00, 18:15, 18:45 – 19:00), el rótulo final "Portals Nous · 17:00" y "Marina & Jaime"; la ermita dibujada donde estaba la cruz y con más zoom.
+- **El vídeo va dentro de "Un sí junto al mar. Una fiesta en la sierra."** (entre el título y las pestañas de los dos escenarios), con la línea del autobús debajo. **Eliminada la sección "Y después, ponemos rumbo a la fiesta."** (con sus dos mapas incrustados de Google; los enlaces "Cómo llegar" siguen en cada escenario) y su entrada "Cómo llegar" del menú. `BusJourney.jsx` vuelve a usarse; marco y botón adaptados al papel crema.
+- **Eliminado el pie de página entero** (fotos, "Marina & Jaime", "Volver al inicio", franja final). La web acaba en las preguntas frecuentes. Las dos fotos del pie siguen en `public/assets/` sin usarse.
+- **Formulario sin correo electrónico.** Nuevo: "¿Vienes con acompañante?" (Sí / No; obligatorio solo si asiste) y, si dice que sí, se abre despacio debajo "Nombre y apellidos de tu acompañante" (obligatorio). **Ojo con la hoja de cálculo**: el Apps Script publicado solo guarda los parámetros que conoce, así que el nombre del acompañante se envía también como `Email` y cae en la **tercera columna** (la que antes era el correo). Conviene renombrar a mano esa cabecera a "Acompañante". `google-apps-script.gs` del repo ya lo refleja, pero no hace falta volver a publicarlo.
+- **Fuera el botón de pausar animaciones** de la cabecera. Se sigue respetando "reducir movimiento" del sistema.
+- **Portada**: la fecha ("3 de julio de 2027") pasa a ser grande, en serif, abajo a la izquierda (centrada bajo la foto en móvil, donde antes solo salía a 8 px). Fuera "Una fecha. Todo por celebrar."; a la derecha queda "Sábado · 17:00 h / Portals Nous · Alaró".
+- **Títulos de sección más contenidos y en una sola línea** en escritorio (una o dos en móvil): "Un sí junto al mar. Una fiesta en la sierra.", "Despertar en Mallorca.", "Y después, ponemos rumbo a la fiesta.", "¿Te vienes?", "Preguntas frecuentes.". Comprobado de 360 a 1920 px.
+- **"Tiempo previsto"** deja de ser una sección grande y pasa a ser una franja compacta (título pequeño + los cuatro datos en fila, 2×2 en móvil).
+- **Booking**: "Ver más alojamientos en Mallorca" abre la búsqueda del **2 al 4 de julio de 2027** (antes 3–4). Comprobado: Booking muestra "vie, 2 jul — dom, 4 jul".
+- Arreglos de paso: desbordamiento horizontal de 10 px en tableta (foto del formulario) y menú móvil alineado a la derecha tras quitar el botón de pausa.
+- **Pendiente**: Jaime pidió "cambiar las respuestas de las FAQ" pero aún no ha dado los textos nuevos.
 
 ## 2026-12-13 (ceremonia en la Ermita de Portals, fuera la galería, contador de canciones, favicon)
 

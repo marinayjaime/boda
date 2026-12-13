@@ -14,10 +14,6 @@
       "href": "#alojamiento"
     },
     {
-      "label": "Cómo llegar",
-      "href": "#como-llegar"
-    },
-    {
       "label": "FAQ",
       "href": "#faq"
     },
@@ -184,7 +180,7 @@
     }
   ],
   "googleCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Boda+de+Marina+%26+Jaime&dates=20270703T150000Z/20270703T210000Z&details=%C2%A1Nos+casamos%21+Ceremonia+en+la+Ermita+de+Portals+%28Portals+Nous%2C+Calvi%C3%A0%29.+Celebraci%C3%B3n+en+Carretera+Alar%C3%B3-Orient%2C+Km+3%2C+Alar%C3%B3.&location=Ermita+de+Portals+Nous%2C+Carrer+Oratori%2C+1%2C+07181+Portals+Nous%2C+Illes+Balears&sf=true&output=xml",
-  "booking": "https://www.booking.com/searchresults.es.html?ss=Mallorca&checkin=2027-07-03&checkout=2027-07-04&group_adults=2&no_rooms=1&group_children=0",
+  "booking": "https://www.booking.com/searchresults.es.html?ss=Mallorca&checkin=2027-07-02&checkout=2027-07-04&group_adults=2&no_rooms=1&group_children=0",
   "stayIntro": "Alaró es un pueblo pequeño, así que si venís de fuera os recomendamos reservar con tiempo. Aquí van algunas opciones a poca distancia de la boda:",
   "locationIntro": "La boda tiene dos escenarios: la ceremonia en la Ermita de Portals, junto al mar, y la celebración en pleno corazón de la Serra de Tramuntana, entre Alaró y Orient.",
   "rsvpIntro": "Nos haría mucha ilusión contar contigo. Rellena el formulario para que podamos organizarlo todo con cariño.",

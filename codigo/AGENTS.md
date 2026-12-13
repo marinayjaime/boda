@@ -7,6 +7,7 @@
 - Historial completo de cambios y decisiones: `CHANGELOG.md` en la raíz del repo.
 - Las instrucciones de abajo sobre "no publicar", "modo demo" y "Sites" son del prototipo y ya no aplican.
 - 13 de diciembre de 2026: ceremonia en la Ermita de Portals (Portals Nous), ya no en Palma. Sin galería de fotos (las 13 fotos apartadas están en `reference/fotos-historia/`), sin vídeo del trayecto hasta rehacerlo, y `reference/inventario-contenidos.json` / `assets-originales.json` se actualizan a la vez que `src/content.json` y los favicons cuando el cambio es intencionado. Lo de abajo sobre "14 fotos", Palma o el coche ya no aplica.
+- 13 de diciembre de 2026 (2): vuelve el vídeo del trayecto (dibujo a pluma y acuarela, `trayecto-portals/`, `sh build.sh`), ahora dentro de la sección de los dos escenarios; ya no hay sección "Cómo llegar" ni pie de página. En el vídeo: tipografía sans (Jost), sin letra manuscrita, sin flechas, sin horarios y sin los nombres de los novios. Decisiones de Jaime: títulos de sección contenidos y en una sola línea siempre que se pueda, fecha de la boda bien visible en la portada, "Tiempo previsto" como franja pequeña, sin botón de pausar animaciones, formulario sin correo y con acompañante (su nombre viaja en el parámetro `Email` hacia la hoja; ver CHANGELOG).
 
 # Prototype Instructions
 

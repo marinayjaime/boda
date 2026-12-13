@@ -23,7 +23,7 @@ export default function HeroExperience({motion}){
    <div className="invitation-topline"><span>MALLORCA, ESPAÑA</span><span>SÁBADO · 03.07.2027</span></div>
    <h1 id="hero-title" className="invitation-title">Marina <em>&</em> Jaime</h1>
    <div className="invitation-window"><img src="./assets/story-05.jpg" alt="Marina y Jaime en su primera fotografía juntos" fetchPriority="high"/><div className="invitation-arrival"><p className="eyebrow">El siguiente capítulo</p><p>Nos casamos.</p><a href="#confirmar" className="button">Confirmar asistencia <ArrowUpRight size={18}/></a></div></div>
-   <div className="invitation-opening"><span>Una fecha.<br/>Todo por celebrar.</span><button onClick={enter} className="invitation-open">Abrir nuestra invitación <ArrowDown size={20}/></button><span>Portals Nous · Alaró<br/>3 de julio de 2027</span></div>
+   <div className="invitation-opening"><p className="invitation-date">3 de julio <br/><em>de 2027</em></p><button onClick={enter} className="invitation-open">Abrir nuestra invitación <ArrowDown size={20}/></button><span>Sábado · 17:00 h<br/>Portals Nous · Alaró</span></div>
   </div>
  </section>;
 }
