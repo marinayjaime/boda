@@ -114,3 +114,14 @@ input,textarea{caret-color:#59694d}
 .venue-chapter .route-video-wrap{margin:0 0 30px;padding:0}
 .venue-chapter .travel-note{margin:0 0 64px;max-width:none}
 @media(max-width:560px){.venue-chapter .route-video-wrap{margin-inline:calc(var(--pad)*-1)}.venue-chapter .travel-note{margin-bottom:44px}}
+
+/* Los dos sitios, solo en mapa (13-12-2026): sin pestañas ni fotos */
+.venue-maps{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.venue-map{min-width:0}
+.venue-map iframe{display:block;width:100%;aspect-ratio:4/3;border:1px solid rgba(39,40,25,.14);background:#ebe6d9;filter:saturate(.82)}
+.venue-map-caption{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding-top:22px}
+.venue-map-caption h3{font-size:clamp(24px,2.1vw,30px);line-height:1.15;margin:10px 0 6px}
+.venue-map-caption address{font-style:normal;font-size:14px;line-height:1.5;opacity:.72;max-width:34ch}
+.venue-map-caption .text-link{flex-shrink:0;white-space:nowrap}
+@media(max-width:850px){.venue-maps{grid-template-columns:1fr;gap:44px}}
+@media(max-width:560px){.venue-map iframe{aspect-ratio:1/1}.venue-map-caption{flex-direction:column;align-items:flex-start;gap:14px;padding-top:18px}}

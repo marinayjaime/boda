@@ -162,7 +162,7 @@
       "link": "https://www.google.com/maps/dir/?api=1&destination=Ermita+de+Portals+Nous%2C+Carrer+Oratori%2C+1%2C+07181+Portals+Nous%2C+Illes+Balears",
       "map": {
         "title": "Mapa de la ceremonia: Ermita de Portals, Portals Nous (Calvià)",
-        "src": "https://www.google.com/maps?q=Ermita+de+Portals+Nous%2C+Carrer+Oratori%2C+1%2C+07181+Portals+Nous%2C+Illes+Balears&output=embed",
+        "src": "https://www.google.com/maps?q=Ermita+de+Portals+Nous%2C+Carrer+Oratori%2C+1%2C+07181+Portals+Nous%2C+Illes+Balears&hl=es&z=15&output=embed",
         "loading": "lazy",
         "referrerpolicy": "no-referrer-when-downgrade"
       }
@@ -173,7 +173,7 @@
       "link": "https://www.google.com/maps/dir/?api=1&destination=Carretera+Alar%C3%B3-Orient%2C+Km+3%2C+07340+Alar%C3%B3%2C+Illes+Balears",
       "map": {
         "title": "Mapa de la celebración: Carretera Alaró-Orient, Km 3, Alaró, Mallorca",
-        "src": "https://www.google.com/maps?q=Carretera+Alar%C3%B3-Orient%2C+Km+3%2C+07340+Alar%C3%B3%2C+Illes+Balears&output=embed",
+        "src": "https://www.google.com/maps?q=Hotel+Rural+S%27Olivaret+%26+Spa%2C+Carretera+Alar%C3%B3-Orient%2C+Km+3%2C+07340+Alar%C3%B3&hl=es&z=14&output=embed",
         "loading": "lazy",
         "referrerpolicy": "no-referrer-when-downgrade"
       }
