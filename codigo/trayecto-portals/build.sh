@@ -33,4 +33,12 @@ mkdir -p "$WEB"
 node core/render/video.mjs "$P" --fps 24 --workers 5 --q 'panel=1' --size 1200x1200 --out "$P/out/cabecera.mp4"
 ffmpeg -nostdin -y -loglevel error -i "$P/out/cabecera.mp4" -vf "fade=t=out:st=31.25:d=0.7:color=0xF5EEDE,scale=$CS" $ENC -crf 28 "$WEB/cabecera.mp4"
 ffmpeg -nostdin -y -loglevel error -ss 31.0 -i "$P/out/cabecera.mp4" -frames:v 1 -update 1 -q:v 3 "$WEB/cabecera.jpg"
+
+# 5. los dos sitios (sección «Un sí junto al mar…»): la ermita y la finca dibujándose, sin rótulos, cada una en su recorte 4:3
+node core/render/video.mjs "$P" --fps 24 --workers 5 --q 'panel=1&notext=1' --size 1200x1200 --out "$P/out/sitios.mp4"
+ffmpeg -nostdin -y -loglevel error -ss 5.0 -t 7.7 -i "$P/out/sitios.mp4" -vf "crop=1200:900:0:60,fade=t=in:st=0:d=0.35:color=0xF5EEDE,fade=t=out:st=7.1:d=0.6:color=0xF5EEDE,scale=800:600:$CS" $ENC -crf 26 "$WEB/ermita.mp4"
+ffmpeg -nostdin -y -loglevel error -ss 19.45 -t 7.85 -i "$P/out/sitios.mp4" -vf "crop=1200:900:0:90,fade=t=in:st=0:d=0.35:color=0xF5EEDE,fade=t=out:st=7.25:d=0.6:color=0xF5EEDE,scale=800:600:$CS" $ENC -crf 26 "$WEB/finca.mp4"
+ffmpeg -nostdin -y -loglevel error -ss 12.4 -i "$P/out/sitios.mp4" -frames:v 1 -update 1 -vf "crop=1200:900:0:60,scale=800:600" -q:v 3 "$WEB/ermita.jpg"
+ffmpeg -nostdin -y -loglevel error -ss 27.0 -i "$P/out/sitios.mp4" -frames:v 1 -update 1 -vf "crop=1200:900:0:90,scale=800:600" -q:v 3 "$WEB/finca.jpg"
+
 echo "Hecho: $P/de-portals-a-alaro.mp4"

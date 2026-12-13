@@ -47,3 +47,5 @@ Una única página de cuaderno. La pluma dibuja Mallorca; la cámara se lanza a 
 ## En la web
 
 La película es la mitad derecha de la portada: un panel cuadrado sin marco, en bucle y sin controles, junto a los nombres y la fecha en HTML. Para eso hay un tercer encuadre, `?panel=1` (1200×1200): usa la composición vertical, no dibuja la fecha ni «Mallorca» ni la flecha del norte, y `build.sh` le añade un fundido final a papel para que el bucle no dé un salto (`../public/video/cabecera.mp4` y `.jpg`). El modo `?hero=1` (la isla sola, 9 s) se probó como portada y se retiró; el código sigue ahí.
+
+La sección de los dos sitios usa además dos recortes 4:3 sin rótulos (`?panel=1&notext=1`): la ermita (5,0–12,7 s) y la finca (19,45–27,3 s), cada uno con fundido de entrada y de salida a papel para el bucle (`../public/video/ermita.*` y `finca.*`).

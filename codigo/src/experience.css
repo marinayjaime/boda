@@ -144,9 +144,8 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--leaf)}
 .cine-copy h1{margin:0;font-family:var(--serif);font-size:min(14.3cqw,104px);line-height:1;letter-spacing:-.03em;white-space:nowrap;color:var(--ink)}
 .cine-date{margin:max(14px,4cqw) 0 0;font-size:clamp(18px,5.2cqw,34px);line-height:1.15;letter-spacing:-.015em;color:var(--ink)}
 .cine-place{margin:max(10px,2.2cqw) 0 0;font-size:clamp(10.5px,1.9cqw,13px);text-transform:uppercase;letter-spacing:.22em;color:var(--muted)}
-.cine-actions{display:flex;flex-direction:column;align-items:flex-start;gap:20px;margin-top:max(24px,6cqw)}
+.cine-actions{display:inline-flex;flex-direction:column;align-items:center;gap:12px;margin-top:max(24px,6cqw)}
 .cine-actions .button{margin-top:0}
-.cine-actions .text-link{display:inline-flex;align-items:center;gap:9px;font-size:13px}
 /* estrecho o vertical: nombres arriba, la película debajo */
 @media(max-width:850px),(max-aspect-ratio:1/1){
  .cine-hero{display:flex;flex-direction:column;align-items:center;height:auto;min-height:0;padding:clamp(18px,3.4svh,34px) 0 clamp(26px,4svh,44px);text-align:center}
@@ -155,48 +154,41 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--leaf)}
  .cine-date{margin-top:13px;font-size:min(5.2vw,30px)}
  .cine-place{margin-top:10px;font-size:min(2.75vw,13px)}
  .cine-panel{order:2;width:min(100vw,62svh);margin-top:4px}
- .cine-actions{order:3;align-items:center;gap:16px;margin-top:6px}
+ .cine-actions{order:3;gap:8px;margin-top:6px}
 }
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-/* mientras la tapa está puesta, la portada espera; al abrirse, entra */
+/* Al entrar: solo los nombres y, en el sitio de la película, una foto de los dos. A los dos segundos la foto se
+   deshace como una aguada (src/wash.js) y por sus huecos sale el primer trazo de la isla; entonces entra lo demás. */
 @keyframes cine-in{from{opacity:0;filter:blur(10px);transform:translateY(12px)}to{opacity:1;filter:blur(0);transform:none}}
-.cine-hero.is-covered h1,.cine-hero.is-covered .cine-date,.cine-hero.is-covered .cine-place,.cine-hero.is-covered .cine-actions{opacity:0}
-.cine-hero.is-revealing h1{animation:cine-in 1.5s cubic-bezier(.16,1,.3,1) .75s both}
-.cine-hero.is-revealing .cine-date{animation:cine-in 1.4s cubic-bezier(.16,1,.3,1) 1s both}
-.cine-hero.is-revealing .cine-place{animation:cine-in 1.4s cubic-bezier(.16,1,.3,1) 1.15s both}
-.cine-hero.is-revealing .cine-actions{animation:cine-in 1.4s cubic-bezier(.16,1,.3,1) 1.3s both}
-
-/* La tapa: una foto de los dos que se abre como la cubierta de una invitación y pasa junto a la cámara */
-html.is-intro{overflow:hidden}
-.cine-cover{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--paper);line-height:1.2;text-align:center;padding:24px;perspective:1500px;perspective-origin:50% 45%;overflow:hidden}
-.cine-card{width:min(78vw,calc(66svh*.75));aspect-ratio:3/4;transform-style:preserve-3d;opacity:0}
-.cine-leaf{position:relative;width:100%;height:100%;transform-style:preserve-3d;transform-origin:left center;box-shadow:0 1px 2px rgba(60,48,24,.18),0 30px 70px -20px rgba(60,48,24,.4)}
-.cine-leaf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;backface-visibility:hidden}
-.cine-leaf-back{position:absolute;inset:0;background:linear-gradient(to left,#e4d9be,#efe6d0 65%);transform:rotateY(180deg);backface-visibility:hidden}
-.cine-names{margin:clamp(20px,3.4svh,36px) 0 0;font-size:clamp(32px,5.2svh,56px);line-height:1;letter-spacing:-.03em;color:var(--ink);opacity:0}
-.cine-names em{font-style:normal;color:var(--leaf)}
-.cine-when{margin:13px 0 0;font-size:clamp(11px,1.5svh,13px);letter-spacing:.24em;text-transform:uppercase;color:var(--muted);opacity:0}
 @keyframes cine-rise{from{opacity:0;transform:translateY(18px) scale(.97);filter:blur(10px)}to{opacity:1;transform:none;filter:blur(0)}}
-@keyframes cine-breathe{to{transform:scale(1.035)}}
-@keyframes cine-leaf-open{to{transform:rotateY(-116deg)}}
-@keyframes cine-card-away{0%{transform:none;opacity:1}60%{opacity:1}100%{transform:translate3d(-34%,0,520px);opacity:0}}
-@keyframes cine-fade{to{opacity:0}}
-@keyframes cine-film-in{from{transform:scale(1.05);filter:blur(6px)}to{transform:none;filter:blur(0)}}
-.cine-cover.is-ready .cine-card{animation:cine-rise 1.2s cubic-bezier(.16,1,.3,1) both}
-.cine-cover.is-ready .cine-leaf img{animation:cine-breathe 4s ease-out .2s both}
-.cine-cover.is-ready .cine-names{animation:cine-rise 1.2s cubic-bezier(.16,1,.3,1) .4s both}
-.cine-cover.is-ready .cine-when{animation:cine-rise 1.2s cubic-bezier(.16,1,.3,1) .65s both}
-.cine-cover.is-opening{pointer-events:none;animation:cine-fade .75s ease .7s forwards}
-.cine-cover.is-opening .cine-card{opacity:1;animation:cine-card-away 1.45s cubic-bezier(.6,0,.25,1) forwards}
-.cine-cover.is-opening .cine-leaf{animation:cine-leaf-open 1.45s cubic-bezier(.6,0,.25,1) forwards}
-.cine-cover.is-opening .cine-names,.cine-cover.is-opening .cine-when{opacity:1;animation:cine-fade .4s ease forwards}
+@keyframes cine-flat-out{to{opacity:0;filter:blur(16px)}}
+@keyframes cine-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+html.is-intro{overflow:hidden}
+.nav{transition:opacity 1.2s ease .7s}
+html.is-intro .nav{opacity:0;pointer-events:none;transition:none}
+main>.cine-hero~*{transition:opacity 1s ease 1s}
+html.is-intro main>.cine-hero~*{opacity:0;transition:none}
+.cine-panel{position:relative}
+.cine-photo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:multiply;opacity:0}
+.cine-photo.is-ready{animation:cine-rise 1.3s cubic-bezier(.16,1,.3,1) both}
+.cine-photo.is-flat{inset:auto;object-fit:cover;mix-blend-mode:normal;box-shadow:0 26px 60px -22px rgba(60,48,24,.45)}
+.cine-hero.is-revealing .cine-photo.is-flat{opacity:1;animation:cine-flat-out 1.8s ease forwards}
+.cine-hero.is-covered h1{animation:cine-in 1.5s cubic-bezier(.16,1,.3,1) .35s both}
+.cine-hero.is-covered .cine-date,.cine-hero.is-covered .cine-place,.cine-hero.is-covered .cine-actions{opacity:0}
+.cine-hero.is-revealing .cine-date{animation:cine-in 1.4s cubic-bezier(.16,1,.3,1) 1s both}
+.cine-hero.is-revealing .cine-place{animation:cine-in 1.4s cubic-bezier(.16,1,.3,1) 1.2s both}
+.cine-hero.is-revealing .cine-actions{animation:cine-in 1.4s cubic-bezier(.16,1,.3,1) 1.45s both}
+/* la flecha que invita a bajar, bajo el botón */
+.cine-scroll{display:grid;place-items:center;width:44px;height:44px;color:var(--ink);opacity:.7;transition:opacity .25s;animation:cine-bob 2.4s ease-in-out infinite}
+.cine-scroll:hover,.cine-scroll:focus-visible{opacity:1}
+@media(prefers-reduced-motion:reduce){.cine-scroll{animation:none}}
 
-.cine-hero.is-revealing .cine-film{animation:cine-film-in 1.6s cubic-bezier(.16,1,.3,1) .5s both}
-
-/* Los dos sitios: dos mapas pequeños, redondeados, con su pie */
-.venue-maps{display:flex;justify-content:center;flex-wrap:wrap;gap:44px clamp(36px,7vw,110px)}
-.venue-map{width:min(100%,290px);text-align:center}
-.venue-map iframe{display:block;width:100%;aspect-ratio:5/4;border:1px solid var(--hair);border-radius:22px;background:#ebe3cf;filter:saturate(.8)}
-.venue-map .eyebrow{display:block;margin-top:20px}
+/* Los dos sitios: cada uno con su dibujo de la película, sin marco, y su pie */
+.venue-maps{display:flex;justify-content:center;flex-wrap:wrap;gap:48px clamp(32px,6vw,96px)}
+.venue-map{width:min(100%,400px);text-align:center}
+.venue-clip{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;pointer-events:none;background:var(--paper);
+ -webkit-mask-image:linear-gradient(to bottom,transparent,#000 8%,#000 90%,transparent),linear-gradient(to right,transparent,#000 6%,#000 94%,transparent);-webkit-mask-composite:source-in;
+ mask-image:linear-gradient(to bottom,transparent,#000 8%,#000 90%,transparent),linear-gradient(to right,transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}
+.venue-map .eyebrow{display:block;margin-top:10px}
 .venue-map h3{font-size:23px;line-height:1.15;margin:8px 0 5px}
 .venue-map address{font-style:normal;font-size:13px;line-height:1.5;color:var(--muted);max-width:26ch;margin:0 auto 12px}

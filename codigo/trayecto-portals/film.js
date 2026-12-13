@@ -1,6 +1,8 @@
 // De Portals a Alaró — la película. Una página, una cámara 2D, todo función del tiempo (determinista).
 import { clamp, lerp, ss, TAU, rng, n2, hex, mix3, INK, PAPER, rgba, rough, arrivalField, compositor, penStroke } from './engine.js';
 import { T, IS_HERO, IS_PANEL } from './time.js';
+// ?notext=1: sin rótulos, para sacar los recortes de la ermita y de la finca que van en la sección de los dos sitios
+const NOTEXT = new URLSearchParams(location.search).has('notext');
 import { CW, CH, PORTRAIT, W, H, P, F, EV, FV, PALMA, COMPASS, TRAIL, trailAt, headU, headTime, strokes, addStroke, buildSea, buildColor, SEA_SKIP, C } from './map.js';
 import { ermita, finca } from './vignettes.js';
 
@@ -139,7 +141,7 @@ function frame(c, t) {
     const a = ss(seg(t, T.heart[1] - .1, T.heart[1] + .3)); if (a > 0) { c.fillStyle = rgba(RED, .78 * a); c.fill(heartPath); }
     stroke(c, { st: heartSt, t0: T.heart[0], dur: T.heart[1] - T.heart[0], bb: [F[0] - 30, F[1] - 30, F[0] + 30, F[1] + 30], col: mix3(RED, INK, .25) }, t, zk, vr);
   }
-  if (!IS_HERO) for (const e of TX) { if (IS_PANEL && (e.id === 'date' || e.id === 'title' || e.id === 'n')) continue; drawText(c, e, t); }
+  if (!IS_HERO && !NOTEXT) for (const e of TX) { if (IS_PANEL && (e.id === 'date' || e.id === 'title' || e.id === 'n')) continue; drawText(c, e, t); }
   c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'source-over';
   return cam;
 }

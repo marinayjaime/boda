@@ -9,6 +9,15 @@ Historial de todo lo que se ha ido haciendo en el proyecto, sesión a sesión. L
 
 Descartadas (2026-08-20, decisión explícita del usuario, no reabrir sin que lo pida): email de confirmación automático al invitado, cierre automático del formulario tras el 1 de mayo de 2027, botón de compartir por WhatsApp.
 
+## 2026-12-13 (6) (la foto que se deshace en acuarela, los dibujos de cada sitio)
+
+Pedido por Jaime, en varios mensajes seguidos.
+
+- **Foto de entrada nueva** (`public/assets/portada-pareja.jpg`, la de los dos riéndose en blanco y negro, recortada a 4:5 desde la que envió por WhatsApp, 642×802). Ya no es una tapa que se aparta: está **en el sitio de la película** y al entrar solo se ven los nombres y la foto. A los ~2,3 s **se deshace como una aguada de acuarela** (manchas que se corren, cerco de pigmento, charcos que se secan; `src/wash.js`, un sombreador WebGL) y **por los huecos sale el primer trazo de la isla**: la película arranca con la rotura. Entonces entran el menú, la fecha y el botón. Cualquier gesto la adelanta; sin WebGL la foto se va con un fundido; sin movimiento no hay foto ni vídeo.
+- **Flecha de scroll** bajo el botón "Confirmar asistencia", donde estaba "Ver los detalles" (lleva a la cuenta atrás).
+- **"¿Te vienes?"**: fuera el rótulo "Antes del 1 de mayo de 2027" que tenía encima. (El plazo sigue en la pregunta frecuente "¿Hasta cuándo puedo confirmar mi asistencia?".)
+- **"Un sí junto al mar. Una fiesta en la sierra." sin mapas**: cada sitio lleva su fragmento de la película (la ermita dibujándose entre pinos; la finca entre olivos), sin rótulos, en bucle, sin controles y sin marco; debajo siguen el nombre, la dirección y "Cómo llegar". Son `public/video/ermita.mp4` y `finca.mp4` (800×600, ~8 s, 0,5 y 0,9 MB), que saca `sh build.sh` con `?panel=1&notext=1`. Los datos de los mapas siguen en `content.json` sin usarse.
+
 ## 2026-12-13 (5) (portada: nombres y fecha a la izquierda, la película a la derecha)
 
 Jaime, tras ver la película ocupando toda la cabecera: "me gustaba como estaba antes, la isla a la derecha con la animación y a la izquierda nuestro nombre y la fecha de la boda, no que ocupe todo el header el vídeo".
