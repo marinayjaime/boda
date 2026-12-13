@@ -46,4 +46,4 @@ Una única página de cuaderno. La pluma dibuja Mallorca; la cámara se lanza a 
 
 ## En la web
 
-La película entera es la cabecera de la web: a todo el ancho, en bucle y sin controles (horizontal a 1920×1080, vertical a 720×1280; `build.sh` las deja en `../public/video/`). El modo `?hero=1` (la isla sola, sin zooms ni rótulos, 9 s) se probó como portada y se retiró el mismo día; el código sigue ahí.
+La película es la mitad derecha de la portada: un panel cuadrado sin marco, en bucle y sin controles, junto a los nombres y la fecha en HTML. Para eso hay un tercer encuadre, `?panel=1` (1200×1200): usa la composición vertical, no dibuja la fecha ni «Mallorca» ni la flecha del norte, y `build.sh` le añade un fundido final a papel para que el bucle no dé un salto (`../public/video/cabecera.mp4` y `.jpg`). El modo `?hero=1` (la isla sola, 9 s) se probó como portada y se retiró; el código sigue ahí.

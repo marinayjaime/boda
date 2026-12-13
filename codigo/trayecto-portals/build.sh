@@ -26,11 +26,11 @@ node core/render/still.mjs "$P" 31.9 --size 1080x1920 --out "$P/out/poster-v"
 cp "$P/out/poster/t_31.9.jpg" "$P/poster.jpg"
 cp "$P/out/poster-v/t_31.9.jpg" "$P/poster-vertical.jpg"
 
-# 4. versiones para la web (codigo/public/video)
+# 4. versión para la web (codigo/public/video): la cabecera. Panel cuadrado, sin la fecha ni «Mallorca»
+#    (van en HTML, al lado), con un fundido final a papel para que el bucle no dé un salto.
 WEB="$P/../public/video"
 mkdir -p "$WEB"
-ffmpeg -nostdin -y -loglevel error -i "$P/out/horizontal.mp4" -vf "scale=$CS" $ENC -crf 25 "$WEB/trayecto.mp4"     # a 1920×1080: es la cabecera de la web
-ffmpeg -nostdin -y -loglevel error -i "$P/out/vertical.mp4" -vf "scale=720:1280:flags=lanczos:$CS" $ENC -crf 23 "$WEB/trayecto-vertical.mp4"
-ffmpeg -nostdin -y -loglevel error -i "$P/poster.jpg" -q:v 3 "$WEB/trayecto.jpg"
-ffmpeg -nostdin -y -loglevel error -i "$P/poster-vertical.jpg" -vf scale=720:1280:flags=lanczos -q:v 3 "$WEB/trayecto-vertical.jpg"
+node core/render/video.mjs "$P" --fps 24 --workers 5 --q 'panel=1' --size 1200x1200 --out "$P/out/cabecera.mp4"
+ffmpeg -nostdin -y -loglevel error -i "$P/out/cabecera.mp4" -vf "fade=t=out:st=31.25:d=0.7:color=0xF5EEDE,scale=$CS" $ENC -crf 28 "$WEB/cabecera.mp4"
+ffmpeg -nostdin -y -loglevel error -ss 31.0 -i "$P/out/cabecera.mp4" -frames:v 1 -update 1 -q:v 3 "$WEB/cabecera.jpg"
 echo "Hecho: $P/de-portals-a-alaro.mp4"

@@ -3,7 +3,7 @@
 import { rng, fbm, n2, hex, mix3, lerp, clamp, ellipse, spline, resample, rough, penStroke, wash, reserve, dab, TAU } from './engine.js';
 import { T } from './time.js';
 
-export const CW = innerWidth, CH = innerHeight, PORTRAIT = CH > CW;
+export const CW = innerWidth, CH = innerHeight, PORTRAIT = CH > CW || new URLSearchParams(location.search).has('panel');
 export const W = PORTRAIT ? 2880 : 5120, H = PORTRAIT ? 5120 : 2880;
 const S = PORTRAIT ? 25 : 26, KX = 85.77, KY = 110.95, LON0 = 2.351, LAT1 = 39.969;   // km por grado a 39,6° N
 const IW = (3.474 - LON0) * KX * S, IH = (LAT1 - 39.269) * KY * S;

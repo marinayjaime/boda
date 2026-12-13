@@ -9,6 +9,15 @@ Historial de todo lo que se ha ido haciendo en el proyecto, sesión a sesión. L
 
 Descartadas (2026-08-20, decisión explícita del usuario, no reabrir sin que lo pida): email de confirmación automático al invitado, cierre automático del formulario tras el 1 de mayo de 2027, botón de compartir por WhatsApp.
 
+## 2026-12-13 (5) (portada: nombres y fecha a la izquierda, la película a la derecha)
+
+Jaime, tras ver la película ocupando toda la cabecera: "me gustaba como estaba antes, la isla a la derecha con la animación y a la izquierda nuestro nombre y la fecha de la boda, no que ocupe todo el header el vídeo".
+
+- **Portada en dos mitades.** A la izquierda, "Marina & Jaime", la fecha, "Mallorca · Portals Nous · Alaró" y los botones "Confirmar asistencia" y "Ver los detalles". A la derecha, la **película entera del trayecto** (isla, zoom a la ermita, línea roja, zoom a la finca, isla completa) en un panel cuadrado **sin marco**, con los bordes difuminados sobre el papel, **en bucle y sin controles**. En móvil y pantallas verticales: nombres arriba, película debajo, botones al final.
+- Versión propia de la película para esto (`?panel=1` en `codigo/trayecto-portals`, 1200×1200, ≈4,5 MB): composición vertical, sin la fecha ni "Mallorca" dibujadas (ya están en HTML, al lado), sin flecha del norte y con un fundido final a papel para que el bucle no dé un salto. `sh build.sh` la deja en `public/video/cabecera.mp4` y `.jpg`. Se retiran de la web `trayecto*.mp4`.
+- **Se mantiene la foto que se abre al entrar** (la tapa de la invitación); la película empieza justo al abrirse, así que siempre se ve desde el principio (antes, con la portada de la isla sola, a Jaime "solo le hacía la línea roja").
+- El menú vuelve a decir "M&J": los nombres completos están otra vez en la portada.
+
 ## 2026-12-13 (4) (la película como cabecera, con una foto que se abre)
 
 Pedido por Jaime tras ver publicada la portada anterior ("me gusta", con cambios).

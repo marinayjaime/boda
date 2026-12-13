@@ -37,4 +37,6 @@ const HERO = {
   end: 9.0,
 };
 export const IS_HERO = new URLSearchParams(location.search).has('hero');
+// Cabecera de la web (?panel=1): la película entera en un panel cuadrado, con la composición vertical y sin la fecha ni «Mallorca» (van en HTML, al lado).
+export const IS_PANEL = new URLSearchParams(location.search).has('panel');
 export const T = IS_HERO ? HERO : FILM;

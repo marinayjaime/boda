@@ -1,6 +1,6 @@
 // De Portals a Alaró — la película. Una página, una cámara 2D, todo función del tiempo (determinista).
 import { clamp, lerp, ss, TAU, rng, n2, hex, mix3, INK, PAPER, rgba, rough, arrivalField, compositor, penStroke } from './engine.js';
-import { T, IS_HERO } from './time.js';
+import { T, IS_HERO, IS_PANEL } from './time.js';
 import { CW, CH, PORTRAIT, W, H, P, F, EV, FV, PALMA, COMPASS, TRAIL, trailAt, headU, headTime, strokes, addStroke, buildSea, buildColor, SEA_SKIP, C } from './map.js';
 import { ermita, finca } from './vignettes.js';
 
@@ -30,7 +30,7 @@ text('finca', "FINCA S'OLIVARET", FV.ox + 120, FV.oy + 197, 12.5, T.finName, { w
 text('finaddr', 'La celebración · Ctra. Alaró – Orient, km 3 · Alaró', FV.ox + 120, FV.oy + 210.5, 8, T.finAddr, { ls: .02, align: 'center', alpha: .8 });
 for (const e of [date, title]) SEA_SKIP.push([e.x - 60, e.y - e.size * 1.2, e.x + e.w + 60, e.y + e.size * .6]);
 buildSea();
-if (IS_HERO) for (let i = strokes.length - 1; i >= 0; i--) { const b = strokes[i].bb; if (b[0] > COMPASS[0] - 70 && b[2] < COMPASS[0] + 70 && b[1] > COMPASS[1] - 90 && b[3] < COMPASS[1] + 150) strokes.splice(i, 1); }   // en la portada, sin la flecha del norte: ese hueco es del título
+if (IS_HERO || IS_PANEL) for (let i = strokes.length - 1; i >= 0; i--) { const b = strokes[i].bb; if (b[0] > COMPASS[0] - 70 && b[2] < COMPASS[0] + 70 && b[1] > COMPASS[1] - 90 && b[3] < COMPASS[1] + 150) strokes.splice(i, 1); }   // en la portada, sin la flecha del norte: ese hueco es del título
 
 // ---------- Viñetas ----------
 const ERM = ermita(EV, T.erm[0], T.erm[1]), FIN = finca(FV, T.fin[0], T.fin[1]);
@@ -71,7 +71,7 @@ const comp = compositor(glc, { W, H, color: buildColor(), ink: new Uint8Array(4)
 // ---------- Cámara ----------
 const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2, eoq = x => 1 - Math.pow(1 - x, 4);
 function zl(a, b, e) { const z = Math.exp(lerp(Math.log(a.z), Math.log(b.z), e)); const k = Math.abs(a.z - b.z) < 1e-6 ? e : (1 / a.z - 1 / z) / (1 / a.z - 1 / b.z); return { cx: lerp(a.cx, b.cx, k), cy: lerp(a.cy, b.cy, k), z }; }
-const WIDE = PORTRAIT ? { cx: 1440, cy: 2560, z: .41 } : { cx: 2700, cy: 1440, z: .47 };
+const WIDE = IS_PANEL ? { cx: 1505, cy: 2525, z: .335 } : PORTRAIT ? { cx: 1440, cy: 2560, z: .41 } : { cx: 2700, cy: 1440, z: .47 };
 const ZE = PORTRAIT ? 4.0 : 4.6, ZF = PORTRAIT ? 4.0 : 4.2, ZM = PORTRAIT ? 1.35 : 1.1;
 const CE = { cx: EV.ox + (PORTRAIT ? 125 : 124), cy: EV.oy + (PORTRAIT ? 112 : 110), z: ZE };
 const CF = { cx: FV.ox + 120, cy: FV.oy + (PORTRAIT ? 104 : 107), z: ZF };
@@ -139,7 +139,7 @@ function frame(c, t) {
     const a = ss(seg(t, T.heart[1] - .1, T.heart[1] + .3)); if (a > 0) { c.fillStyle = rgba(RED, .78 * a); c.fill(heartPath); }
     stroke(c, { st: heartSt, t0: T.heart[0], dur: T.heart[1] - T.heart[0], bb: [F[0] - 30, F[1] - 30, F[0] + 30, F[1] + 30], col: mix3(RED, INK, .25) }, t, zk, vr);
   }
-  if (!IS_HERO) for (const e of TX) drawText(c, e, t);
+  if (!IS_HERO) for (const e of TX) { if (IS_PANEL && (e.id === 'date' || e.id === 'title' || e.id === 'n')) continue; drawText(c, e, t); }
   c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'source-over';
   return cam;
 }
