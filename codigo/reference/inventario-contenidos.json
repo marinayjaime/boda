@@ -144,7 +144,7 @@
     },
     {
       "question": "¿Habrá transporte?",
-      "answer": "Sí, organizaremos autobús que hace todo el trayecto: sale de la ceremonia en la Ermita de Portals hacia la finca en Alaró, y de vuelta al acabar la fiesta. Indícanoslo en el formulario de confirmación para saber cuántos autobuses necesitamos."
+      "answer": "Sí, organizaremos autobús que hace todo el trayecto: sale de la ceremonia en la Ermita de Portals hacia la finca en Alaró, y de vuelta a Palma al acabar la fiesta. Indícanoslo en el formulario de confirmación para saber cuántos autobuses necesitamos."
     },
     {
       "question": "¿Cuál es el código de vestimenta?",
@@ -188,5 +188,5 @@
   "stayIntro": "Alaró es un pueblo pequeño, así que si venís de fuera os recomendamos reservar con tiempo. Aquí van algunas opciones a poca distancia de la boda:",
   "locationIntro": "La boda tiene dos escenarios: la ceremonia en la Ermita de Portals, junto al mar, y la celebración en pleno corazón de la Serra de Tramuntana, entre Alaró y Orient.",
   "rsvpIntro": "Nos haría mucha ilusión contar contigo. Rellena el formulario para que podamos organizarlo todo con cariño.",
-  "bus": "Autobús organizado: Ermita de Portals → Alaró (finca), y de vuelta al acabar la fiesta."
+  "bus": "Autobús organizado: Ermita de Portals → Alaró (finca) → Palma, de vuelta al acabar la fiesta."
 }
