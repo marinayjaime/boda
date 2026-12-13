@@ -27,13 +27,14 @@ cp "$P/out/poster/t_31.9.jpg" "$P/poster.jpg"
 cp "$P/out/poster-v/t_31.9.jpg" "$P/poster-vertical.jpg"
 
 # 4. versión para la web (codigo/public/video): la cabecera. Panel cuadrado, sin la fecha ni «Mallorca» (van en HTML,
-#    al lado), con el arranque (?intro=1: sobre el papel en blanco un pincel pinta la foto de los dos y la cámara viaja
-#    hasta la isla) y un fundido final a papel para que el bucle no dé un salto.
+#    al lado), con el arranque (?intro=1: Marina y Jaime dibujados a pluma desde el papel en blanco, y su último trazo
+#    sigue en una sola línea hasta la costa; `python3 tools/retrato.py` rehace los trazos a partir de la foto) y un
+#    fundido final a papel para que el bucle no dé un salto.
 WEB="$P/../public/video"
 mkdir -p "$WEB"
 node core/render/video.mjs "$P" --fps 24 --workers 5 --q 'panel=1&intro=1' --size 1200x1200 --out "$P/out/cabecera.mp4"
-ffmpeg -nostdin -y -loglevel error -i "$P/out/cabecera.mp4" -vf "fade=t=out:st=38.05:d=0.7:color=0xF5EEDE,scale=$CS" $ENC -crf 28 "$WEB/cabecera.mp4"
-ffmpeg -nostdin -y -loglevel error -ss 37.8 -i "$P/out/cabecera.mp4" -frames:v 1 -update 1 -q:v 3 "$WEB/cabecera.jpg"
+ffmpeg -nostdin -y -loglevel error -i "$P/out/cabecera.mp4" -vf "fade=t=out:st=36.85:d=0.7:color=0xF5EEDE,scale=$CS" $ENC -crf 30 "$WEB/cabecera.mp4"
+ffmpeg -nostdin -y -loglevel error -ss 36.6 -i "$P/out/cabecera.mp4" -frames:v 1 -update 1 -q:v 3 "$WEB/cabecera.jpg"
 
 # 5. los dos sitios (sección «Un sí junto al mar…»): la ermita y la finca ya dibujadas, sin rótulos, imagen fija 4:3
 node core/render/still.mjs "$P" 12.4 27.0 --q 'panel=1&notext=1' --size 1200x1200 --prefix sitio_ --out "$P/out"

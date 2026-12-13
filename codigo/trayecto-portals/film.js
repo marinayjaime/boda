@@ -3,7 +3,7 @@ import { clamp, lerp, ss, TAU, rng, n2, hex, mix3, INK, PAPER, rgba, rough, arri
 import { T, IS_HERO, IS_PANEL, IS_INTRO, INTRO } from './time.js';
 // ?notext=1: sin rótulos, para sacar los recortes de la ermita y de la finca que van en la sección de los dos sitios
 const NOTEXT = new URLSearchParams(location.search).has('notext');
-import { CW, CH, PORTRAIT, W, H, P, F, EV, FV, PALMA, COMPASS, TRAIL, trailAt, headU, headTime, strokes, addStroke, buildSea, buildColor, SEA_SKIP, C } from './map.js';
+import { CW, CH, PORTRAIT, W, H, P, F, EV, FV, PALMA, COMPASS, TRAIL, trailAt, headU, headTime, strokes, addStroke, schedule, buildSea, buildColor, SEA_SKIP, C } from './map.js';
 import { ermita, finca } from './vignettes.js';
 
 const canvas = document.getElementById('c'); canvas.width = CW; canvas.height = CH;
@@ -53,43 +53,29 @@ function drawWashes(c, v, t, tb, zk) {
   c.restore();
 }
 
-// ---------- La foto del arranque (solo en la cabecera de la web) ----------
-// Nace de la nada, como la isla: sobre el papel en blanco, un pincel ancho va y viene y deja pintada la foto de Marina
-// y Jaime. Es una aguada: el borde de lo pintado lo decide un ruido (irregular, como el agua sobre el papel) y lleva su
-// cerco de pigmento. Vive fuera de la página, a la izquierda de la isla: en el plano general no se ve.
+// ---------- El retrato del arranque (solo en la cabecera de la web) ----------
+// Marina y Jaime, dibujados a pluma desde el papel en blanco: contornos y sombreado a rayas (assets/retrato-lineas.json,
+// que saca tools/retrato.py de assets/retrato-foto.jpg). El último trazo sigue, sin levantar la pluma, hasta el punto de
+// Portals donde arranca la costa: retrato e isla son una sola línea. El retrato vive fuera de la página, a la izquierda
+// de la isla (en el plano general no se ve), y la línea que los une se va cuando la cámara se abre.
 const PV = { w: 620 }, ZP = .86 * 1080 / (620 * 802 / 642);
-let BR = null;
+let LINK = null;
 if (IS_INTRO) {
-  const im = new Image(); im.src = './assets/retrato-foto.jpg'; await im.decode();
-  PV.h = PV.w * im.height / im.width;
-  PV.x = 1505 - 540 / .335 - 300 - PV.w; PV.y = P[1] - 110 - PV.h / 2; PV.cx = PV.x + PV.w / 2; PV.cy = PV.y + PV.h / 2;
-  const MS = 1.25, mw = Math.round(PV.w * MS), mh = Math.round(PV.h * MS), mk = (w, h) => { const cv = document.createElement('canvas'); cv.width = w; cv.height = h; return [cv, cv.getContext('2d', { willReadFrequently: true })]; };
-  const [cov, cx] = mk(mw, mh), [out, ox] = mk(mw, mh);
-  ox.drawImage(im, 0, 0, mw, mh); const photo = ox.getImageData(0, 0, mw, mh).data;
-  // el ruido que hace de agua: una mancha grande y un grano fino
-  const NZ = new Float32Array(mw * mh); for (let y = 0; y < mh; y++) for (let x = 0; x < mw; x++) NZ[y * mw + x] = (n2(x * .011, y * .011, 41) - .5) * .62 + (n2(x * .045, y * .045, 42) - .5) * .3 + (n2(x * .19, y * .19, 43) - .5) * .12;
-  // el recorrido del pincel: seis pasadas en zigzag, algo inclinadas, de arriba abajo
-  const N = 6, bw = 196, m = bw / 2 + 18, sp = (PV.h - 2 * m) / (N - 1), path = [];
-  for (let i = 0; i < N; i++) { const y = m + sp * i, l = [m, y + 20], r = [PV.w - m, y - 20], go = i % 2 ? [r, l] : [l, r]; for (let k = 0; k <= 14; k++) { const u = k / 14; path.push([lerp(go[0][0], go[1][0], u), lerp(go[0][1], go[1][1], u) + Math.sin(u * 5 + i * 2.1) * 9]); } }
-  const S = [0]; for (let i = 1; i < path.length; i++) S.push(S[i - 1] + Math.hypot(path[i][0] - path[i - 1][0], path[i][1] - path[i - 1][1]));
-  BR = { cov, cx, out, ox, mw, mh, MS, photo, NZ, path, S, L: S[S.length - 1], bw, img: ox.createImageData(mw, mh) };
-}
-function drawPhoto(c, t) {
-  const p = seg(t, ...INTRO.paint); if (p <= 0) return;
-  const { cov, cx, out, ox, mw, mh, MS, photo, NZ, path, S, L, bw, img } = BR, end = L * (.12 * p + .88 * ss(p)) * 1.001;
-  cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, mw, mh); cx.filter = `blur(${Math.round(15 * MS)}px)`; cx.lineCap = 'round'; cx.lineJoin = 'round'; cx.strokeStyle = '#000'; cx.lineWidth = bw * MS;
-  cx.beginPath(); cx.moveTo(path[0][0] * MS, path[0][1] * MS);
-  for (let i = 1; i < path.length; i++) { if (S[i] <= end) { cx.lineTo(path[i][0] * MS, path[i][1] * MS); continue; } const k = (end - S[i - 1]) / (S[i] - S[i - 1]); cx.lineTo(lerp(path[i - 1][0], path[i][0], k) * MS, lerp(path[i - 1][1], path[i][1], k) * MS); break; }
-  cx.stroke(); cx.filter = 'none';
-  const cv = cx.getImageData(0, 0, mw, mh).data, d = img.data;
-  for (let i = 0, n = mw * mh; i < n; i++) {
-    const f = cv[i * 4 + 3] / 255 + NZ[i], a = f <= .44 ? 0 : f >= .52 ? 1 : (f - .44) / .08;
-    if (a <= 0) { d[i * 4 + 3] = 0; continue; }
-    const rim = f < .7 ? 1 - .3 * (1 - Math.abs(f - .56) / .14 > 0 ? 1 - Math.abs(f - .56) / .14 : 0) : 1;      // el cerco: donde el agua se paró
-    d[i * 4] = photo[i * 4] * rim; d[i * 4 + 1] = photo[i * 4 + 1] * rim; d[i * 4 + 2] = photo[i * 4 + 2] * rim; d[i * 4 + 3] = a * 255;
-  }
-  ox.putImageData(img, 0, 0);
-  c.save(); c.globalCompositeOperation = 'multiply'; c.imageSmoothingQuality = 'high'; c.drawImage(out, PV.x, PV.y, PV.w, PV.h); c.restore();
+  const js = await fetch('./assets/retrato-lineas.json').then(r => r.json());
+  PV.h = PV.w * js.aspect; PV.x = 1505 - 540 / .335 - 300 - PV.w; PV.y = P[1] - 110 - PV.h / 2; PV.cx = PV.x + PV.w / 2; PV.cy = PV.y + PV.h / 2;
+  const X = p => [PV.x + p[0] * PV.w, PV.y + p[1] * PV.w]; let seed = 900;
+  const lay = (lines, o, win, lift) => schedule(lines.map(l => addStroke(l.map(X), { ...o, seed: seed++ }, 0, 0, { k: 'retrato' })), win[0], win[1], lift);
+  lay(js.contours, { w: 1.15, wob: .35, over: 1.5, freq: .03 }, INTRO.contours, 8);
+  lay(js.faces, { w: .6, wob: .12, over: .6, step: 5, smooth: false }, INTRO.faces, 3);
+  lay(js.hatch, { w: .66, wob: .2, over: 1.2, step: 9, smooth: false }, INTRO.hatch, 4);
+  lay(js.last, { w: 1.15, wob: .35, over: 0, freq: .03 }, INTRO.last, 0);
+  // la línea que une: sale del final del último trazo, baja por el mar, rodea el cabo y entra en Portals ya en la dirección de la costa
+  const E = X(js.last[0][js.last[0].length - 1]), cs = strokes.find(s => s.k === 'coast').st.P, C0 = cs[0], dl = Math.hypot(cs[4][0] - C0[0], cs[4][1] - C0[1]), d = [(cs[4][0] - C0[0]) / dl, (cs[4][1] - C0[1]) / dl];
+  const B1 = [E[0] + 640, E[1] + 620], B2 = [C0[0] - d[0] * 250 + 150, C0[1] - d[1] * 250 + 440];
+  const bez = u => { const v = 1 - u, a = v * v * v, b = 3 * v * v * u, c = 3 * v * u * u, e = u * u * u; return [a * E[0] + b * B1[0] + c * B2[0] + e * C0[0], a * E[1] + b * B1[1] + c * B2[1] + e * C0[1]]; };
+  const pts = [...Array(81)].map((_, i) => bez(i / 80));
+  const st = addStroke(pts, { w: 2.3, wob: .5, over: 0, seed: 899, freq: .01, step: 3 }, INTRO.link[0], INTRO.link[1] - INTRO.link[0], { k: 'union', fade: INTRO.fade }).st;
+  LINK = { st, C0, at: u => { const s = clamp(u) * st.L; let i = 1; while (i < st.S.length - 1 && st.S[i] < s) i++; const k = (s - st.S[i - 1]) / (st.S[i] - st.S[i - 1] || 1); return [lerp(st.P[i - 1][0], st.P[i][0], k), lerp(st.P[i - 1][1], st.P[i][1], k)]; } };
 }
 
 // ---------- Corazón y línea roja ----------
@@ -126,9 +112,9 @@ const HEROCAM = PORTRAIT ? { cx: 1440, cy: 2250, z: .32 } : { cx: 2285, cy: 1335
 function camera(t) {
   if (IS_HERO) { const d = eoq(seg(t, 0, T.end)); return { cx: HEROCAM.cx, cy: HEROCAM.cy, z: HEROCAM.z * (.94 + .06 * d) }; }
   if (IS_INTRO && t < INTRO.out[1]) {
-    const CI = { cx: P[0], cy: P[1], z: ZP * 1.04 };
-    if (t < INTRO.travel[0]) return { cx: PV.cx, cy: PV.cy, z: ZP * (1 + .04 * seg(t, 0, INTRO.travel[0])) };
-    if (t < INTRO.travel[1]) { const e = eio(seg(t, ...INTRO.travel)); return { cx: lerp(PV.cx, CI.cx, e), cy: lerp(PV.cy, CI.cy, e), z: CI.z }; }
+    const CI = { cx: LINK.C0[0], cy: LINK.C0[1], z: ZP * 1.04 };
+    if (t < INTRO.link[0]) return { cx: PV.cx, cy: PV.cy, z: ZP * (1 + .04 * seg(t, 0, INTRO.link[0])) };
+    if (t < INTRO.out[0]) { const h = LINK.at(seg(t - .09, ...INTRO.link)), e = ss(seg(t, INTRO.link[0], INTRO.link[0] + .45)); return { cx: lerp(PV.cx, h[0], e), cy: lerp(PV.cy, h[1], e), z: CI.z }; }   // la cámara va con la pluma
     return zl(CI, WIDE, eio(seg(t, ...INTRO.out)));
   }
   const A0 = { ...WIDE, z: WIDE.z * .95 };
@@ -149,7 +135,8 @@ function camera(t) {
 // ---------- Un fotograma ----------
 function stroke(c, s, t, zk, vr) {
   if (t <= s.t0) return; const b = s.bb; if (b[2] < vr[0] || b[0] > vr[2] || b[3] < vr[1] || b[1] > vr[3]) return;
-  const st = s.st, p = s.dur > 0 ? clamp((t - s.t0) / s.dur) : 1, end = st.L * p, n = st.P.length; c.strokeStyle = rgba(s.col ?? INK, st.alpha);
+  const fa = s.fade ? 1 - ss(seg(t, s.fade[0], s.fade[1])) : 1; if (fa <= 0) return;
+  const st = s.st, p = s.dur > 0 ? clamp((t - s.t0) / s.dur) : 1, end = st.L * p, n = st.P.length; c.strokeStyle = rgba(s.col ?? INK, st.alpha * fa);
   for (let i = 1; i < n; i++) {
     if (st.S[i - 1] > end) break; const u = st.S[i] / st.L; if (st.gaps.length && st.gaps.some(g => u > g[0] && u < g[1])) continue;
     let x1 = st.P[i][0], y1 = st.P[i][1]; if (st.S[i] > end) { const k = (end - st.S[i - 1]) / (st.S[i] - st.S[i - 1] || 1); x1 = lerp(st.P[i - 1][0], x1, k); y1 = lerp(st.P[i - 1][1], y1, k); }
@@ -169,7 +156,6 @@ function frame(c, t) {
   const co = Math.cos(rot), si = Math.sin(rot);
   c.setTransform(z * co, z * si, -z * si, z * co, CW / 2 - z * (co * cam.cx - si * cam.cy), CH / 2 - z * (si * cam.cx + co * cam.cy));
   const hw = CW / 2 / z + 40, hh = CH / 2 / z + 40, vr = [cam.cx - hw, cam.cy - hh, cam.cx + hw, cam.cy + hh];
-  if (IS_INTRO && PV.x + PV.w + 60 > vr[0]) drawPhoto(c, t);
   // aguadas de las viñetas (llegan desde un punto, con borde irregular)
   drawWashes(c, ERM, t, T.ermBloom, zk); drawWashes(c, FIN, t, T.finBloom, zk);
   // tinta
@@ -194,7 +180,7 @@ function frame(c, t) {
 // desenfoque de movimiento real en los zooms bruscos y en los alejamientos (media de subfotogramas)
 const tmp = document.createElement('canvas'); tmp.width = CW; tmp.height = CH; const tctx = tmp.getContext('2d');
 const acc = document.createElement('canvas'); acc.width = CW; acc.height = CH; const actx = acc.getContext('2d');
-const FAST = IS_HERO ? [] : [[T.zoom1[0] - .05, T.zoom1[1] + .12], [T.zoom2[0] - .05, T.zoom2[1] + .12], [T.back1[0], T.back1[1]], ...(IS_INTRO ? [[INTRO.travel[0], INTRO.travel[1]]] : [])];
+const FAST = IS_HERO ? [] : [[T.zoom1[0] - .05, T.zoom1[1] + .12], [T.zoom2[0] - .05, T.zoom2[1] + .12], [T.back1[0], T.back1[1]], ...(IS_INTRO ? [[INTRO.link[0] + .1, INTRO.link[1]]] : [])];
 const NOBLUR = q.get('noblur');
 window.DUR = T.end;
 window.render = t => {

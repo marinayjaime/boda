@@ -9,6 +9,15 @@ Historial de todo lo que se ha ido haciendo en el proyecto, sesión a sesión. L
 
 Descartadas (2026-08-20, decisión explícita del usuario, no reabrir sin que lo pida): email de confirmación automático al invitado, cierre automático del formulario tras el 1 de mayo de 2027, botón de compartir por WhatsApp.
 
+## 2026-12-13 (9) (la foto, dibujada a pluma desde cero, y su último trazo se convierte en la costa)
+
+Jaime, al ver la foto real pintada a pincel: "la foto tiene que ser un dibujo, completo desde cero, pero a más velocidad, porque son muchos elementos. Y luego al acabar no tiene que haber una transición de la foto al mapa de Mallorca dibujado. Tiene que estar unido el último trazo de la foto con el primer trazo del vídeo". Corrige la entrada (8): lo que no quería era aquel dibujo (contornos sueltos y manchas de color inventado), no que la foto fuese un dibujo.
+
+- **La foto vuelve a ser un dibujo, y ya no se ve la foto real.** A pluma, desde el papel en blanco: contornos, luego las caras, luego un sombreado a rayas que sigue los tonos de la foto (más rayas y más cruzadas cuanto más oscuro; las caras, con un rayado más fino). Lo saca `tools/retrato.py` de `assets/retrato-foto.jpg` y lo guarda en `assets/retrato-lineas.json` (unos 5.800 trazos).
+- **Más rápido:** el dibujo entero se hace en unos 4,3 s.
+- **Sin transición:** el último trazo del retrato no se levanta; sigue en una sola línea hasta el punto de Portals y allí se convierte en la costa. La cámara va con la pluma y después se abre al plano general. La línea de unión se desvanece al abrirse el plano, para que el mapa quede limpio.
+- El arranque dura 5,6 s; la cabecera, 37,6 s (≈4,4 MB, `crf 30`), en bucle.
+
 ## 2026-12-13 (8) (la foto nace de la nada, pintada; fuera el retrato dibujado)
 
 Jaime, al ver el retrato a pluma y aguada: "dios qué horror el dibujo de la foto. Es como que la secuencia tiene que pintar desde el principio, como la isla de Mallorca, que nace de la nada".
