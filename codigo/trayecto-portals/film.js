@@ -1,9 +1,9 @@
 // De Portals a Alaró — la película. Una página, una cámara 2D, todo función del tiempo (determinista).
 import { clamp, lerp, ss, TAU, rng, n2, hex, mix3, INK, PAPER, rgba, rough, arrivalField, compositor, penStroke } from './engine.js';
-import { T, IS_HERO, IS_PANEL } from './time.js';
+import { T, IS_HERO, IS_PANEL, IS_INTRO, INTRO } from './time.js';
 // ?notext=1: sin rótulos, para sacar los recortes de la ermita y de la finca que van en la sección de los dos sitios
 const NOTEXT = new URLSearchParams(location.search).has('notext');
-import { CW, CH, PORTRAIT, W, H, P, F, EV, FV, PALMA, COMPASS, TRAIL, trailAt, headU, headTime, strokes, addStroke, buildSea, buildColor, SEA_SKIP, C } from './map.js';
+import { CW, CH, PORTRAIT, W, H, P, F, EV, FV, PALMA, COMPASS, TRAIL, trailAt, headU, headTime, strokes, addStroke, schedule, buildSea, buildColor, SEA_SKIP, C } from './map.js';
 import { ermita, finca } from './vignettes.js';
 
 const canvas = document.getElementById('c'); canvas.width = CW; canvas.height = CH;
@@ -53,6 +53,35 @@ function drawWashes(c, v, t, tb, zk) {
   c.restore();
 }
 
+// ---------- El retrato del arranque (solo en la cabecera de la web) ----------
+// La foto, sus trazos de pluma y su aguada salen de tools/retrato.py. Vive fuera de la página, a la izquierda de la
+// isla: en el plano general no se ve.
+const PV = { w: 620 }, ZP = .86 * 1080 / (620 * 802 / 642);
+let PHOTO = null, WASH = null;
+if (IS_INTRO) {
+  const img = async u => { const i = new Image(); i.src = u; await i.decode(); return i; };
+  const [ph, wa, js] = await Promise.all([img('./assets/retrato-foto.jpg'), img('./assets/retrato-aguada.png'), fetch('./assets/retrato-lineas.json').then(r => r.json())]);
+  PHOTO = ph; WASH = wa; PV.h = PV.w * js.aspect;
+  PV.x = 1505 - 540 / .335 - 300 - PV.w; PV.y = P[1] - 110 - PV.h / 2; PV.cx = PV.x + PV.w / 2; PV.cy = PV.y + PV.h / 2;
+  const list = js.lines.map((l, i) => addStroke(l.map(p => [PV.x + p[0] * PV.w, PV.y + p[1] * PV.w]), { w: 1.55, wob: .4, over: 2, seed: 900 + i, freq: .03 }, 0, 0, { k: 'retrato' }));
+  schedule(list, INTRO.lines[0], INTRO.lines[1], 9);
+}
+function drawPortrait(c, t, z) {
+  const a = 1 - ss(seg(t, ...INTRO.fade));
+  c.save(); c.globalCompositeOperation = 'multiply';
+  if (a > 0) {
+    c.globalAlpha = a; c.shadowColor = 'rgba(70,54,24,.42)'; c.shadowBlur = 30 * z; c.shadowOffsetY = 14 * z;
+    c.fillStyle = '#fff'; c.fillRect(PV.x, PV.y, PV.w, PV.h); c.shadowColor = 'transparent';
+    c.drawImage(PHOTO, PV.x, PV.y, PV.w, PV.h); c.globalAlpha = 1;
+  }
+  const r = (t - INTRO.wash) * 560;
+  if (r > 0) {
+    if (r < 900) { c.beginPath(); for (let i = 0; i <= 56; i++) { const an = i / 56 * TAU, rr = r * (1 + (n2(Math.cos(an) * 2.4 + 15, Math.sin(an) * 2.4 + 3, 7) - .5) * .7); const x = PV.cx - 60 + Math.cos(an) * rr, y = PV.cy - 40 + Math.sin(an) * rr; i ? c.lineTo(x, y) : c.moveTo(x, y); } c.closePath(); c.clip(); }
+    c.drawImage(WASH, PV.x, PV.y, PV.w, PV.h);
+  }
+  c.restore();
+}
+
 // ---------- Corazón y línea roja ----------
 const HS = 15, HEART = [...Array(41)].map((_, i) => { const a = Math.PI + i / 40 * TAU, x = 16 * Math.sin(a) ** 3, y = -(13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a)); return [F[0] + x * HS / 16, F[1] - 3 + y * HS / 16]; });
 const heartSt = penStroke([...HEART, HEART[1]], { w: 2.2, wob: .5, over: 1, seed: 31, freq: .05, step: 1, smooth: true });
@@ -86,8 +115,14 @@ const land = (c, t, t1, zt) => { const dt = t - t1, b = 1 + .05 * Math.exp(-9 * 
 const HEROCAM = PORTRAIT ? { cx: 1440, cy: 2250, z: .32 } : { cx: 2285, cy: 1335, z: .37 };
 function camera(t) {
   if (IS_HERO) { const d = eoq(seg(t, 0, T.end)); return { cx: HEROCAM.cx, cy: HEROCAM.cy, z: HEROCAM.z * (.94 + .06 * d) }; }
+  if (IS_INTRO && t < INTRO.out[1]) {
+    const CI = { cx: P[0], cy: P[1], z: ZP * 1.04 };
+    if (t < INTRO.travel[0]) return { cx: PV.cx, cy: PV.cy, z: ZP * (1 + .04 * seg(t, 0, INTRO.travel[0])) };
+    if (t < INTRO.travel[1]) { const e = eio(seg(t, ...INTRO.travel)); return { cx: lerp(PV.cx, CI.cx, e), cy: lerp(PV.cy, CI.cy, e), z: CI.z }; }
+    return zl(CI, WIDE, eio(seg(t, ...INTRO.out)));
+  }
   const A0 = { ...WIDE, z: WIDE.z * .95 };
-  if (t < T.zoom1[0]) { const c = zl({ ...WIDE, z: WIDE.z * .93 }, WIDE, ss(seg(t, 0, T.zoom1[0] - .5))); return { ...c, z: c.z * (1 - .05 * ss(seg(t, T.zoom1[0] - .36, T.zoom1[0]))) }; }
+  if (t < T.zoom1[0]) { const c = IS_INTRO ? WIDE : zl({ ...WIDE, z: WIDE.z * .93 }, WIDE, ss(seg(t, 0, T.zoom1[0] - .5))); return { ...c, z: c.z * (1 - .05 * ss(seg(t, T.zoom1[0] - .36, T.zoom1[0]))) }; }
   if (t < T.zoom1[1]) return zl(A0, { ...CE, z: ZE * 1.05 }, eoq(seg(t, ...T.zoom1)));
   const pushE = 1 + .04 * seg(t, T.zoom1[1], T.back1[0]);
   if (t < T.back1[0]) return land({ ...CE, z: ZE * pushE }, t, T.zoom1[1], ZE);
@@ -124,6 +159,7 @@ function frame(c, t) {
   const co = Math.cos(rot), si = Math.sin(rot);
   c.setTransform(z * co, z * si, -z * si, z * co, CW / 2 - z * (co * cam.cx - si * cam.cy), CH / 2 - z * (si * cam.cx + co * cam.cy));
   const hw = CW / 2 / z + 40, hh = CH / 2 / z + 40, vr = [cam.cx - hw, cam.cy - hh, cam.cx + hw, cam.cy + hh];
+  if (IS_INTRO && PV.x + PV.w + 60 > vr[0]) drawPortrait(c, t, z);
   // aguadas de las viñetas (llegan desde un punto, con borde irregular)
   drawWashes(c, ERM, t, T.ermBloom, zk); drawWashes(c, FIN, t, T.finBloom, zk);
   // tinta
@@ -148,7 +184,7 @@ function frame(c, t) {
 // desenfoque de movimiento real en los zooms bruscos y en los alejamientos (media de subfotogramas)
 const tmp = document.createElement('canvas'); tmp.width = CW; tmp.height = CH; const tctx = tmp.getContext('2d');
 const acc = document.createElement('canvas'); acc.width = CW; acc.height = CH; const actx = acc.getContext('2d');
-const FAST = IS_HERO ? [] : [[T.zoom1[0] - .05, T.zoom1[1] + .12], [T.zoom2[0] - .05, T.zoom2[1] + .12], [T.back1[0], T.back1[1]]];
+const FAST = IS_HERO ? [] : [[T.zoom1[0] - .05, T.zoom1[1] + .12], [T.zoom2[0] - .05, T.zoom2[1] + .12], [T.back1[0], T.back1[1]], ...(IS_INTRO ? [[INTRO.travel[0], INTRO.travel[1]]] : [])];
 const NOBLUR = q.get('noblur');
 window.DUR = T.end;
 window.render = t => {

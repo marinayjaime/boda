@@ -1,54 +1,38 @@
 import {useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {ArrowDown} from '@phosphor-icons/react';
-import {createWash} from './wash.js';
 
 // Portada: a la izquierda los nombres y la fecha; a la derecha, la película del trayecto en un panel sin marco
-// (codigo/trayecto-portals con ?panel=1; `sh build.sh` allí regenera public/video/cabecera.*), en bucle y sin
+// (codigo/trayecto-portals con ?panel=1&intro=1; `sh build.sh` allí regenera public/video/cabecera*), en bucle y sin
 // controles. En móvil, nombres arriba y la película debajo.
-// Al entrar, en el sitio de la película hay una foto de Marina y Jaime y solo se ven sus nombres. A los dos
-// segundos la foto se deshace como una aguada de acuarela (wash.js) y por los huecos asoma la película, que
-// empieza en ese momento: el trazo de la isla nace de la rotura. Cualquier gesto la adelanta.
-// Sin movimiento no hay foto ni vídeo: se enseña la lámina terminada.
-const FILM={src:'./video/cabecera.mp4',still:'./video/cabecera.jpg',size:1200};
-const PHOTO={src:'./assets/portada-pareja.jpg',rect:[.164,.08,.672,.84]};   // caja de la foto dentro del panel (4:5)
-const HOLD=2300,WASH=3400;
-const ALT="Mallorca dibujada a pluma y acuarela: la Ermita de Portals, en Portals Nous, donde es la ceremonia, y una línea roja que cruza la isla hasta la Finca S'Olivaret, en Alaró, donde es la celebración.";
+// La película empieza con una foto de Marina y Jaime: la pluma la dibuja encima, llega la aguada y la cámara viaja,
+// sin corte, del último trazo del retrato al primer trazo de la isla. Todo eso va dentro del propio vídeo.
+// Al entrar solo se ven los nombres y la foto; cuando la pluma empieza a dibujar entran el menú, la fecha y el botón.
+// Cualquier gesto lo adelanta. Sin movimiento no hay vídeo: se enseña la lámina terminada.
+const FILM={src:'./video/cabecera.mp4',first:'./video/cabecera-inicio.jpg',still:'./video/cabecera.jpg',size:1200};
+const HOLD=1500,OPEN=3000;      // lo que se sostiene la foto sola (la pluma empieza en el segundo 1,4) y lo que tarda en entrar lo demás
+const ALT="Una foto de Marina y Jaime que una pluma convierte en dibujo; después, Mallorca dibujada a pluma y acuarela: la Ermita de Portals, en Portals Nous, donde es la ceremonia, y una línea roja que cruza la isla hasta la Finca S'Olivaret, en Alaró, donde es la celebración.";
+const ALT_STILL="Mallorca dibujada a pluma y acuarela: la Ermita de Portals, en Portals Nous, donde es la ceremonia, y una línea roja que cruza la isla hasta la Finca S'Olivaret, en Alaró, donde es la celebración.";
 
 export default function HeroExperience({motion}){
- const vid=useRef(null),cv=useRef(null),wash=useRef(null);
+ const vid=useRef(null);
  const [phase,setPhase]=useState(motion?'cover':'open');          // cover → opening → open
- const [ready,setReady]=useState(false);                          // la foto ya está pintada
- const [flat,setFlat]=useState(false);                            // sin WebGL: la foto se va con un fundido
+ const [rolling,setRolling]=useState(false);                      // la película ya corre
  const [stalled,setStalled]=useState(false);                      // el navegador no deja arrancar el vídeo: lámina fija
 
  useEffect(()=>{if(!motion)setPhase('open');},[motion]);
- // la foto: se carga, se pinta entera y espera
+ // arranca sola; si no puede, se queda la lámina terminada
+ useEffect(()=>{if(motion)vid.current?.play().catch(()=>setStalled(true));},[motion]);
+ // la foto se sostiene un momento; si el vídeo tarda o no arranca, la portada no espera más de 3,5 s
  useEffect(()=>{
-  if(!motion)return;
-  let dead=false;const im=new Image();
-  im.onload=()=>{if(dead)return;const w=cv.current&&createWash(cv.current,im,PHOTO.rect);if(w){wash.current=w;w.draw(0);}else setFlat(true);setReady(true);};
-  im.onerror=()=>{if(!dead)setPhase('open');};
-  im.src=PHOTO.src;
-  return()=>{dead=true;wash.current=null;};
- },[motion]);
- useEffect(()=>{
-  if(phase==='open'||!cv.current||!window.ResizeObserver)return;
-  const ro=new ResizeObserver(()=>wash.current?.draw());ro.observe(cv.current);return()=>ro.disconnect();
- },[phase,flat]);
- useEffect(()=>{if(phase!=='cover'||!ready)return;const id=setTimeout(()=>setPhase('opening'),HOLD);return()=>clearTimeout(id);},[phase,ready]);
+  if(phase!=='cover')return;
+  const id=setTimeout(()=>setPhase('opening'),rolling?HOLD:stalled?600:3500);return()=>clearTimeout(id);
+ },[phase,rolling,stalled]);
  useEffect(()=>{
   if(phase!=='cover')return;
   const go=()=>setPhase('opening'),ev=['wheel','touchmove','keydown','pointerdown'];
   ev.forEach(e=>window.addEventListener(e,go,{passive:true}));return()=>ev.forEach(e=>window.removeEventListener(e,go));
  },[phase]);
- // la rotura: la película arranca a la vez, así su primer trazo sale por los huecos de la foto
- useEffect(()=>{
-  if(phase!=='opening')return;
-  const start=setTimeout(()=>vid.current?.play().catch(()=>setStalled(true)),450);   // el trazo sale cuando la aguada ya ha abierto hueco
-  const t0=performance.now();let raf;
-  const tick=now=>{const t=Math.min(1,(now-t0)/WASH);wash.current?.draw(.55*t+.45*t*t*(3-2*t));if(t<1)raf=requestAnimationFrame(tick);else setPhase('open');};
-  raf=requestAnimationFrame(tick);return()=>{cancelAnimationFrame(raf);clearTimeout(start);};
- },[phase]);
+ useEffect(()=>{if(phase!=='opening')return;const id=setTimeout(()=>setPhase('open'),OPEN);return()=>clearTimeout(id);},[phase]);
  useLayoutEffect(()=>{const el=document.documentElement;el.classList.toggle('is-intro',phase==='cover');return()=>el.classList.remove('is-intro');},[phase]);
  // en bucle mientras se ve; fuera de pantalla descansa y vuelve sola
  useEffect(()=>{
@@ -61,7 +45,6 @@ export default function HeroExperience({motion}){
   io.observe(el);return()=>io.disconnect();
  },[motion,phase]);
 
- const [x,y,w,h]=PHOTO.rect;
  return <section className={`cine-hero ${phase==='cover'?'is-covered':phase==='opening'?'is-revealing':''}`} id="inicio" aria-labelledby="hero-title">
   <div className="cine-copy">
    <h1 id="hero-title">Marina <em>&</em> Jaime</h1>
@@ -71,11 +54,8 @@ export default function HeroExperience({motion}){
   </div>
   <div className="cine-panel">
    {motion
-    ?<video ref={vid} className="cine-film" muted loop playsInline preload="auto" poster={stalled?FILM.still:undefined} width={FILM.size} height={FILM.size} aria-label={`Vídeo sin sonido, en bucle. ${ALT}`} disablePictureInPicture tabIndex={-1}><source src={FILM.src} type="video/mp4"/></video>
-    :<img className="cine-film" src={FILM.still} width={FILM.size} height={FILM.size} alt={ALT}/>}
-   {motion&&phase!=='open'&&(flat
-    ?<img className={`cine-photo is-flat ${ready?'is-ready':''}`} src={PHOTO.src} alt="" aria-hidden="true" style={{left:`${x*100}%`,top:`${y*100}%`,width:`${w*100}%`,height:`${h*100}%`}}/>
-    :<canvas ref={cv} className={`cine-photo ${ready?'is-ready':''}`} aria-hidden="true"/>)}
+    ?<video ref={vid} className="cine-film" muted loop playsInline preload="auto" poster={stalled?FILM.still:FILM.first} width={FILM.size} height={FILM.size} aria-label={`Vídeo sin sonido, en bucle. ${ALT}`} disablePictureInPicture tabIndex={-1} onPlaying={()=>setRolling(true)}><source src={FILM.src} type="video/mp4"/></video>
+    :<img className="cine-film" src={FILM.still} width={FILM.size} height={FILM.size} alt={ALT_STILL}/>}
   </div>
  </section>;
 }

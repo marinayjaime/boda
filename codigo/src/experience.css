@@ -157,22 +157,17 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--leaf)}
  .cine-actions{order:3;gap:8px;margin-top:6px}
 }
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-/* Al entrar: solo los nombres y, en el sitio de la película, una foto de los dos. A los dos segundos la foto se
-   deshace como una aguada (src/wash.js) y por sus huecos sale el primer trazo de la isla; entonces entra lo demás. */
+/* Al entrar: solo los nombres y la película, que empieza con una foto de los dos. Cuando la pluma se pone a
+   dibujarla entran el menú, la fecha y el botón. */
 @keyframes cine-in{from{opacity:0;filter:blur(10px);transform:translateY(12px)}to{opacity:1;filter:blur(0);transform:none}}
 @keyframes cine-rise{from{opacity:0;transform:translateY(18px) scale(.97);filter:blur(10px)}to{opacity:1;transform:none;filter:blur(0)}}
-@keyframes cine-flat-out{to{opacity:0;filter:blur(16px)}}
 @keyframes cine-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
 html.is-intro{overflow:hidden}
 .nav{transition:opacity 1.2s ease .7s}
 html.is-intro .nav{opacity:0;pointer-events:none;transition:none}
 main>.cine-hero~*{transition:opacity 1s ease 1s}
 html.is-intro main>.cine-hero~*{opacity:0;transition:none}
-.cine-panel{position:relative}
-.cine-photo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:multiply;opacity:0}
-.cine-photo.is-ready{animation:cine-rise 1.3s cubic-bezier(.16,1,.3,1) both}
-.cine-photo.is-flat{inset:auto;object-fit:cover;mix-blend-mode:normal;box-shadow:0 26px 60px -22px rgba(60,48,24,.45)}
-.cine-hero.is-revealing .cine-photo.is-flat{opacity:1;animation:cine-flat-out 1.8s ease forwards}
+.cine-hero.is-covered .cine-film{animation:cine-rise 1.3s cubic-bezier(.16,1,.3,1) both}
 .cine-hero.is-covered h1{animation:cine-in 1.5s cubic-bezier(.16,1,.3,1) .35s both}
 .cine-hero.is-covered .cine-date,.cine-hero.is-covered .cine-place,.cine-hero.is-covered .cine-actions{opacity:0}
 .cine-hero.is-revealing .cine-date{animation:cine-in 1.4s cubic-bezier(.16,1,.3,1) 1s both}
@@ -183,7 +178,7 @@ html.is-intro main>.cine-hero~*{opacity:0;transition:none}
 .cine-scroll:hover,.cine-scroll:focus-visible{opacity:1}
 @media(prefers-reduced-motion:reduce){.cine-scroll{animation:none}}
 
-/* Los dos sitios: cada uno con su dibujo de la película, sin marco, y su pie */
+/* Los dos sitios: cada uno con su ilustración de la película (fija, ya dibujada), sin marco, y su pie */
 .venue-maps{display:flex;justify-content:center;flex-wrap:wrap;gap:48px clamp(32px,6vw,96px)}
 .venue-map{width:min(100%,400px);text-align:center}
 .venue-clip{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;pointer-events:none;background:var(--paper);

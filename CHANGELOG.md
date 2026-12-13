@@ -9,6 +9,15 @@ Historial de todo lo que se ha ido haciendo en el proyecto, sesión a sesión. L
 
 Descartadas (2026-08-20, decisión explícita del usuario, no reabrir sin que lo pida): email de confirmación automático al invitado, cierre automático del formulario tras el 1 de mayo de 2027, botón de compartir por WhatsApp.
 
+## 2026-12-13 (7) (la foto se dibuja a mano y la cámara viaja hasta la isla; ermita y finca, fijas)
+
+Jaime rectifica lo anterior: no quería que la foto se deshiciera con una transición, sino que se dibujara a mano y que la cámara fuera de su último trazo al primero de la isla. Y los dibujos de la ermita y la finca, fijos.
+
+- **El arranque va dentro de la propia película** (`?panel=1&intro=1`, 8,5 s más; la cabecera dura ahora 40,5 s y sigue en bucle, ≈5,4 MB): sale la foto, la pluma la dibuja encima, la foto se va y llega la aguada, como en las viñetas de la ermita y la finca; después **la cámara viaja sin corte** del retrato al punto de Portals donde arranca la costa y se abre al plano general mientras la pluma da la vuelta a la isla. Ya no hay fundido ni sombreador en la web (`src/wash.js` eliminado).
+- El retrato sale de la foto con `codigo/trayecto-portals/tools/retrato.py` (contornos → trazos de pluma; aguada por zonas: pelo, piel, jersey…). La foto es en blanco y negro, así que **los colores del retrato son inventados**.
+- En la web: al entrar solo se ven los nombres y la foto (primer fotograma: `cabecera-inicio.jpg`); cuando la pluma empieza, entran el menú, la fecha y el botón.
+- **Ermita y finca**: imagen fija, ya dibujada (`public/video/ermita.jpg`, `finca.jpg`, 1200×900), sin vídeo. Siguen el nombre, la dirección y "Cómo llegar".
+
 ## 2026-12-13 (6) (la foto que se deshace en acuarela, los dibujos de cada sitio)
 
 Pedido por Jaime, en varios mensajes seguidos.

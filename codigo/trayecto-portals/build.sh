@@ -26,19 +26,19 @@ node core/render/still.mjs "$P" 31.9 --size 1080x1920 --out "$P/out/poster-v"
 cp "$P/out/poster/t_31.9.jpg" "$P/poster.jpg"
 cp "$P/out/poster-v/t_31.9.jpg" "$P/poster-vertical.jpg"
 
-# 4. versión para la web (codigo/public/video): la cabecera. Panel cuadrado, sin la fecha ni «Mallorca»
-#    (van en HTML, al lado), con un fundido final a papel para que el bucle no dé un salto.
+# 4. versión para la web (codigo/public/video): la cabecera. Panel cuadrado, sin la fecha ni «Mallorca» (van en HTML,
+#    al lado), con el arranque del retrato (?intro=1: la foto, la pluma que la dibuja y el viaje de la cámara hasta la
+#    isla; tools/retrato.py genera sus trazos y su aguada) y un fundido final a papel para que el bucle no dé un salto.
 WEB="$P/../public/video"
 mkdir -p "$WEB"
-node core/render/video.mjs "$P" --fps 24 --workers 5 --q 'panel=1' --size 1200x1200 --out "$P/out/cabecera.mp4"
-ffmpeg -nostdin -y -loglevel error -i "$P/out/cabecera.mp4" -vf "fade=t=out:st=31.25:d=0.7:color=0xF5EEDE,scale=$CS" $ENC -crf 28 "$WEB/cabecera.mp4"
-ffmpeg -nostdin -y -loglevel error -ss 31.0 -i "$P/out/cabecera.mp4" -frames:v 1 -update 1 -q:v 3 "$WEB/cabecera.jpg"
+node core/render/video.mjs "$P" --fps 24 --workers 5 --q 'panel=1&intro=1' --size 1200x1200 --out "$P/out/cabecera.mp4"
+ffmpeg -nostdin -y -loglevel error -i "$P/out/cabecera.mp4" -vf "fade=t=out:st=39.75:d=0.7:color=0xF5EEDE,scale=$CS" $ENC -crf 28 "$WEB/cabecera.mp4"
+ffmpeg -nostdin -y -loglevel error -ss 39.5 -i "$P/out/cabecera.mp4" -frames:v 1 -update 1 -q:v 3 "$WEB/cabecera.jpg"
+ffmpeg -nostdin -y -loglevel error -ss 0.2 -i "$P/out/cabecera.mp4" -frames:v 1 -update 1 -q:v 3 "$WEB/cabecera-inicio.jpg"
 
-# 5. los dos sitios (sección «Un sí junto al mar…»): la ermita y la finca dibujándose, sin rótulos, cada una en su recorte 4:3
-node core/render/video.mjs "$P" --fps 24 --workers 5 --q 'panel=1&notext=1' --size 1200x1200 --out "$P/out/sitios.mp4"
-ffmpeg -nostdin -y -loglevel error -ss 5.0 -t 7.7 -i "$P/out/sitios.mp4" -vf "crop=1200:900:0:60,fade=t=in:st=0:d=0.35:color=0xF5EEDE,fade=t=out:st=7.1:d=0.6:color=0xF5EEDE,scale=800:600:$CS" $ENC -crf 26 "$WEB/ermita.mp4"
-ffmpeg -nostdin -y -loglevel error -ss 19.45 -t 7.85 -i "$P/out/sitios.mp4" -vf "crop=1200:900:0:90,fade=t=in:st=0:d=0.35:color=0xF5EEDE,fade=t=out:st=7.25:d=0.6:color=0xF5EEDE,scale=800:600:$CS" $ENC -crf 26 "$WEB/finca.mp4"
-ffmpeg -nostdin -y -loglevel error -ss 12.4 -i "$P/out/sitios.mp4" -frames:v 1 -update 1 -vf "crop=1200:900:0:60,scale=800:600" -q:v 3 "$WEB/ermita.jpg"
-ffmpeg -nostdin -y -loglevel error -ss 27.0 -i "$P/out/sitios.mp4" -frames:v 1 -update 1 -vf "crop=1200:900:0:90,scale=800:600" -q:v 3 "$WEB/finca.jpg"
+# 5. los dos sitios (sección «Un sí junto al mar…»): la ermita y la finca ya dibujadas, sin rótulos, imagen fija 4:3
+node core/render/still.mjs "$P" 12.4 27.0 --q 'panel=1&notext=1' --size 1200x1200 --prefix sitio_ --out "$P/out"
+ffmpeg -nostdin -y -loglevel error -i "$P/out/sitio_12.4.jpg" -vf "crop=1200:900:0:60" -q:v 3 "$WEB/ermita.jpg"
+ffmpeg -nostdin -y -loglevel error -i "$P/out/sitio_27.0.jpg" -vf "crop=1200:900:0:90" -q:v 3 "$WEB/finca.jpg"
 
 echo "Hecho: $P/de-portals-a-alaro.mp4"
