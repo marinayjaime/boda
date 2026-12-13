@@ -46,7 +46,7 @@ export default function HeroExperience({motion}){
   <div className="cine-copy">
    <h1 id="hero-title">Marina <em>&</em> Jaime</h1>
    <p className="cine-date">Sábado, 3 de julio de 2027</p>
-   <p className="cine-place">Mallorca · Portals Nous · Alaró</p>
+   <p className="cine-place">Mallorca</p>
    <div className="cine-actions"><a href="#confirmar" className="button">Confirmar asistencia <ArrowUpRight size={18}/></a><a href="#detalles" className="text-link">Ver los detalles <ArrowDown size={16}/></a></div>
   </div>
   <div className="cine-panel">
