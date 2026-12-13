@@ -1,0 +1,3 @@
+jost-mj-400/500/600.ttf: Jost (© 2020 The Jost Project Authors, SIL Open Font License 1.1) con un solo cambio:
+la «J» mayúscula se apoya en la línea base en vez de bajar de ella (el gancho sube y el asta se acorta) y deja
+de meterse bajo la letra anterior. Hecho el 13-12-2026 para que «Jaime» no descuelgue. Los originales son font-03/04/05.ttf.

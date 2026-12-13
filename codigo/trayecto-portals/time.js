@@ -1,5 +1,5 @@
 // Línea de tiempo única (segundos). Todo lo demás lee de aquí.
-export const T = {
+const FILM = {
   date: [0.0, 0.7],          // «SÁBADO, 3 DE JULIO DE 2027»
   coast: [0.3, 3.3],         // la pluma sale de Portals, recorre la costa y vuelve a Portals
   mounts: [2.2, 3.9],        // sierra de Tramuntana (menos el tramo central) y Llevant
@@ -23,3 +23,18 @@ export const T = {
   allColor: 27.6,            // el color termina de llegar al resto de la isla
   end: 32.0,
 };
+
+// Portada de la web (?hero=1): la misma página, sin zooms ni rótulos. La isla se dibuja entera,
+// llega el color y la línea roja va de Portals a Alaró. 9 s y se queda en el último fotograma.
+const HERO = {
+  date: [99, 99], title: [99, 99],
+  coast: [0.25, 2.7], mounts: [1.9, 3.3], sea: [2.5, 3.6],
+  zoom1: [90, 90.1], erm: [95, 96], ermBloom: 97, ermName: [99, 99], ermAddr: [99, 99],
+  back1: [90.2, 90.3], palma: [3.4, 3.8],
+  trail: [4.2, 6.2], heart: [6.2, 6.6],
+  zoom2: [90.4, 90.5], fin: [95, 96], finBloom: 97, finName: [99, 99], finAddr: [99, 99],
+  back2: [90.6, 90.7], allColor: 3.1,
+  end: 9.0,
+};
+export const IS_HERO = new URLSearchParams(location.search).has('hero');
+export const T = IS_HERO ? HERO : FILM;

@@ -9,6 +9,17 @@ Historial de todo lo que se ha ido haciendo en el proyecto, sesión a sesión. L
 
 Descartadas (2026-08-20, decisión explícita del usuario, no reabrir sin que lo pida): email de confirmación automático al invitado, cierre automático del formulario tras el 1 de mayo de 2027, botón de compartir por WhatsApp.
 
+## 2026-12-13 (3) (portada de película, un solo papel, una sola letra)
+
+Pedido por Jaime y Marina tras ver publicado lo anterior.
+
+- **Portada nueva.** "El header de abrir la invitación no nos gusta nada": fuera la ventana con foto que se abría al bajar. Ahora la portada es la propia lámina del vídeo: la isla de Mallorca se dibuja sola a pluma y acuarela a pantalla completa (9 s, una vez, y se queda), con la línea roja de Portals a Alaró, y encima, en HTML, "Marina & Jaime", la fecha bien grande, "Mallorca · Portals Nous · Alaró" y los botones "Confirmar asistencia" y "Ver los detalles". En horizontal el texto ocupa el hueco de arriba a la izquierda, sobre el mar; en vertical, título arriba, isla en medio y botones abajo. La cabecera es transparente mientras se está arriba. Sin movimiento (o si el navegador no deja reproducir) se enseña la lámina terminada. Se genera con `sh build.sh` en `codigo/trayecto-portals` (modo `?hero=1`: misma película sin zooms, viñetas ni rótulos → `public/video/portada*.mp4/.jpg`). La foto `story-05.jpg` deja de usarse en la portada (sigue en `public/assets/`).
+- **Un solo fondo en toda la web: el papel del vídeo** (`#f4eddc`, medido en sus fotogramas). Ninguna sección tiene ya fondo propio (ni verdes ni blancos); el formulario pasa de tarjeta blanca a recuadro con filete fino, y el vídeo del trayecto pierde la sombra para quedar apoyado en la página.
+- **Una sola tipografía: Jost, la del vídeo.** Fuera Lora y las cursivas; el énfasis de los títulos va en verde hoja en vez de en cursiva. Como la "J" de Jost baja de la línea base (y eso Jaime no lo quiere), la web usa una variante propia (`public/fonts/jost-mj-*.ttf`, ver `LEEME-jost-mj.txt`) con ese único cambio: la J se apoya en la línea. La licencia OFL lo permite.
+- **El vídeo del trayecto, en bucle** mientras se ve (fuera de pantalla se para y vuelve solo). Conserva su botón de pausa.
+- **Mapas pequeños.** "Exageradamente grandes": ahora son dos mapas de 290 px con esquinas redondeadas, centrados, con su pie (uno debajo del otro en móvil).
+- **Fuera la franja numerada** (01 Fecha · 02 Hora · 03 Lugar · 04 Vestimenta) de debajo de los mapas. La hora sigue en el pie del mapa de la ceremonia y la vestimenta en las preguntas frecuentes; `content.details` se conserva en `content.json` sin usar.
+
 ## 2026-12-13 (2) (vídeo nuevo del trayecto y nueve ajustes de la web)
 
 Hecho en local y compilado, sin commit ni push hasta que Jaime vea el vídeo y dé el visto bueno.

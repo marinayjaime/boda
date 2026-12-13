@@ -1,6 +1,6 @@
 // De Portals a Alaró — la película. Una página, una cámara 2D, todo función del tiempo (determinista).
 import { clamp, lerp, ss, TAU, rng, n2, hex, mix3, INK, PAPER, rgba, rough, arrivalField, compositor, penStroke } from './engine.js';
-import { T } from './time.js';
+import { T, IS_HERO } from './time.js';
 import { CW, CH, PORTRAIT, W, H, P, F, EV, FV, PALMA, COMPASS, TRAIL, trailAt, headU, headTime, strokes, addStroke, buildSea, buildColor, SEA_SKIP, C } from './map.js';
 import { ermita, finca } from './vignettes.js';
 
@@ -30,6 +30,7 @@ text('finca', "FINCA S'OLIVARET", FV.ox + 120, FV.oy + 197, 12.5, T.finName, { w
 text('finaddr', 'La celebración · Ctra. Alaró – Orient, km 3 · Alaró', FV.ox + 120, FV.oy + 210.5, 8, T.finAddr, { ls: .02, align: 'center', alpha: .8 });
 for (const e of [date, title]) SEA_SKIP.push([e.x - 60, e.y - e.size * 1.2, e.x + e.w + 60, e.y + e.size * .6]);
 buildSea();
+if (IS_HERO) for (let i = strokes.length - 1; i >= 0; i--) { const b = strokes[i].bb; if (b[0] > COMPASS[0] - 70 && b[2] < COMPASS[0] + 70 && b[1] > COMPASS[1] - 90 && b[3] < COMPASS[1] + 150) strokes.splice(i, 1); }   // en la portada, sin la flecha del norte: ese hueco es del título
 
 // ---------- Viñetas ----------
 const ERM = ermita(EV, T.erm[0], T.erm[1]), FIN = finca(FV, T.fin[0], T.fin[1]);
@@ -77,10 +78,12 @@ const CF = { cx: FV.ox + 120, cy: FV.oy + (PORTRAIT ? 104 : 107), z: ZF };
 const M0 = PORTRAIT ? { cx: P[0] + 80, cy: P[1] - 160, z: ZM } : { cx: P[0] + 150, cy: P[1] - 140, z: ZM };
 const M1 = PORTRAIT ? { cx: F[0] - 40, cy: F[1] + 120, z: ZM * .96 } : { cx: F[0] - 120, cy: F[1] + 150, z: ZM * .96 };
 // muelle críticamente amortiguado que sigue a la cabeza de la línea (la cámara va con un poco de retraso)
-const SPR = (() => { const out = [], dt = 1 / 240, k = 26; let x = M0.cx, y = M0.cy, vx = 0, vy = 0; for (let t = T.back1[1]; t <= T.zoom2[0] + .01; t += dt) { const u = headU(t), tx = lerp(M0.cx, M1.cx, u), ty = lerp(M0.cy, M1.cy, u); vx += (k * (tx - x) - 2 * Math.sqrt(k) * vx) * dt; vy += (k * (ty - y) - 2 * Math.sqrt(k) * vy) * dt; x += vx * dt; y += vy * dt; out.push([x, y]); } return out; })();
+const SPR = IS_HERO ? [[0, 0]] : (() => { const out = [], dt = 1 / 240, k = 26; let x = M0.cx, y = M0.cy, vx = 0, vy = 0; for (let t = T.back1[1]; t <= T.zoom2[0] + .01; t += dt) { const u = headU(t), tx = lerp(M0.cx, M1.cx, u), ty = lerp(M0.cy, M1.cy, u); vx += (k * (tx - x) - 2 * Math.sqrt(k) * vx) * dt; vy += (k * (ty - y) - 2 * Math.sqrt(k) * vy) * dt; x += vx * dt; y += vy * dt; out.push([x, y]); } return out; })();
 const follow = t => { const s = SPR[clamp(Math.round((t - T.back1[1]) * 240), 0, SPR.length - 1)]; return { cx: s[0], cy: s[1], z: lerp(M0.z, M1.z, headU(t)) }; };
 const land = (c, t, t1, zt) => { const dt = t - t1, b = 1 + .05 * Math.exp(-9 * dt) * Math.cos(20 * dt); return { cx: c.cx + 2.2 / zt * Math.exp(-8 * dt) * Math.sin(52 * dt), cy: c.cy, z: c.z * b, rot: .007 * Math.exp(-8 * dt) * Math.sin(38 * dt) }; };
+const HEROCAM = PORTRAIT ? { cx: 1440, cy: 2250, z: .32 } : { cx: 2285, cy: 1335, z: .37 };
 function camera(t) {
+  if (IS_HERO) { const d = eoq(seg(t, 0, T.end)); return { cx: HEROCAM.cx, cy: HEROCAM.cy, z: HEROCAM.z * (.94 + .06 * d) }; }
   const A0 = { ...WIDE, z: WIDE.z * .95 };
   if (t < T.zoom1[0]) { const c = zl({ ...WIDE, z: WIDE.z * .93 }, WIDE, ss(seg(t, 0, T.zoom1[0] - .5))); return { ...c, z: c.z * (1 - .05 * ss(seg(t, T.zoom1[0] - .36, T.zoom1[0]))) }; }
   if (t < T.zoom1[1]) return zl(A0, { ...CE, z: ZE * 1.05 }, eoq(seg(t, ...T.zoom1)));
@@ -136,14 +139,14 @@ function frame(c, t) {
     const a = ss(seg(t, T.heart[1] - .1, T.heart[1] + .3)); if (a > 0) { c.fillStyle = rgba(RED, .78 * a); c.fill(heartPath); }
     stroke(c, { st: heartSt, t0: T.heart[0], dur: T.heart[1] - T.heart[0], bb: [F[0] - 30, F[1] - 30, F[0] + 30, F[1] + 30], col: mix3(RED, INK, .25) }, t, zk, vr);
   }
-  for (const e of TX) drawText(c, e, t);
+  if (!IS_HERO) for (const e of TX) drawText(c, e, t);
   c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'source-over';
   return cam;
 }
 // desenfoque de movimiento real en los zooms bruscos y en los alejamientos (media de subfotogramas)
 const tmp = document.createElement('canvas'); tmp.width = CW; tmp.height = CH; const tctx = tmp.getContext('2d');
 const acc = document.createElement('canvas'); acc.width = CW; acc.height = CH; const actx = acc.getContext('2d');
-const FAST = [[T.zoom1[0] - .05, T.zoom1[1] + .12], [T.zoom2[0] - .05, T.zoom2[1] + .12], [T.back1[0], T.back1[1]]];
+const FAST = IS_HERO ? [] : [[T.zoom1[0] - .05, T.zoom1[1] + .12], [T.zoom2[0] - .05, T.zoom2[1] + .12], [T.back1[0], T.back1[1]]];
 const NOBLUR = q.get('noblur');
 window.DUR = T.end;
 window.render = t => {

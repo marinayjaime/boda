@@ -115,13 +115,68 @@ input,textarea{caret-color:#59694d}
 .venue-chapter .travel-note{margin:0 0 64px;max-width:none}
 @media(max-width:560px){.venue-chapter .route-video-wrap{margin-inline:calc(var(--pad)*-1)}.venue-chapter .travel-note{margin-bottom:44px}}
 
-/* Los dos sitios, solo en mapa (13-12-2026): sin pestañas ni fotos */
-.venue-maps{display:grid;grid-template-columns:1fr 1fr;gap:40px}
-.venue-map{min-width:0}
-.venue-map iframe{display:block;width:100%;aspect-ratio:4/3;border:1px solid rgba(39,40,25,.14);background:#ebe6d9;filter:saturate(.82)}
-.venue-map-caption{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding-top:22px}
-.venue-map-caption h3{font-size:clamp(24px,2.1vw,30px);line-height:1.15;margin:10px 0 6px}
-.venue-map-caption address{font-style:normal;font-size:14px;line-height:1.5;opacity:.72;max-width:34ch}
-.venue-map-caption .text-link{flex-shrink:0;white-space:nowrap}
-@media(max-width:850px){.venue-maps{grid-template-columns:1fr;gap:44px}}
-@media(max-width:560px){.venue-map iframe{aspect-ratio:1/1}.venue-map-caption{flex-direction:column;align-items:flex-start;gap:14px;padding-top:18px}}
+/* ============ 13-12-2026 (3) · Un solo papel, una sola letra, portada de película ============ */
+/* El papel es el del vídeo (medido en sus fotogramas) y la letra, la suya: Jost. Ya no hay serif ni cursivas. */
+:root{--paper:#f4eddc;--white:#f4eddc;--line:#ddd3bb;--serif:'Jost',Arial,sans-serif;--leaf:#55663f;--hair:rgba(39,40,25,.13)}
+body,.save-date,.weather,.rsvp,.faq,.venue-chapter,.stay-explorer{background:var(--paper)}
+h1,h2,h3{font-weight:400}
+h2{letter-spacing:-.022em}
+h3{letter-spacing:-.012em}
+h1 em,h2 em,h3 em{font-style:normal;color:var(--leaf)}
+.brand{font-style:normal;font-weight:500;font-size:19px;letter-spacing:.08em}
+.weather-grid dd small{font-style:normal}
+.countdown span,.weather-grid dd{font-variant-numeric:tabular-nums lining-nums}
+.weather{border-block-color:var(--hair)}
+.rsvp-right{background:transparent;border:1px solid var(--hair)}
+.route-video{background:var(--paper);box-shadow:0 0 0 1px var(--hair)}
+.route-video video{background:var(--paper)}
+
+/* Cabecera: transparente mientras se está arriba, sobre la portada */
+.nav{background:rgba(244,237,220,.9);transition:background-color .45s ease,border-color .45s ease}
+.nav.is-top{background:transparent;border-bottom-color:transparent;backdrop-filter:none}
+@media(max-width:850px){.nav nav{background:var(--paper)}}
+
+/* Portada: la isla se dibuja sola bajo el título */
+.cine-hero{position:relative;height:100svh;min-height:540px;margin-top:-88px;display:grid;place-items:center;overflow:hidden;background:var(--paper)}
+.cine-stage{position:relative;container-type:inline-size}
+.cine-film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;
+ -webkit-mask-image:linear-gradient(to bottom,transparent,#000 5%,#000 95%,transparent),linear-gradient(to right,transparent,#000 3%,#000 97%,transparent);-webkit-mask-composite:source-in;
+ mask-image:linear-gradient(to bottom,transparent,#000 5%,#000 95%,transparent),linear-gradient(to right,transparent,#000 3%,#000 97%,transparent);mask-composite:intersect}
+.cine-copy h1{margin:0;font-family:var(--serif);line-height:1;letter-spacing:-.03em;white-space:nowrap;color:var(--ink)}
+.cine-date{margin:0;line-height:1.15;letter-spacing:-.015em;color:var(--ink)}
+.cine-place{margin:0;text-transform:uppercase;letter-spacing:.22em;color:var(--muted)}
+.cine-actions{display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+.cine-actions .button{margin-top:0}
+.cine-actions .text-link{display:inline-flex;align-items:center;gap:9px;font-size:13px}
+/* horizontal: la lámina entera siempre visible; el texto vive en su hueco de arriba a la izquierda y escala con ella */
+.cine-hero.is-wide .cine-stage{width:min(100vw,calc(100svh*16/9));aspect-ratio:16/9}
+.cine-hero.is-wide .cine-copy{position:absolute;left:7%;top:17.5%}
+.cine-hero.is-wide h1{font-size:5.7cqw}
+.cine-hero.is-wide .cine-date{font-size:max(17px,2.1cqw);margin-top:2.3cqw}
+.cine-hero.is-wide .cine-place{font-size:max(10.5px,.76cqw);margin-top:1.15cqw}
+.cine-hero.is-wide .cine-actions{margin-top:max(22px,3cqw)}
+/* vertical: título arriba, isla en medio, acciones abajo */
+.cine-hero.is-tall .cine-stage{position:absolute;inset:0}
+.cine-hero.is-tall .cine-film{object-position:50% 52%}
+.cine-hero.is-tall .cine-copy{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:calc(74px + 4.5svh) var(--pad) 5svh}
+.cine-hero.is-tall h1{font-size:min(11.6cqw,76px)}
+.cine-hero.is-tall .cine-date{font-size:min(5.2cqw,30px);margin-top:14px}
+.cine-hero.is-tall .cine-place{font-size:min(2.7cqw,13px);margin-top:10px}
+.cine-hero.is-tall .cine-actions{margin-top:auto;align-items:center;gap:16px}
+@media(max-width:850px){.cine-hero{margin-top:-74px}}
+/* la entrada: el título se enfoca mientras la pluma empieza la costa */
+@keyframes cine-in{from{opacity:0;filter:blur(12px);transform:translateY(12px)}to{opacity:1;filter:blur(0);transform:none}}
+.cine-hero:not(.is-still) h1{animation:cine-in 1.7s cubic-bezier(.16,1,.3,1) .35s both}
+.cine-hero:not(.is-still) .cine-date{animation:cine-in 1.4s cubic-bezier(.16,1,.3,1) 1.25s both}
+.cine-hero:not(.is-still) .cine-place{animation:cine-in 1.4s cubic-bezier(.16,1,.3,1) 1.65s both}
+.cine-hero:not(.is-still) .cine-actions{animation:cine-in 1.4s cubic-bezier(.16,1,.3,1) 2.5s both}
+@media(prefers-reduced-motion:reduce){.cine-hero h1,.cine-hero .cine-date,.cine-hero .cine-place,.cine-hero .cine-actions{animation:none!important}}
+
+/* Los dos sitios: dos mapas pequeños, redondeados, con su pie */
+.venue-maps{display:flex;justify-content:center;flex-wrap:wrap;gap:44px clamp(36px,7vw,110px)}
+.venue-map{width:min(100%,290px);text-align:center}
+.venue-map iframe{display:block;width:100%;aspect-ratio:5/4;border:1px solid var(--hair);border-radius:22px;background:#ebe3cf;filter:saturate(.8)}
+.venue-map .eyebrow{display:block;margin-top:20px}
+.venue-map h3{font-size:23px;line-height:1.15;margin:8px 0 5px}
+.venue-map address{font-style:normal;font-size:13px;line-height:1.5;color:var(--muted);max-width:26ch;margin:0 auto 12px}
+.venue-chapter .travel-note{margin-bottom:54px;justify-content:center}

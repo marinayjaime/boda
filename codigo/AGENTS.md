@@ -3,11 +3,12 @@
 - Este diseño ya ES la web de producción (repo marinayjaime/boda, GitHub Pages en https://marinayjaime.github.io/boda/).
 - El código fuente vive en `codigo/`. `npm run build` (desde `codigo/`) comprueba el contenido, compila y copia la web resultante a la raíz del repositorio, que es lo que sirve GitHub Pages. Para publicar: `npm run build`, commit y push.
 - RSVP real activado (`src/config.js`, `demo: false`), conectado a Google Sheets vía `google-apps-script.gs` en la raíz.
-- Tipografía serif: Lora (no Cormorant — su "J" baja de la línea base y Jaime no lo quiere).
+- Tipografía: desde el 13-12-2026 (3) toda la web va en Jost, la del vídeo (antes los títulos iban en Lora). La "J" no debe bajar de la línea base (Jaime no lo quiere): por eso se usa la variante propia `public/fonts/jost-mj-*.ttf`. Sin cursivas.
 - Historial completo de cambios y decisiones: `CHANGELOG.md` en la raíz del repo.
 - Las instrucciones de abajo sobre "no publicar", "modo demo" y "Sites" son del prototipo y ya no aplican.
 - 13 de diciembre de 2026: ceremonia en la Ermita de Portals (Portals Nous), ya no en Palma. Sin galería de fotos (las 13 fotos apartadas están en `reference/fotos-historia/`), sin vídeo del trayecto hasta rehacerlo, y `reference/inventario-contenidos.json` / `assets-originales.json` se actualizan a la vez que `src/content.json` y los favicons cuando el cambio es intencionado. Lo de abajo sobre "14 fotos", Palma o el coche ya no aplica.
 - 13 de diciembre de 2026 (2): vuelve el vídeo del trayecto (dibujo a pluma y acuarela, `trayecto-portals/`, `sh build.sh`), ahora dentro de la sección de los dos escenarios; ya no hay sección "Cómo llegar" ni pie de página. En el vídeo: tipografía sans (Jost), sin letra manuscrita, sin flechas, sin horarios y sin los nombres de los novios. Decisiones de Jaime: títulos de sección contenidos y en una sola línea siempre que se pueda, fecha de la boda bien visible en la portada, "Tiempo previsto" como franja pequeña, sin botón de pausar animaciones, formulario sin correo y con acompañante (su nombre viaja en el parámetro `Email` hacia la hoja; ver CHANGELOG).
+- 13 de diciembre de 2026 (3): portada nueva (la isla del vídeo dibujándose bajo el título; `HeroExperience.jsx`, vídeos `public/video/portada*`), **un solo fondo en toda la web, el papel del vídeo (`#f4eddc`)**, vídeo del trayecto en bucle, dos mapas pequeños y redondeados en vez de pestañas con fotos, sin franja numerada de detalles.
 
 # Prototype Instructions
 
