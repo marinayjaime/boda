@@ -6,6 +6,7 @@
 - Tipografía serif: Lora (no Cormorant — su "J" baja de la línea base y Jaime no lo quiere).
 - Historial completo de cambios y decisiones: `CHANGELOG.md` en la raíz del repo.
 - Las instrucciones de abajo sobre "no publicar", "modo demo" y "Sites" son del prototipo y ya no aplican.
+- 13 de diciembre de 2026: ceremonia en la Ermita de Portals (Portals Nous), ya no en Palma. Sin galería de fotos (las 13 fotos apartadas están en `reference/fotos-historia/`), sin vídeo del trayecto hasta rehacerlo, y `reference/inventario-contenidos.json` / `assets-originales.json` se actualizan a la vez que `src/content.json` y los favicons cuando el cambio es intencionado. Lo de abajo sobre "14 fotos", Palma o el coche ya no aplica.
 
 # Prototype Instructions
 

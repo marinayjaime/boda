@@ -13,20 +13,20 @@
   },
   {
     "file": "assets/favicon-180.png",
-    "bytes": 18915,
-    "sha256": "d796ea01b82b47ea53cf804fcdd46bef64d3c26da2d225f93e322e36480785d8",
+    "bytes": 7439,
+    "sha256": "e870121c3fbfcbac6279637e036c423c37c550f3b21bdf9a82b08dbf5e4b69f4",
     "source": "https://marinayjaime.github.io/boda/assets/favicon-180.png"
   },
   {
     "file": "assets/favicon-32.png",
-    "bytes": 1872,
-    "sha256": "bbcc58df7b0f8e99b11a0a7e3df46feda2a7eff9a5e3f2ce2001631c459ccc1d",
+    "bytes": 1325,
+    "sha256": "2fb47342bf3f2acbd55a4bc535671df212eee6ad0c77d7dec1c6ce71dd480579",
     "source": "https://marinayjaime.github.io/boda/assets/favicon-32.png"
   },
   {
     "file": "assets/favicon.svg",
-    "bytes": 1189,
-    "sha256": "7de6405f7d8d0d298519e8d30bb3c16031926e7d7ec7dc2df62e1e998ef06383",
+    "bytes": 500,
+    "sha256": "8260ef2bb9a3ba385d8fd2bc441c7fd0336a32664a77bb37308959991060deb7",
     "source": "https://marinayjaime.github.io/boda/assets/favicon.svg"
   },
   {

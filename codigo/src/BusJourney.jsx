@@ -1,6 +1,9 @@
 import {useEffect,useRef,useState} from 'react';
 import {Play,Pause,ArrowCounterClockwise} from '@phosphor-icons/react';
 
+// RETIRADO DE LA WEB (13-12-2026): la ceremonia pasó de Santa Teresa (Palma) a la Ermita de Portals y el vídeo
+// antiguo ya no vale. Este componente no se importa; se reutilizará cuando se rehaga el vídeo (y habrá que
+// actualizar el aria-label y devolver los .mp4/.jpg a public/video/).
 // Vídeo del trayecto real Palma → Alaró → Palma (codigo/video-trayecto, hecho con onetake).
 // Horizontal en pantallas anchas, vertical en móvil. Sin sonido: empieza solo al verse, una vez.
 const SOURCES={

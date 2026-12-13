@@ -5,10 +5,20 @@ Historial de todo lo que se ha ido haciendo en el proyecto, sesión a sesión. L
 ## Ideas propuestas, aún sin implementar
 
 - Revisión de accesibilidad (contraste, navegación por teclado en menú y FAQ).
-- **Pendiente de completar "Nuestra historia"**: falta que Jaime y Marina den el orden cronológico definitivo de las 13 fotos restantes (`story-01` a `story-04` y `story-06` a `story-14`; `story-05` ya va primera) y un comentario corto para cada una — hoy llevan el texto marcador "Texto pendiente.". Ver entrada del 2026-08-26 más abajo.
+- **Rehacer el vídeo del trayecto** saliendo de la Ermita de Portals (Portals Nous) hacia la finca. Jaime pidió esperar ("aún no hagas el montaje"); falta además que confirme a dónde vuelve el autobús al acabar la fiesta. Ver entrada del 2026-12-13.
 - Otras ideas de "sorprender a los invitados" propuestas el 2026-08-26 y aún no elegidas: playlist colaborativa de Spotify, quiz/trivia sobre la pareja, easter egg en el sello de lacre, álbum de fotos colaborativo (QR), recomendaciones locales en Mallorca, itinerario del fin de semana, mensaje/animación de agradecimiento al confirmar en el RSVP.
 
 Descartadas (2026-08-20, decisión explícita del usuario, no reabrir sin que lo pida): email de confirmación automático al invitado, cierre automático del formulario tras el 1 de mayo de 2027, botón de compartir por WhatsApp.
+
+## 2026-12-13 (ceremonia en la Ermita de Portals, fuera la galería, contador de canciones, favicon)
+
+- **La ceremonia cambia de sitio**: ya no es en la Parroquia de Santa Teresa (Palma) sino en la **Ermita de Portals** (Carrer Oratori, 1, 07181 Portals Nous, Calvià; en Google Maps figura como "Ermita de Portals Nous"). Sigue a las 17:00. Actualizado en: pestaña de la ceremonia y tarjeta "Lugar" de Detalles, intro de los dos escenarios, bloque y mapa de "Cómo llegar", enlaces de Google Maps, evento de Google Calendar y archivo `.ics`. Textos que decían Palma: el titular "Un sí en Palma." pasa a **"Un sí junto al mar."** (propuesta de Claude, la ermita está sobre el mar), "Palma." → "Portals Nous." y "Palma · Alaró" → "Portals Nous · Alaró" en la portada.
+- **Autobús**: sale de la Ermita de Portals hacia la finca de Alaró (dicho por Jaime). El texto y la pregunta "¿Habrá transporte?" dicen ahora "y de vuelta al acabar la fiesta" **sin concretar destino**: antes volvía a Palma y Jaime aún no ha dicho a dónde vuelve ahora.
+- **Vídeo del trayecto retirado de la web** (decisión de Jaime: publicar ya sin vídeo y no rehacerlo todavía): empezaba en Santa Teresa con su rótulo. Se quitan los `.mp4`/`.jpg` de `public/video/` y el crédito de IGN/OSM; `src/BusJourney.jsx` se conserva sin usar para cuando se rehaga. El taller sigue en `codigo/video-trayecto/`.
+- **Eliminada por completo la sección "Lo que nos ha traído hasta aquí"** (galería de 14 fotos) y su entrada "La boda" del menú, a petición de Jaime. Las 13 fotos que ya no se usan se guardan intactas en `codigo/reference/fotos-historia/` y dejan de publicarse en `assets/`; `story-05` sigue en la portada. `check-content` ya no exige las 14 fotos.
+- **Formulario**: bajo el botón de enviar queda **solo el contador de canciones enviadas, con el logo de Spotify**; fuera "personas confirmadas" y "necesitan transporte" (el Apps Script sigue devolviendo los tres datos, la web solo usa `canciones`).
+- **Favicon**: el sello de lacre "M&J" pasa a ser un **corazón rojo** (`favicon.svg`, PNG de 32 px y de 180 px con fondo papel para iOS). El sello queda en el historial de git.
+- **Arreglo en móvil**: el recuadro del formulario se salía ~130 px de su sección y el contador se montaba sobre el título de "Preguntas frecuentes" (el espacio entre bloques estaba en %, que en una sola columna no reserva altura). Ya estaba así en la web publicada.
 
 ## 2026-11-02 (vídeo del trayecto en "Cómo llegar")
 
