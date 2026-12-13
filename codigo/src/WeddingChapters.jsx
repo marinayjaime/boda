@@ -1,13 +1,11 @@
 import {useState} from 'react';
-import {ArrowUpRight,Plus,Minus,Bus} from '@phosphor-icons/react';
+import {ArrowUpRight,Plus,Minus} from '@phosphor-icons/react';
 import content from './content.json';
-import BusJourney from './BusJourney.jsx';
 const external={target:'_blank',rel:'noopener noreferrer'};
 
-// El vídeo del trayecto (BusJourney.jsx: dibujo a pluma y acuarela de codigo/trayecto-portals, Ermita de Portals → Finca S'Olivaret)
-// vive aquí, entre el título y los dos escenarios. La antigua sección «Cómo llegar» se eliminó el 13-12-2026.
-export function VenueChapter({motion}){
- return <section id="detalles" className="venue-chapter section" aria-labelledby="detail-title"><div className="chapter-intro"><p className="eyebrow">El gran día · 03.07.2027</p><h2 id="detail-title">Un sí junto al mar. <em>Una fiesta en la sierra.</em></h2><p>{content.locationIntro}</p></div><div className="route-video-wrap"><BusJourney motion={motion}/></div><div className="travel-note"><Bus size={31} weight="thin" aria-hidden="true"/><p>{content.bus}</p></div><div className="venue-maps">{content.locations.map((v,i)=><article key={v.name} className="venue-map"><iframe title={v.map.title} src={v.map.src} loading="lazy" referrerPolicy={v.map.referrerpolicy}/><span className="eyebrow">{i?'La celebración':'17:00 · La ceremonia'}</span><h3>{v.name}</h3><address>{v.address}</address><a className="text-link" href={v.link} {...external}>Cómo llegar <ArrowUpRight size={16}/></a></article>)}</div></section>;
+// Los dos escenarios, solo en mapa (el vídeo del trayecto es ahora la cabecera: HeroExperience.jsx).
+export function VenueChapter(){
+ return <section id="detalles" className="venue-chapter section" aria-labelledby="detail-title"><div className="chapter-intro"><p className="eyebrow">El gran día · 03.07.2027</p><h2 id="detail-title">Un sí junto al mar. <em>Una fiesta en la sierra.</em></h2><p>{content.locationIntro}</p></div><div className="venue-maps">{content.locations.map((v,i)=><article key={v.name} className="venue-map"><iframe title={v.map.title} src={v.map.src} loading="lazy" referrerPolicy={v.map.referrerpolicy}/><span className="eyebrow">{i?'La celebración':'17:00 · La ceremonia'}</span><h3>{v.name}</h3><address>{v.address}</address><a className="text-link" href={v.link} {...external}>Cómo llegar <ArrowUpRight size={16}/></a></article>)}</div></section>;
 }
 export function StayExplorer(){
  const [active,setActive]=useState(0);

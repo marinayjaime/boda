@@ -44,6 +44,6 @@ Una única página de cuaderno. La pluma dibuja Mallorca; la cámara se lanza a 
 - **Cambios tras la primera versión** (pedidos por los novios): tipografía sans serif; fuera las flechas, la cruz de Portals, los horarios (17:00, 18:15, 18:45 – 19:00), el rótulo final «Portals Nous · 17:00» y «Marina & Jaime»; la ermita, dibujada sobre su punto y con más zoom.
 - **Costa.** Natural Earth 1:10m, proyectada a 39,6° N; los dos puntos están en su sitio real (ermita 39,5326 N 2,5739 E; finca 39,7355 N 2,8030 E).
 
-## Portada de la web (modo `?hero=1`)
+## En la web
 
-La misma página sirve de portada: sin zooms, viñetas ni rótulos (el título va en HTML encima). La pluma da la vuelta a la costa, llega el color a toda la isla y la línea roja va de Portals a Alaró; 9 s y se queda en el último fotograma. Dos encuadres: 1920×1080 con la isla a la derecha y el hueco del título arriba a la izquierda, y 1080×2160 con la isla en medio. `build.sh` los deja en `../public/video/portada*.mp4` y `.jpg`.
+La película entera es la cabecera de la web: a todo el ancho, en bucle y sin controles (horizontal a 1920×1080, vertical a 720×1280; `build.sh` las deja en `../public/video/`). El modo `?hero=1` (la isla sola, sin zooms ni rótulos, 9 s) se probó como portada y se retiró el mismo día; el código sigue ahí.

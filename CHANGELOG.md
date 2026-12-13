@@ -9,6 +9,15 @@ Historial de todo lo que se ha ido haciendo en el proyecto, sesión a sesión. L
 
 Descartadas (2026-08-20, decisión explícita del usuario, no reabrir sin que lo pida): email de confirmación automático al invitado, cierre automático del formulario tras el 1 de mayo de 2027, botón de compartir por WhatsApp.
 
+## 2026-12-13 (4) (la película como cabecera, con una foto que se abre)
+
+Pedido por Jaime tras ver publicada la portada anterior ("me gusta", con cambios).
+
+- **La cabecera es la película entera del trayecto** (la que estaba en "Un sí junto al mar…"), a todo el ancho bajo el menú, en bucle, **sin botón ni forma de pararla**. Sustituye a la portada de la isla sola, que en su pantalla "solo hacía la línea roja"; sus vídeos (`portada*`) se han retirado, aunque el modo `?hero=1` sigue en `trayecto-portals` por si se quiere recuperar. La versión horizontal para la web pasa a 1920×1080 (≈8 MB) porque ahora ocupa toda la pantalla.
+- **Al entrar, primero una foto de los dos** (`story-05.jpg`, su primera foto juntos) con "Marina & Jaime" y la fecha debajo; a los ~2,4 s se abre como la tapa de una invitación (gira sobre su lomo y pasa junto a la cámara) y queda la página, donde la pluma ya va dibujando la costa. Cualquier gesto (rueda, toque, tecla) la abre antes. Sin movimiento no hay tapa: se enseña la lámina terminada.
+- **El menú lleva los nombres completos** ("Marina & Jaime") en vez de "M&J", porque el título grande ya no está sobre la cabecera.
+- **"Un sí junto al mar. Una fiesta en la sierra." queda solo con los dos mapas**: fuera el vídeo y la línea del autobús (el autobús sigue explicado en las preguntas frecuentes; `content.bus` se conserva en `content.json`).
+
 ## 2026-12-13 (3) (portada de película, un solo papel, una sola letra)
 
 Pedido por Jaime y Marina tras ver publicado lo anterior.
