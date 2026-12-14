@@ -314,3 +314,9 @@ html.is-intro main>.cine-hero~*{opacity:0;transition:none}
  .gift-toast.is-on{transform:translate(50%,0)}
 }
 @media (prefers-reduced-motion:reduce){.gift-toast{transition:opacity .2s ease}.gift-copy{transition:none}}
+
+/* «¿Te vienes?»: el texto de apoyo ocupa toda su columna, hasta el formulario, y la foto va centrada debajo de él */
+.rsvp-layout{column-gap:clamp(40px,5.5vw,84px)}
+.rsvp-copy>p:not(.eyebrow),.rsvp-copy h3{max-width:none}
+.rsvp-photo{position:static;display:block;width:min(300px,64%);max-width:none;aspect-ratio:4/5;margin:46px auto 0}
+@media(max-width:850px){.rsvp-copy{max-width:none}.rsvp-photo{width:min(250px,62%);margin:34px auto 6px}}

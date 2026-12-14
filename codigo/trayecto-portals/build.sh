@@ -31,10 +31,12 @@ cp "$P/out/poster-v/t_31.9.jpg" "$P/poster-vertical.jpg"
 #    estrechándose hasta ser la línea de la pluma, hasta Portals, donde empieza la costa: brochazo.js) y un fundido
 #    final a papel para que el bucle no dé un salto. La película dura INTRO.pre + FILM.end (time.js): si cambian,
 #    el fundido (st = duración - 0.75) y la lámina (duración - 1.0) van con ellos.
+#    Los primeros 3 s (la foto quieta y el brochazo cruzándola: fotogramas 0-72) se codifican con más calidad
+#    (`zones`): con la calidad del resto, la foto salía blanda. La foto se prepara con `python3 tools/foto.py <original>`.
 WEB="$P/../public/video"
 mkdir -p "$WEB"
 node core/render/video.mjs "$P" --fps 24 --workers 5 --q 'panel=1&intro=1' --size 1200x1200 --out "$P/out/cabecera.mp4"
-ffmpeg -nostdin -y -loglevel error -i "$P/out/cabecera.mp4" -vf "fade=t=out:st=39.35:d=0.7:color=0xF5EEDE,scale=$CS" $ENC -crf 30 "$WEB/cabecera.mp4"
+ffmpeg -nostdin -y -loglevel error -i "$P/out/cabecera.mp4" -vf "fade=t=out:st=39.35:d=0.7:color=0xF5EEDE,scale=$CS" $ENC -crf 30 -x264-params "zones=0,50,q=24/51,72,q=27" "$WEB/cabecera.mp4"
 ffmpeg -nostdin -y -loglevel error -ss 39.1 -i "$P/out/cabecera.mp4" -frames:v 1 -update 1 -q:v 3 "$WEB/cabecera.jpg"
 
 # 5. la finca ya dibujada, en su sitio del mapa y sin rótulos, imagen fija 4:3 (línea de tiempo de «Un sí junto al mar…»)

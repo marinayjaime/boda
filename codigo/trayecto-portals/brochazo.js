@@ -13,12 +13,16 @@ const sm = x => { x = x < 0 ? 0 : x > 1 ? 1 : x; return x * x * (3 - 2 * x); }, 
 // hold: cuándo empieza la brocha; land: cuándo llega a Portals; fade: cuándo se va lo que queda del trazo
 export async function buildBrush({ PV, C0, d, hold, land, fade, CW, CH }) {
   const img = new Image(); img.src = './assets/retrato-foto.jpg'; await img.decode();
-  const w = img.naturalWidth, h = img.naturalHeight, k = w / PV.w;            // píxeles de foto por unidad de página
-  // la foto, en la tinta de la pluma (el negro es el sepia de la tinta; el blanco, el papel)
-  const PHOTO = document.createElement('canvas'); PHOTO.width = w; PHOTO.height = h; const pctx = PHOTO.getContext('2d'); pctx.drawImage(img, 0, 0);
-  const id = pctx.getImageData(0, 0, w, h), G = new Float32Array(w * h);
-  for (let i = 0; i < w * h; i++) { const g = id.data[i * 4] / 255; G[i] = g; for (let c = 0; c < 3; c++) id.data[i * 4 + c] = INK[c] + (255 - INK[c]) * g; }
-  pctx.putImageData(id, 0, 0);
+  // la foto entera (tools/foto.py la deja al doble de tamaño) es la que se ve; el arrastre trabaja sobre una copia de
+  // 642 px de ancho, que es la medida en la que están pensados sus números (y las vetas son borrosas de por sí)
+  const w = 642, h = Math.round(w * img.naturalHeight / img.naturalWidth), k = w / PV.w;            // píxeles de la copia por unidad de página
+  const tone = (cv, cw, ch) => {                 // a la tinta de la pluma: el negro es el sepia de la tinta; el blanco, el papel
+    const x = cv.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(img, 0, 0, cw, ch); const id = x.getImageData(0, 0, cw, ch), g = new Float32Array(cw * ch);
+    for (let i = 0; i < cw * ch; i++) { g[i] = id.data[i * 4] / 255; for (let c = 0; c < 3; c++) id.data[i * 4 + c] = INK[c] + (255 - INK[c]) * g[i]; }
+    x.putImageData(id, 0, 0); return g;
+  };
+  const PHOTO = document.createElement('canvas'); PHOTO.width = img.naturalWidth; PHOTO.height = img.naturalHeight; tone(PHOTO, PHOTO.width, PHOTO.height);
+  const SMALL = document.createElement('canvas'); SMALL.width = w; SMALL.height = h; const G = tone(SMALL, w, h);
 
   // ---------- el camino del trazo: sale recto del borde derecho de la foto y entra en Portals a favor de la costa ----------
   // (recto mientras es ancho; luego baja, pasa por el mar al sur del cabo, entra en la bahía, gira y llega a Portals desde el agua)
@@ -73,7 +77,7 @@ export async function buildBrush({ PV, C0, d, hold, land, fade, CW, CH }) {
     if (t >= fade[1]) return;
     const all = (1 - sm(seg(t, fade[0], fade[1]))) * sm(seg(t, 0, .3)), F = front(t), tf = c.getTransform();
     c.save(); c.globalCompositeOperation = 'multiply'; c.globalAlpha = all;
-    if (F < -46) { c.drawImage(PHOTO, PV.x, PV.y, PV.w, PV.h); c.restore(); return; }                 // la foto, quieta
+    if (F < -46) { c.imageSmoothingQuality = 'high'; c.drawImage(PHOTO, PV.x, PV.y, PV.w, PV.h); c.restore(); return; }                 // la foto, quieta
     rb.setTransform(1, 0, 0, 1, 0, 0); rb.clearRect(0, 0, CW, CH); rb.setTransform(tf); rb.drawImage(PHOTO, PV.x, PV.y, PV.w, PV.h);
     const im = rb.getImageData(0, 0, CW, CH), D = im.data, inv = tf.inverse(), z = Math.hypot(tf.a, tf.b), wEnd = 2.4 * zk, PH = PV.h;
     const PULL = 1250 * sm(seg(t, land - .05, land + 1.0));           // al llegar, la isla tira del hilo: lo que queda del trazo se recoge hacia Portals

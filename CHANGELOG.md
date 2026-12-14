@@ -9,6 +9,24 @@ Historial de todo lo que se ha ido haciendo en el proyecto, sesión a sesión. L
 
 Descartadas (2026-08-20, decisión explícita del usuario, no reabrir sin que lo pida): email de confirmación automático al invitado, cierre automático del formulario tras el 1 de mayo de 2027, botón de compartir por WhatsApp.
 
+## 2026-12-14 (11) (foto nueva en «¿Te vienes?», centrada bajo el texto, que ocupa todo el ancho hasta el formulario)
+
+Jaime: "sustituir la foto del ¿Te vienes? por esta que te adjunto y la centres respecto al texto de arriba […]. Que este texto debe ocupar el máximo de margen hasta el formulario."
+
+- **Foto nueva** junto al formulario: el selfi en blanco y negro que ha pasado Jaime (`codigo/public/assets/rsvp-pareja.jpg`, recorte vertical 4:5 alrededor de las caras, 880×1100). La anterior (`combined-medallion.jpg`) se queda en la carpeta, sin usar.
+- **El texto de apoyo ya no tiene ancho máximo**: ocupa toda su columna, y la columna llega más cerca del formulario (el hueco entre columnas baja del 12 % a unos 80 px).
+- **La foto va centrada bajo ese texto**, algo más grande que antes y con la misma inclinación; también en tableta y móvil.
+
+## 2026-12-14 (10) (la foto del arranque, más nítida)
+
+Jaime: "veo que la foto del principio tiene muy poca resolución, no?" (y señala el archivo original).
+
+- El archivo original es el que ya se usaba, y es pequeño: **642×1024 px, 95 KB** (WhatsApp lo reduce). En el vídeo la foto ocupa unos 830 px y en una pantalla retina de escritorio se estira hasta más de 1.000: de ahí la falta de definición. Además, la compresión del vídeo la ablandaba bastante (era lo que más se notaba).
+- **Más calidad en los primeros segundos del vídeo** (`zones` en `build.sh`: fotogramas 0–72): la foto conserva la textura de la piel y del pelo. La cabecera pasa de 4,3 a 5,1 MB.
+- **La foto se prepara mejor** (`codigo/trayecto-portals/tools/foto.py`, nuevo): recorte del original, ampliación al doble con un filtro fino y un punto de nitidez, en vez de dejar que el navegador la estire. El brochazo trabaja sobre una copia pequeña y no cambia.
+- No se ha usado un ampliador con inteligencia artificial: inventa detalle y puede cambiar las caras.
+- **Lo que de verdad lo arreglaría es la foto original a tamaño completo** (la del móvil o la cámara, enviada como archivo, por AirDrop o por correo, no como foto de WhatsApp). Con ella basta `python3 tools/foto.py <archivo>` y `sh build.sh`.
+
 ## 2026-12-14 (9) (la foto del arranque, de verdad; un brochazo se la lleva hasta el primer trazo de Mallorca)
 
 Jaime: "no me acaba de convencer en el hero que la foto nuestra se dibuje. La dejaría normal sin dibujar, durante 1,5 segundos y que luego haga una animación hiper chula como viajando a través de un pincel que acaba en el primer trazo de mallorca. Tiene que ser una transición super suave y altamente estilosa y cinematográfica".
