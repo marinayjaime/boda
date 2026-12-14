@@ -261,3 +261,7 @@ html.is-intro main>.cine-hero~*{opacity:0;transition:none}
 
 /* Los campos obligatorios: el asterisco, en el rojo de la línea de la ruta */
 .rsvp .field label>span:not(.radio-group span),.rsvp .field legend>span{color:#cf2038;font-weight:600}
+
+/* Preguntas frecuentes: sin numerar */
+.faq-item h3>button{grid-template-columns:1fr 20px}
+.faq-answer{padding-left:0}

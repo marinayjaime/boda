@@ -128,7 +128,7 @@
   "faq": [
     {
       "question": "¿Hay aparcamiento?",
-      "answer": "Sí, hay aparcamiento disponible en el mismo recinto de la finca — no hace falta buscar sitio en el pueblo."
+      "answer": "Sí, hay aparcamiento disponible en el mismo recinto de la finca."
     },
     {
       "question": "¿Puedo llevar a mis hijos?",
@@ -152,7 +152,7 @@
     },
     {
       "question": "¿Hasta cuándo puedo confirmar mi asistencia?",
-      "answer": "Antes del 1 de mayo de 2027, por favor — nos ayuda muchísimo a organizarlo todo con tiempo."
+      "answer": "Antes del 1 de mayo de 2027."
     }
   ],
   "locations": [

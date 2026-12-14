@@ -9,6 +9,15 @@ Historial de todo lo que se ha ido haciendo en el proyecto, sesión a sesión. L
 
 Descartadas (2026-08-20, decisión explícita del usuario, no reabrir sin que lo pida): email de confirmación automático al invitado, cierre automático del formulario tras el 1 de mayo de 2027, botón de compartir por WhatsApp.
 
+## 2026-12-14 (5) (preguntas frecuentes: sin numerar y dos respuestas más cortas)
+
+Jaime: que las preguntas no vayan enumeradas, y quitar un fragmento de la primera respuesta y otro de la última.
+
+- Las preguntas frecuentes ya no llevan «01, 02…» delante; la respuesta se alinea con la pregunta.
+- «¿Hay aparcamiento?»: «Sí, hay aparcamiento disponible en el mismo recinto de la finca.» (fuera «— no hace falta buscar sitio en el pueblo»).
+- «¿Hasta cuándo puedo confirmar mi asistencia?»: «Antes del 1 de mayo de 2027.» (fuera «por favor — nos ayuda muchísimo a organizarlo todo con tiempo»).
+- Cambiado a la vez en `src/content.json` y `reference/inventario-contenidos.json` (tienen que ser idénticos).
+
 ## 2026-12-14 (4) (el plano final dura más; los dos autobuses de la línea de tiempo, animados; asteriscos en rojo)
 
 Jaime: dejar más tiempo la escena final del vídeo (al menos 3 s antes de volver a empezar), los asteriscos del formulario en rojo, el autobús de las 18:00 animado sobre la carretera con veleros navegando y delfines saltando en bucle, el de las 03:00 animado con solo veleros dormidos y la luna reflejada en el mar, y que los delfines del vídeo de arriba salten sobre agua, no sobre blanco.
