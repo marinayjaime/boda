@@ -1,5 +1,5 @@
-import {useEffect,useRef,useState} from 'react';
-import {ArrowUpRight,Plus,Minus} from '@phosphor-icons/react';
+import {useEffect,useRef} from 'react';
+import {ArrowUpRight} from '@phosphor-icons/react';
 import content from './content.json';
 const external={target:'_blank',rel:'noopener noreferrer'};
 
@@ -69,7 +69,21 @@ export function VenueChapter({motion=true}){
   </li>)}</ol>
  </section>;
 }
+// Alojamiento: una lista corta y fina. A la izquierda el título, la nota y el enlace a Booking; a la derecha los cuatro
+// sitios, cada uno con su foto pequeña, una línea de texto y el enlace al mapa. La finca de la boda va la primera, en una
+// tarjeta un punto más clara, con su aviso. Todo a la vista: sin desplegables.
 export function StayExplorer(){
- const [active,setActive]=useState(0);
- return <section id="alojamiento" className="stay-explorer section" aria-labelledby="stay-title"><div className="stay-intro"><p className="eyebrow">Para quedarse un poco más</p><h2 id="stay-title">Despertar <em>en Mallorca.</em></h2><p>{content.stayIntro}</p></div><div className="stay-atlas"><div className="stay-atlas-photo"><img key={active} src={'./'+content.stays[active].image.src} alt={content.stays[active].image.alt} loading="lazy"/><span>0{active+1} / 04 · ALARÓ</span></div><div className="stay-choices">{content.stays.map((s,i)=><article key={s.name} className={active===i?'is-open':''}><h3><button aria-expanded={active===i} aria-controls={`stay-detail-${i}`} onClick={()=>setActive(i)}><span className="index-label">0{i+1}</span><span>{s.name}</span>{active===i?<Minus size={22}/>:<Plus size={22}/>}</button></h3><div id={`stay-detail-${i}`} hidden={active!==i} className="stay-choice-detail">{s.badge&&<p className="eyebrow">{s.badge}</p>}{s.paragraphs.map((p,j)=><p key={j}>{p}</p>)}<a href={s.link} {...external} className="text-link">Ver en Google Maps <ArrowUpRight size={18}/></a></div></article>)}<a href={content.booking} {...external} className="button button--outline">Ver más alojamientos en Mallorca <ArrowUpRight size={18}/></a></div></div></section>;
+ return <section id="alojamiento" className="stays section" aria-labelledby="stay-title">
+  <div className="stays-head reveal"><p className="eyebrow">Para quedarse un poco más</p><h2 id="stay-title">Alojamiento</h2><p>{content.stayIntro}</p></div>
+  <ul className="stays-list">{content.stays.map(s=><li key={s.name} className={`stays-row reveal${s.badge?' is-venue':''}`}>
+   <div className="stays-thumb"><img src={'./'+s.image.src} alt={s.image.alt} width={s.image.width} height={s.image.height} loading="lazy"/></div>
+   <div className="stays-text">
+    {s.badge&&<p className="stays-badge">{s.badge}</p>}
+    <h3>{s.name}</h3>
+    {s.paragraphs.map((t,j)=><p key={j} className={j?'stays-note':undefined}>{t}</p>)}
+    <a href={s.link} {...external} className="stays-map">Ver en Google Maps <ArrowUpRight size={15}/></a>
+   </div>
+  </li>)}</ul>
+  <a href={content.booking} {...external} className="button button--outline stays-more reveal">Ver más alojamientos en Mallorca <ArrowUpRight size={18}/></a>
+ </section>;
 }

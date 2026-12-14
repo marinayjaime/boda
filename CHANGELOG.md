@@ -9,6 +9,15 @@ Historial de todo lo que se ha ido haciendo en el proyecto, sesión a sesión. L
 
 Descartadas (2026-08-20, decisión explícita del usuario, no reabrir sin que lo pida): email de confirmación automático al invitado, cierre automático del formulario tras el 1 de mayo de 2027, botón de compartir por WhatsApp.
 
+## 2026-12-14 (14) (alojamiento rediseñado: título «Alojamiento» y lista compacta)
+
+Jaime: "esto de Despertar en Mallorca. lo cambiaría por Alojamiento. y haría un rediseño mejor. Ahora me parece muy tosco y demasiado grande, no sé, no es estiloso".
+
+- **El título es «Alojamiento»** (antes «Despertar en Mallorca.»).
+- **Fuera la foto gigante y el desplegable numerado.** Ahora es una lista corta: a la izquierda el título, la nota y el botón de Booking; a la derecha los cuatro sitios a la vista, cada uno con su foto pequeña (132 px, que además se ve nítida: los originales miden 700 px), el nombre, una línea de texto y «Ver en Google Maps». La finca de la boda va la primera, en una tarjeta un punto más clara y con su aviso en una pastilla.
+- En tableta y móvil, una sola columna con el botón de Booking al final. Textos, fotos y enlaces son los mismos (`StayExplorer` en `src/WeddingChapters.jsx`; estilos `.stays*` al final de `src/experience.css`).
+- Pendiente aparte: el enlace de Booking que a Jaime le abre con la fecha de hoy y sin Mallorca (sin resolver; falta saber en qué dispositivo le pasa).
+
 ## 2026-12-14 (13) (el arranque, sin efectos: la foto aparece y se desvanece)
 
 Jaime: "No me acaba de convencer el efecto de pintura arrastrada después de la foto". Marina propone: "simplemente que se diluya, o sea, aparece la foto y va bajando opacidad hasta desaparecer y ya luego la animación".
