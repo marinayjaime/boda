@@ -4,13 +4,14 @@ import {ArrowDown} from '@phosphor-icons/react';
 // Portada: a la izquierda los nombres y la fecha; a la derecha, la película del trayecto en un panel sin marco
 // (codigo/trayecto-portals con ?panel=1&intro=1; `sh build.sh` allí regenera public/video/cabecera*), en bucle y sin
 // controles. En móvil, nombres arriba y la película debajo.
-// La película empieza en el papel en blanco: una pluma dibuja a Marina y Jaime (a partir de una foto suya) y su último
-// trazo sigue, sin levantarse, hasta la costa de Mallorca: retrato e isla son una sola línea. Todo va dentro del vídeo.
-// Al entrar solo se ven los nombres y el papel; en cuanto el dibujo arranca entran el menú, la fecha y el botón.
+// La película empieza con la foto de Marina y Jaime, de verdad y quieta un segundo y medio; después un brochazo se la
+// lleva y viaja, estrechándose hasta ser la línea de la pluma, hasta Portals, donde esa línea empieza la costa de
+// Mallorca. Todo va dentro del vídeo. Al entrar solo se ven los nombres y la foto; cuando el brochazo arranca entran
+// el menú, la fecha y el botón.
 // Cualquier gesto lo adelanta. Sin movimiento no hay vídeo: se enseña la lámina terminada.
 const FILM={src:'./video/cabecera.mp4',still:'./video/cabecera.jpg',size:1200};
-const HOLD=1300,OPEN=3000;      // lo que tarda en entrar lo demás desde que arranca la película, y lo que dura esa entrada
-const ALT="Marina y Jaime riéndose, dibujados a pluma; la misma línea sigue hasta Mallorca dibujada a pluma y acuarela: la Ermita de Portals, en Portals Nous, donde es la ceremonia, y una línea roja que cruza la isla hasta la Finca S'Olivaret, en Alaró, donde es la celebración.";
+const HOLD=1600,OPEN=3000;      // lo que tarda en entrar lo demás desde que arranca la película, y lo que dura esa entrada
+const ALT="Una foto de Marina y Jaime riéndose; un brochazo de tinta se la lleva y se convierte en la línea que dibuja Mallorca a pluma y acuarela: la Ermita de Portals, en Portals Nous, donde es la ceremonia, y una línea roja que cruza la isla hasta la Finca S'Olivaret, en Alaró, donde es la celebración.";
 const ALT_STILL="Mallorca dibujada a pluma y acuarela: la Ermita de Portals, en Portals Nous, donde es la ceremonia, y una línea roja que cruza la isla hasta la Finca S'Olivaret, en Alaró, donde es la celebración.";
 
 export default function HeroExperience({motion}){

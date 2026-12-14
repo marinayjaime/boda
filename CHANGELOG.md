@@ -9,6 +9,17 @@ Historial de todo lo que se ha ido haciendo en el proyecto, sesión a sesión. L
 
 Descartadas (2026-08-20, decisión explícita del usuario, no reabrir sin que lo pida): email de confirmación automático al invitado, cierre automático del formulario tras el 1 de mayo de 2027, botón de compartir por WhatsApp.
 
+## 2026-12-14 (9) (la foto del arranque, de verdad; un brochazo se la lleva hasta el primer trazo de Mallorca)
+
+Jaime: "no me acaba de convencer en el hero que la foto nuestra se dibuje. La dejaría normal sin dibujar, durante 1,5 segundos y que luego haga una animación hiper chula como viajando a través de un pincel que acaba en el primer trazo de mallorca. Tiene que ser una transición super suave y altamente estilosa y cinematográfica".
+
+- **La foto ya no se dibuja: se ve tal cual** (en la tinta sepia de la película), quieta alrededor de un segundo y medio, con la cámara acercándose muy despacio.
+- **El brochazo** (`codigo/trayecto-portals/brochazo.js`, nuevo): una brocha plana cruza la foto de izquierda a derecha y la deshace en vetas de tinta, con huecos de pincel seco; sigue más allá como un trazo ancho que se estrecha y se oscurece hasta quedarse en una línea de pluma. La cámara viaja con ella (se mete en las vetas en lo más rápido, con desenfoque de movimiento), la línea entra por el mar en la bahía, hace un rizo y llega a Portals: **ese mismo punto y esa misma dirección son el primer trazo de la costa**. Al llegar, lo que queda del trazo se recoge hacia Portals y desaparece mientras la isla se dibuja.
+- El arranque dura 4,6 s (antes 5,6); la cabecera entera, 40,1 s. En la web, el menú, la fecha y el botón entran cuando arranca el brochazo (`HOLD` 1600 ms en `src/HeroExperience.jsx`); texto alternativo del vídeo actualizado.
+- Fuera el retrato a pluma: `tools/retrato.py` y `assets/retrato-lineas.json` se han borrado (siguen en el historial de git).
+- Interpretación mía de "viajando a través de un pincel": la cámara va dentro de la pincelada que se lleva la foto. Si la idea era otra (por ejemplo, ver el pincel como objeto), se cambia.
+- No comprobado: la suavidad a velocidad real (solo se ha revisado fotograma a fotograma).
+
 ## 2026-12-14 (8) (sección discreta con el IBAN y botón de copiar; el botón de enviar, animado y sin flecha)
 
 Jaime: una sección discreta con el IBAN para los regalos (de momento con un número inventado), con un botón de copiar que al pulsarlo saque un mensajito «IBAN copiado»; y una animación al pulsar «Enviar confirmación», quitándole la flecha.

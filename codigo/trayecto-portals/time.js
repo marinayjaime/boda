@@ -39,11 +39,11 @@ const HERO = {
 export const IS_HERO = new URLSearchParams(location.search).has('hero');
 // Cabecera de la web (?panel=1): la película entera en un panel cuadrado, con la composición vertical y sin la fecha ni «Mallorca» (van en HTML, al lado).
 export const IS_PANEL = new URLSearchParams(location.search).has('panel');
-// Arranque de la cabecera (?panel=1&intro=1): antes de la isla, Marina y Jaime dibujados a pluma desde el papel en
-// blanco (contornos, luego las caras, luego el sombreado a rayas; deprisa, que son miles de trazos). El último trazo del
-// retrato no se levanta: sigue en una sola línea hasta Portals y allí se convierte en la costa. La cámara va con la
-// pluma y después se abre al plano general. Toda la película se retrasa `pre` segundos.
+// Arranque de la cabecera (?panel=1&intro=1): antes de la isla, la foto de Marina y Jaime, de verdad y quieta (`hold`
+// segundos); después un brochazo se la lleva y viaja, estrechándose hasta ser la línea de la pluma, hasta Portals: llega
+// en `land`, justo cuando esa línea empieza la costa (land = pre + coast[0]). La cámara va con la brocha y después se
+// abre al plano general (`out`); lo que queda del trazo se va en `fade`. Toda la película se retrasa `pre` segundos.
 export const IS_INTRO = IS_PANEL && new URLSearchParams(location.search).has('intro');
-export const INTRO = { contours: [0.3, 1.5], faces: [1.4, 2.4], hatch: [2.3, 4.3], last: [4.3, 4.6], link: [4.6, 5.9], pre: 5.6, out: [6.05, 8.5], fade: [6.3, 7.5] };
+export const INTRO = { hold: 1.7, land: 4.9, pre: 4.6, out: [5.05, 7.5], fade: [5.3, 6.5] };
 const shift = (o, d) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, Array.isArray(v) ? v.map(x => x + d) : v + d]));
 export const T = IS_HERO ? HERO : IS_INTRO ? shift(FILM, INTRO.pre) : FILM;

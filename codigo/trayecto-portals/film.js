@@ -7,6 +7,7 @@ import { buildSeaLife, drawSeaLife, POOLS } from './mar.js';
 import { CW, CH, PORTRAIT, W, H, ISLAND, P, F, EV, FV, PALMA, COMPASS, TRAIL, trailAt, headU, headTime, strokes, addStroke, schedule, buildSea, buildColor, SEA_SKIP, C } from './map.js';
 import { ermita, finca } from './vignettes.js';
 import { buildScene, LOOP } from './escenas.js';
+import { buildBrush } from './brochazo.js';
 
 const canvas = document.getElementById('c'); canvas.width = CW; canvas.height = CH;
 const ctx = canvas.getContext('2d');
@@ -74,29 +75,27 @@ function drawWashes(c, v, t, tb, zk) {
   c.restore();
 }
 
-// ---------- El retrato del arranque (solo en la cabecera de la web) ----------
-// Marina y Jaime, dibujados a pluma desde el papel en blanco: contornos y sombreado a rayas (assets/retrato-lineas.json,
-// que saca tools/retrato.py de assets/retrato-foto.jpg). El último trazo sigue, sin levantar la pluma, hasta el punto de
-// Portals donde arranca la costa: retrato e isla son una sola línea. El retrato vive fuera de la página, a la izquierda
-// de la isla (en el plano general no se ve), y la línea que los une se va cuando la cámara se abre.
+// ---------- El arranque (solo en la cabecera de la web) ----------
+// La foto de Marina y Jaime, de verdad y quieta un segundo y medio; después un brochazo se la lleva (brochazo.js): la
+// deshace en vetas de tinta, sigue más allá como un trazo ancho que se estrecha hasta quedarse en la línea de la pluma
+// y entra en Portals, donde esa misma línea empieza la costa. La cámara va con la brocha. La foto vive fuera de la
+// página, a la izquierda de la isla (en el plano general no se ve), y lo que queda del trazo se va cuando la cámara se abre.
 const PV = { w: 620 }, ZP = .86 * 1080 / (620 * 802 / 642);
-let LINK = null;
+let BR = null, CAMI = null;
 if (IS_INTRO) {
-  const js = await fetch('./assets/retrato-lineas.json').then(r => r.json());
-  PV.h = PV.w * js.aspect; PV.x = 1505 - 540 / .335 - 300 - PV.w; PV.y = P[1] - 110 - PV.h / 2; PV.cx = PV.x + PV.w / 2; PV.cy = PV.y + PV.h / 2;
-  const X = p => [PV.x + p[0] * PV.w, PV.y + p[1] * PV.w]; let seed = 900;
-  const lay = (lines, o, win, lift) => schedule(lines.map(l => addStroke(l.map(X), { ...o, seed: seed++ }, 0, 0, { k: 'retrato' })), win[0], win[1], lift);
-  lay(js.contours, { w: 1.15, wob: .35, over: 1.5, freq: .03 }, INTRO.contours, 8);
-  lay(js.faces, { w: .6, wob: .12, over: .6, step: 5, smooth: false }, INTRO.faces, 3);
-  lay(js.hatch, { w: .66, wob: .2, over: 1.2, step: 9, smooth: false }, INTRO.hatch, 4);
-  lay(js.last, { w: 1.15, wob: .35, over: 0, freq: .03 }, INTRO.last, 0);
-  // la línea que une: sale del final del último trazo, baja por el mar, rodea el cabo y entra en Portals ya en la dirección de la costa
-  const E = X(js.last[0][js.last[0].length - 1]), cs = strokes.find(s => s.k === 'coast').st.P, C0 = cs[0], dl = Math.hypot(cs[4][0] - C0[0], cs[4][1] - C0[1]), d = [(cs[4][0] - C0[0]) / dl, (cs[4][1] - C0[1]) / dl];
-  const B1 = [E[0] + 640, E[1] + 620], B2 = [C0[0] - d[0] * 250 + 150, C0[1] - d[1] * 250 + 440];
-  const bez = u => { const v = 1 - u, a = v * v * v, b = 3 * v * v * u, c = 3 * v * u * u, e = u * u * u; return [a * E[0] + b * B1[0] + c * B2[0] + e * C0[0], a * E[1] + b * B1[1] + c * B2[1] + e * C0[1]]; };
-  const pts = [...Array(81)].map((_, i) => bez(i / 80));
-  const st = addStroke(pts, { w: 2.3, wob: .5, over: 0, seed: 899, freq: .01, step: 3 }, INTRO.link[0], INTRO.link[1] - INTRO.link[0], { k: 'union', fade: INTRO.fade }).st;
-  LINK = { st, C0, at: u => { const s = clamp(u) * st.L; let i = 1; while (i < st.S.length - 1 && st.S[i] < s) i++; const k = (s - st.S[i - 1]) / (st.S[i] - st.S[i - 1] || 1); return [lerp(st.P[i - 1][0], st.P[i][0], k), lerp(st.P[i - 1][1], st.P[i][1], k)]; } };
+  PV.h = PV.w * 802 / 642; PV.x = 1505 - 540 / .335 - 1400 - PV.w; PV.y = P[1] - 110 - PV.h / 2; PV.cx = PV.x + PV.w / 2; PV.cy = PV.y + PV.h / 2;
+  const cs = strokes.find(s => s.k === 'coast').st.P, C0 = cs[0], dl = Math.hypot(cs[4][0] - C0[0], cs[4][1] - C0[1]), d = [(cs[4][0] - C0[0]) / dl, (cs[4][1] - C0[1]) / dl];
+  BR = await buildBrush({ PV, C0, d, hold: INTRO.hold, land: INTRO.land, fade: INTRO.fade, CW, CH });
+  // la cámara: quieta en la foto (acercándose un pelo), luego con la brocha (que va por delante, a la derecha del
+  // encuadre), abriendo un poco en lo más rápido y ladeándose con la curva; llega a Portals a la vez que ella
+  const smax = (a, b) => .5 * (a + b + Math.sqrt((a - b) * (a - b) + 3600));
+  CAMI = t => {
+    const u = clamp((t - INTRO.hold) / (INTRO.land - INTRO.hold)), e = ss(u), fl = Math.pow(Math.sin(Math.PI * e), 1.15);
+    const q = Math.min(BR.total, smax(PV.w / 2 - 3, BR.headQ(t) - 270 * Math.pow(Math.sin(Math.PI * u), .8))), p = BR.at(q), sp = 230 * Math.pow(Math.sin(Math.PI * e), .6);
+    let cx = 0, cy = 0; for (let i = -6; i <= 6; i++) { const r = BR.at(clamp(q + i / 6 * sp, 0, BR.total)); cx += r[0] / 13; cy += r[1] / 13; }       // la cámara redondea las curvas del trazo
+    const st = ss(clamp((u - .6) / .27)); cx = lerp(cx, BR.C0[0], st); cy = lerp(cy, BR.C0[1], st);                    // y llega antes que la brocha: el último rizo se dibuja con el encuadre ya quieto
+    return { cx, cy, z: ZP * (t < INTRO.hold ? 1 + .03 * t / INTRO.hold : (1.03 + .01 * u) * (1 + .3 * Math.exp(-Math.pow((u - .4) / .15, 2)) - .16 * Math.pow(Math.sin(Math.PI * clamp((u - .46) / .54)), 1.3))), rot: -.07 * Math.sin(p[2]) * fl };
+  };
 }
 
 // ---------- Corazón y línea roja ----------
@@ -139,10 +138,8 @@ function camera(t) {
   if (SCENE) return { cx: BV.ox + 120, cy: BV.oy + 84, z: 4.16 };
   if (IS_HERO) { const d = eoq(seg(t, 0, T.end)); return { cx: HEROCAM.cx, cy: HEROCAM.cy, z: HEROCAM.z * (.94 + .06 * d) }; }
   if (IS_INTRO && t < INTRO.out[1]) {
-    const CI = { cx: LINK.C0[0], cy: LINK.C0[1], z: ZP * 1.04 };
-    if (t < INTRO.link[0]) return { cx: PV.cx, cy: PV.cy, z: ZP * (1 + .04 * seg(t, 0, INTRO.link[0])) };
-    if (t < INTRO.out[0]) { const h = LINK.at(seg(t - .09, ...INTRO.link)), e = ss(seg(t, INTRO.link[0], INTRO.link[0] + .45)); return { cx: lerp(PV.cx, h[0], e), cy: lerp(PV.cy, h[1], e), z: CI.z }; }   // la cámara va con la pluma
-    return zl(CI, WIDE, eio(seg(t, ...INTRO.out)));
+    if (t < INTRO.out[0]) return CAMI(t);
+    return zl({ ...CAMI(INTRO.out[0]), rot: 0 }, WIDE, eio(seg(t, ...INTRO.out)));
   }
   const A0 = { ...WIDE, z: WIDE.z * .95 };
   if (t < T.zoom1[0]) { const c = IS_INTRO ? WIDE : zl({ ...WIDE, z: WIDE.z * .93 }, WIDE, ss(seg(t, 0, T.zoom1[0] - .5))); return { ...c, z: c.z * (1 - .05 * ss(seg(t, T.zoom1[0] - .36, T.zoom1[0]))) }; }
@@ -188,6 +185,7 @@ function frame(c, t) {
   drawWashes(c, ERM, t, T.ermBloom, zk); drawWashes(c, FIN, t, T.finBloom, zk);
   if (BUS) { drawWashes(c, BUS, t, .5, zk); c.globalCompositeOperation = 'source-over'; c.fillStyle = 'rgba(250,240,205,.94)';      // gouache: la luna y las estrellas
     for (const l of BUS.lights ?? []) { c.beginPath(); if (l.poly) l.poly.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); else c.arc(l.x, l.y, l.r, 0, TAU); c.fill(); } }
+  if (BR) BR.draw(c, t, zk);             // la foto del arranque y el brochazo que se la lleva
   // tinta
   c.globalCompositeOperation = 'multiply'; c.lineCap = 'round';
   for (const s of strokes) stroke(c, s, t, zk, vr);
@@ -212,7 +210,7 @@ function frame(c, t) {
 // desenfoque de movimiento real en los zooms bruscos y en los alejamientos (media de subfotogramas)
 const tmp = document.createElement('canvas'); tmp.width = CW; tmp.height = CH; const tctx = tmp.getContext('2d');
 const acc = document.createElement('canvas'); acc.width = CW; acc.height = CH; const actx = acc.getContext('2d');
-const FAST = IS_HERO ? [] : [[T.zoom1[0] - .05, T.zoom1[1] + .12], [T.zoom2[0] - .05, T.zoom2[1] + .12], [T.back1[0], T.back1[1]], ...(IS_INTRO ? [[INTRO.link[0] + .1, INTRO.link[1]]] : [])];
+const FAST = IS_HERO ? [] : [[T.zoom1[0] - .05, T.zoom1[1] + .12], [T.zoom2[0] - .05, T.zoom2[1] + .12], [T.back1[0], T.back1[1]], ...(IS_INTRO ? [[INTRO.hold + .1, INTRO.land + .1]] : [])];
 const NOBLUR = q.get('noblur');
 window.DUR = SCENE ? LOOP : T.end;
 window.render = t => {
