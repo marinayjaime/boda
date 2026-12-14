@@ -9,6 +9,14 @@ Historial de todo lo que se ha ido haciendo en el proyecto, sesión a sesión. L
 
 Descartadas (2026-08-20, decisión explícita del usuario, no reabrir sin que lo pida): email de confirmación automático al invitado, cierre automático del formulario tras el 1 de mayo de 2027, botón de compartir por WhatsApp.
 
+## 2026-12-14 (8) (sección discreta con el IBAN y botón de copiar; el botón de enviar, animado y sin flecha)
+
+Jaime: una sección discreta con el IBAN para los regalos (de momento con un número inventado), con un botón de copiar que al pulsarlo saque un mensajito «IBAN copiado»; y una animación al pulsar «Enviar confirmación», quitándole la flecha.
+
+- **El regalo** (`Gift` en `src/App.jsx`, `#regalo`): al final de la página, tras las preguntas, sin entrada en el menú. Titular pequeño «Vuestra presencia es nuestro mejor regalo.», una línea de texto y el IBAN en una caja con su botón «Copiar». Al pulsarlo copia el número sin espacios y sale el mensajito «IBAN copiado» (2,6 s); si el navegador no deja copiar, lo dice y el número se puede seleccionar a mano.
+- **El IBAN es de mentira: `ES00 1234 5678 9012 3456 7890`.** Los dígitos de control «00» no existen, así que ningún banco lo acepta: nadie puede enviar dinero a una cuenta ajena por error. **Hay que cambiarlo por el real** en `gift.iban` (en `src/content.json` y `reference/inventario-contenidos.json`, a la vez). El titular y la frase los redactó Claude.
+- **Botón «Enviar confirmación»:** sin flecha y con el texto centrado. Al pulsar se encoge un punto; mientras envía dice «Enviando…» y corre una línea por debajo; al llegar se pone verde, se asienta y dice «Confirmación enviada» con un visto que se dibuja de un trazo. Vuelve a «Enviar confirmación» en cuanto se toca otra vez el formulario. Con «reducir movimiento», los mismos estados sin animación.
+
 ## 2026-12-14 (7) (un punto delante de cada pregunta frecuente)
 
 Jaime: que las preguntas tengan un «bullet», para que se sepa dónde empieza cada una.

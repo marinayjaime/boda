@@ -163,6 +163,10 @@
       "answer": "Antes del 1 de mayo de 2027."
     }
   ],
+  "gift": {
+    "intro": "Si además queréis tener un detalle con nosotros, podéis hacerlo en esta cuenta.",
+    "iban": "ES00 1234 5678 9012 3456 7890"
+  },
   "locations": [
     {
       "name": "Ermita de Portals",
