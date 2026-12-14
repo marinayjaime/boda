@@ -262,6 +262,8 @@ html.is-intro main>.cine-hero~*{opacity:0;transition:none}
 /* Los campos obligatorios: el asterisco, en el rojo de la línea de la ruta */
 .rsvp .field label>span:not(.radio-group span),.rsvp .field legend>span{color:#cf2038;font-weight:600}
 
-/* Preguntas frecuentes: sin numerar */
+/* Preguntas frecuentes: sin numerar, cada una con su punto delante (se ve dónde empieza); la respuesta, alineada con el texto */
 .faq-item h3>button{grid-template-columns:1fr 20px}
-.faq-answer{padding-left:0}
+.faq-item h3>button>span:first-child{position:relative;padding-left:22px}
+.faq-item h3>button>span:first-child::before{content:"";position:absolute;left:1px;top:.7em;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--leaf,#55663f)}
+.faq-answer{padding-left:22px}

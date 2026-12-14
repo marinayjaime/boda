@@ -9,6 +9,12 @@ Historial de todo lo que se ha ido haciendo en el proyecto, sesión a sesión. L
 
 Descartadas (2026-08-20, decisión explícita del usuario, no reabrir sin que lo pida): email de confirmación automático al invitado, cierre automático del formulario tras el 1 de mayo de 2027, botón de compartir por WhatsApp.
 
+## 2026-12-14 (7) (un punto delante de cada pregunta frecuente)
+
+Jaime: que las preguntas tengan un «bullet», para que se sepa dónde empieza cada una.
+
+- Cada pregunta lleva delante un punto verde oliva (sin números); la respuesta se alinea con el texto de la pregunta, no con el punto.
+
 ## 2026-12-14 (6) (dos preguntas frecuentes nuevas)
 
 Jaime: añadir «¿A qué hora tengo que estar en la ermita?» (la ceremonia es a las 17:00, estar alrededor de las 16:30) y la de las alergias.
