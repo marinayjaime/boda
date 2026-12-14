@@ -9,6 +9,15 @@ Historial de todo lo que se ha ido haciendo en el proyecto, sesión a sesión. L
 
 Descartadas (2026-08-20, decisión explícita del usuario, no reabrir sin que lo pida): email de confirmación automático al invitado, cierre automático del formulario tras el 1 de mayo de 2027, botón de compartir por WhatsApp.
 
+## 2026-12-14 (13) (el arranque, sin efectos: la foto aparece y se desvanece)
+
+Jaime: "No me acaba de convencer el efecto de pintura arrastrada después de la foto". Marina propone: "simplemente que se diluya, o sea, aparece la foto y va bajando opacidad hasta desaparecer y ya luego la animación".
+
+- **Fuera el brochazo** y el viaje de la cámara hasta Portals (`brochazo.js` borrado; sigue en el historial de git).
+- **La foto aparece** con un fundido corto, centrada en el panel, **se queda quieta** alrededor de un segundo y medio (acercándose apenas) **y baja de opacidad hasta desaparecer**. Justo entonces empieza el primer trazo de la isla y la película sigue igual que siempre.
+- El arranque dura 2,75 s (antes 4,6) y la cabecera 38,25 s. Los primeros segundos del vídeo siguen codificados con más calidad para que la foto no salga blanda.
+- No comprobado: el ritmo del fundido a velocidad real (revisado fotograma a fotograma).
+
 ## 2026-12-14 (12) (el IBAN, justo después del formulario)
 
 Jaime: "el iban lo pondria justo despues del formulario".

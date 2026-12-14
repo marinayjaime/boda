@@ -24,6 +24,7 @@
 - 14 de diciembre de 2026 (10): a Jaime la foto del arranque le pareció de muy poca resolución. **El original que hay es pequeño (642×1024 px, pasado por WhatsApp)**; no hay otro. Se exprime con `trayecto-portals/tools/foto.py` (recorte, ampliación ×2 con Lanczos y nitidez suave → `assets/retrato-foto.jpg`) y codificando con más calidad los 3 primeros segundos del vídeo (`zones` en `build.sh`; la cabecera pesa ≈5,1 MB). **Si Jaime da la foto original a tamaño completo, pasarla por `tools/foto.py` y regenerar la cabecera.** No se usa un ampliador con IA: inventaría rasgos en las caras.
 - 14 de diciembre de 2026 (11): en «¿Te vienes?» la foto es `public/assets/rsvp-pareja.jpg` (selfi en blanco y negro dado por Jaime), **centrada bajo el texto de apoyo**, y ese texto **ocupa todo el ancho de su columna, hasta el formulario** (sin ancho máximo).
 - 14 de diciembre de 2026 (12): **la sección del IBAN (`Gift`) va justo después del formulario**, antes de las preguntas frecuentes (que cierran la página), no al final.
+- 14 de diciembre de 2026 (13): a Jaime tampoco le convenció el brochazo ("el efecto de pintura arrastrada"). **Decisión, a propuesta de Marina: sin efectos. La foto aparece, se queda quieta y baja de opacidad hasta desaparecer; después empieza la animación** (`photo()` en `trayecto-portals/film.js`, `INTRO` en `time.js`; la cabecera dura 38,25 s). Ya no existe `brochazo.js`. No volver a proponer transiciones elaboradas para la foto si no las piden.
 
 # Prototype Instructions
 

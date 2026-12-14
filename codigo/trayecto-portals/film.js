@@ -7,7 +7,6 @@ import { buildSeaLife, drawSeaLife, POOLS } from './mar.js';
 import { CW, CH, PORTRAIT, W, H, ISLAND, P, F, EV, FV, PALMA, COMPASS, TRAIL, trailAt, headU, headTime, strokes, addStroke, schedule, buildSea, buildColor, SEA_SKIP, C } from './map.js';
 import { ermita, finca } from './vignettes.js';
 import { buildScene, LOOP } from './escenas.js';
-import { buildBrush } from './brochazo.js';
 
 const canvas = document.getElementById('c'); canvas.width = CW; canvas.height = CH;
 const ctx = canvas.getContext('2d');
@@ -76,26 +75,21 @@ function drawWashes(c, v, t, tb, zk) {
 }
 
 // ---------- El arranque (solo en la cabecera de la web) ----------
-// La foto de Marina y Jaime, de verdad y quieta un segundo y medio; después un brochazo se la lleva (brochazo.js): la
-// deshace en vetas de tinta, sigue más allá como un trazo ancho que se estrecha hasta quedarse en la línea de la pluma
-// y entra en Portals, donde esa misma línea empieza la costa. La cámara va con la brocha. La foto vive fuera de la
-// página, a la izquierda de la isla (en el plano general no se ve), y lo que queda del trazo se va cuando la cámara se abre.
-const PV = { w: 620 }, ZP = .86 * 1080 / (620 * 802 / 642);
-let BR = null, CAMI = null;
+// Idea de Marina: sin efectos. La foto de los dos aparece, se queda quieta (la cámara se acerca un pelo) y se va
+// bajando de opacidad hasta desaparecer; entonces empieza la película. Va centrada en el panel, en la tinta de la pluma.
+let PHOTO = null;
 if (IS_INTRO) {
-  PV.h = PV.w * 802 / 642; PV.x = 1505 - 540 / .335 - 1400 - PV.w; PV.y = P[1] - 110 - PV.h / 2; PV.cx = PV.x + PV.w / 2; PV.cy = PV.y + PV.h / 2;
-  const cs = strokes.find(s => s.k === 'coast').st.P, C0 = cs[0], dl = Math.hypot(cs[4][0] - C0[0], cs[4][1] - C0[1]), d = [(cs[4][0] - C0[0]) / dl, (cs[4][1] - C0[1]) / dl];
-  BR = await buildBrush({ PV, C0, d, hold: INTRO.hold, land: INTRO.land, fade: INTRO.fade, CW, CH });
-  // la cámara: quieta en la foto (acercándose un pelo), luego con la brocha (que va por delante, a la derecha del
-  // encuadre), abriendo un poco en lo más rápido y ladeándose con la curva; llega a Portals a la vez que ella
-  const smax = (a, b) => .5 * (a + b + Math.sqrt((a - b) * (a - b) + 3600));
-  CAMI = t => {
-    const u = clamp((t - INTRO.hold) / (INTRO.land - INTRO.hold)), e = ss(u), fl = Math.pow(Math.sin(Math.PI * e), 1.15);
-    const q = Math.min(BR.total, smax(PV.w / 2 - 3, BR.headQ(t) - 270 * Math.pow(Math.sin(Math.PI * u), .8))), p = BR.at(q), sp = 230 * Math.pow(Math.sin(Math.PI * e), .6);
-    let cx = 0, cy = 0; for (let i = -6; i <= 6; i++) { const r = BR.at(clamp(q + i / 6 * sp, 0, BR.total)); cx += r[0] / 13; cy += r[1] / 13; }       // la cámara redondea las curvas del trazo
-    const st = ss(clamp((u - .6) / .27)); cx = lerp(cx, BR.C0[0], st); cy = lerp(cy, BR.C0[1], st);                    // y llega antes que la brocha: el último rizo se dibuja con el encuadre ya quieto
-    return { cx, cy, z: ZP * (t < INTRO.hold ? 1 + .03 * t / INTRO.hold : (1.03 + .01 * u) * (1 + .3 * Math.exp(-Math.pow((u - .4) / .15, 2)) - .16 * Math.pow(Math.sin(Math.PI * clamp((u - .46) / .54)), 1.3))), rot: -.07 * Math.sin(p[2]) * fl };
-  };
+  const img = new Image(); img.src = './assets/retrato-foto.jpg'; await img.decode();
+  PHOTO = document.createElement('canvas'); PHOTO.width = img.naturalWidth; PHOTO.height = img.naturalHeight;
+  const x = PHOTO.getContext('2d'); x.drawImage(img, 0, 0); const id = x.getImageData(0, 0, PHOTO.width, PHOTO.height), D = id.data;
+  for (let i = 0; i < D.length; i += 4) { const g = D[i] / 255; for (let k = 0; k < 3; k++) D[i + k] = INK[k] + (255 - INK[k]) * g; }       // el negro es el sepia de la tinta; el blanco, el papel
+  x.putImageData(id, 0, 0);
+}
+function photo(c, t) {
+  if (!PHOTO || t >= INTRO.out[1]) return;
+  const a = ss(clamp(t / INTRO.in)) * (1 - ss(seg(t, ...INTRO.out))), h = .86 * CH * (1 + .035 * t / INTRO.out[1]), w = h * PHOTO.width / PHOTO.height;
+  c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'multiply'; c.globalAlpha = a; c.imageSmoothingQuality = 'high';
+  c.drawImage(PHOTO, (CW - w) / 2, (CH - h) / 2, w, h); c.restore();
 }
 
 // ---------- Corazón y línea roja ----------
@@ -137,12 +131,8 @@ function camera(t) {
   if (BUS) return { cx: BV.ox + 131, cy: BV.oy + 86, z: 4.16 };
   if (SCENE) return { cx: BV.ox + 120, cy: BV.oy + 84, z: 4.16 };
   if (IS_HERO) { const d = eoq(seg(t, 0, T.end)); return { cx: HEROCAM.cx, cy: HEROCAM.cy, z: HEROCAM.z * (.94 + .06 * d) }; }
-  if (IS_INTRO && t < INTRO.out[1]) {
-    if (t < INTRO.out[0]) return CAMI(t);
-    return zl({ ...CAMI(INTRO.out[0]), rot: 0 }, WIDE, eio(seg(t, ...INTRO.out)));
-  }
   const A0 = { ...WIDE, z: WIDE.z * .95 };
-  if (t < T.zoom1[0]) { const c = IS_INTRO ? WIDE : zl({ ...WIDE, z: WIDE.z * .93 }, WIDE, ss(seg(t, 0, T.zoom1[0] - .5))); return { ...c, z: c.z * (1 - .05 * ss(seg(t, T.zoom1[0] - .36, T.zoom1[0]))) }; }
+  if (t < T.zoom1[0]) { const c = zl({ ...WIDE, z: WIDE.z * .93 }, WIDE, ss(seg(t, IS_INTRO ? INTRO.out[0] : 0, T.zoom1[0] - .5))); return { ...c, z: c.z * (1 - .05 * ss(seg(t, T.zoom1[0] - .36, T.zoom1[0]))) }; }
   if (t < T.zoom1[1]) return zl(A0, { ...CE, z: ZE * 1.05 }, eoq(seg(t, ...T.zoom1)));
   const pushE = 1 + .04 * seg(t, T.zoom1[1], T.back1[0]);
   if (t < T.back1[0]) return land({ ...CE, z: ZE * pushE }, t, T.zoom1[1], ZE);
@@ -185,7 +175,7 @@ function frame(c, t) {
   drawWashes(c, ERM, t, T.ermBloom, zk); drawWashes(c, FIN, t, T.finBloom, zk);
   if (BUS) { drawWashes(c, BUS, t, .5, zk); c.globalCompositeOperation = 'source-over'; c.fillStyle = 'rgba(250,240,205,.94)';      // gouache: la luna y las estrellas
     for (const l of BUS.lights ?? []) { c.beginPath(); if (l.poly) l.poly.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); else c.arc(l.x, l.y, l.r, 0, TAU); c.fill(); } }
-  if (BR) BR.draw(c, t, zk);             // la foto del arranque y el brochazo que se la lleva
+  photo(c, t);                           // la foto del arranque, que se desvanece
   // tinta
   c.globalCompositeOperation = 'multiply'; c.lineCap = 'round';
   for (const s of strokes) stroke(c, s, t, zk, vr);
@@ -210,7 +200,7 @@ function frame(c, t) {
 // desenfoque de movimiento real en los zooms bruscos y en los alejamientos (media de subfotogramas)
 const tmp = document.createElement('canvas'); tmp.width = CW; tmp.height = CH; const tctx = tmp.getContext('2d');
 const acc = document.createElement('canvas'); acc.width = CW; acc.height = CH; const actx = acc.getContext('2d');
-const FAST = IS_HERO ? [] : [[T.zoom1[0] - .05, T.zoom1[1] + .12], [T.zoom2[0] - .05, T.zoom2[1] + .12], [T.back1[0], T.back1[1]], ...(IS_INTRO ? [[INTRO.hold + .1, INTRO.land + .1]] : [])];
+const FAST = IS_HERO ? [] : [[T.zoom1[0] - .05, T.zoom1[1] + .12], [T.zoom2[0] - .05, T.zoom2[1] + .12], [T.back1[0], T.back1[1]]];
 const NOBLUR = q.get('noblur');
 window.DUR = SCENE ? LOOP : T.end;
 window.render = t => {
