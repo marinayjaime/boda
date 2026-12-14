@@ -3,7 +3,8 @@ import { clamp, lerp, ss, TAU, rng, n2, hex, mix3, INK, PAPER, rgba, rough, arri
 import { T, IS_HERO, IS_PANEL, IS_INTRO, INTRO } from './time.js';
 // ?notext=1: sin rótulos, para sacar los recortes de la ermita y de la finca que van en la sección de los dos sitios
 const NOTEXT = new URLSearchParams(location.search).has('notext');
-import { CW, CH, PORTRAIT, W, H, P, F, EV, FV, PALMA, COMPASS, TRAIL, trailAt, headU, headTime, strokes, addStroke, schedule, buildSea, buildColor, SEA_SKIP, C } from './map.js';
+import { buildSeaLife, drawSeaLife } from './mar.js';
+import { CW, CH, PORTRAIT, W, H, ISLAND, P, F, EV, FV, PALMA, COMPASS, TRAIL, trailAt, headU, headTime, strokes, addStroke, schedule, buildSea, buildColor, SEA_SKIP, C } from './map.js';
 import { ermita, finca, bus } from './vignettes.js';
 
 const canvas = document.getElementById('c'); canvas.width = CW; canvas.height = CH;
@@ -31,6 +32,7 @@ text('ermaddr', 'La ceremonia · Carrer Oratori, 1 · Portals Nous', EV.ox + 124
 text('finca', "FINCA S'OLIVARET", FV.ox + 120, FV.oy + 197, 12.5, T.finName, { weight: 500, ls: .2, align: 'center' });
 text('finaddr', 'La celebración · Ctra. Alaró – Orient, km 3 · Alaró', FV.ox + 120, FV.oy + 210.5, 8, T.finAddr, { ls: .02, align: 'center', alpha: .8 });
 for (const e of [date, title]) SEA_SKIP.push([e.x - 60, e.y - e.size * 1.2, e.x + e.w + 60, e.y + e.size * .6]);
+buildSeaLife();        // veleros y delfines: reservan su sitio antes de repartir las olas
 buildSea();
 if (IS_HERO || IS_PANEL) for (let i = strokes.length - 1; i >= 0; i--) { const b = strokes[i].bb; if (b[0] > COMPASS[0] - 70 && b[2] < COMPASS[0] + 70 && b[1] > COMPASS[1] - 90 && b[3] < COMPASS[1] + 150) strokes.splice(i, 1); }   // en la portada, sin la flecha del norte: ese hueco es del título
 
@@ -98,9 +100,13 @@ for (let i = 0; i <= 34; i++) { const u = i / 34, [x, y] = trailAt(u); src.push(
 src.push({ x: FIN.center[0], y: FIN.center[1], t: T.finBloom, v: 330, R: 320, noise: .55 });
 src.push({ x: F[0], y: F[1], t: T.allColor, v: 2600, R: 1e5, noise: 1 });
 const q = new URLSearchParams(location.search);
+// El mar: una máscara (1 = agua, con el borde blando en la costa). Su color llega con el propio mar, no al final con
+// el de la tierra, y desde entonces no para de moverse (el compositor lo ondula donde la máscara lo dice).
+const SEA = (() => { const k = document.createElement('canvas'); k.width = GW; k.height = GH; const x = k.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, GW, GH); x.filter = 'blur(1.2px)'; x.fillStyle = '#000'; x.beginPath(); ISLAND.forEach((p, i) => i ? x.lineTo(p[0] * GW / W, p[1] * GH / H) : x.moveTo(p[0] * GW / W, p[1] * GH / H)); x.closePath(); x.fill(); const d = x.getImageData(0, 0, GW, GH).data, o = new Uint8Array(GW * GH); for (let i = 0; i < o.length; i++) o[i] = d[i * 4]; return o; })();
+src.push({ x: W / 2, y: H / 2, t: T.sea[0] + .15, v: 2600, R: 1e5, noise: .8, mask: (x, y) => SEA[clamp(Math.floor(y * GH / H), 0, GH - 1) * GW + clamp(Math.floor(x * GW / W), 0, GW - 1)] > 150 });
 const arr = q.get('full') ? new Float32Array(GW * GH).fill(0) : arrivalField(W, H, GW, GH, src, { amp: 170, creep: .05 });
 const glc = document.createElement('canvas'); glc.width = CW; glc.height = CH;
-const comp = compositor(glc, { W, H, color: buildColor(), ink: new Uint8Array(4), time: new Uint8Array([255, 255, 255, 255]), inkW: 1, inkH: 1, winA: [0, 1], winB: [0, 1], arr, gw: GW, gh: GH });
+const comp = compositor(glc, { W, H, color: buildColor(), ink: new Uint8Array(4), time: new Uint8Array([255, 255, 255, 255]), inkW: 1, inkH: 1, winA: [0, 1], winB: [0, 1], arr, gw: GW, gh: GH, sea: SEA });
 
 // ---------- Cámara ----------
 const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2, eoq = x => 1 - Math.pow(1 - x, 4);
@@ -145,11 +151,12 @@ function stroke(c, s, t, zk, vr) {
   if (t <= s.t0) return; const b = s.bb; if (b[2] < vr[0] || b[0] > vr[2] || b[3] < vr[1] || b[1] > vr[3]) return;
   const fa = s.fade ? 1 - ss(seg(t, s.fade[0], s.fade[1])) : 1; if (fa <= 0) return;
   const st = s.st, p = s.dur > 0 ? clamp((t - s.t0) / s.dur) : 1, end = st.L * p, n = st.P.length; c.strokeStyle = rgba(s.col ?? INK, st.alpha * fa);
+  const mv = s.mv ? s.mv(t) : null; if (mv) { c.save(); c.translate(mv[0], mv[1]); }       // las olas se mecen; los veleritos navegan
   for (let i = 1; i < n; i++) {
     if (st.S[i - 1] > end) break; const u = st.S[i] / st.L; if (st.gaps.length && st.gaps.some(g => u > g[0] && u < g[1])) continue;
     let x1 = st.P[i][0], y1 = st.P[i][1]; if (st.S[i] > end) { const k = (end - st.S[i - 1]) / (st.S[i] - st.S[i - 1] || 1); x1 = lerp(st.P[i - 1][0], x1, k); y1 = lerp(st.P[i - 1][1], y1, k); }
     c.lineWidth = st.W[i] * zk; c.beginPath(); c.moveTo(st.P[i - 1][0], st.P[i - 1][1]); c.lineTo(x1, y1); c.stroke();
-  }
+  }  if (mv) c.restore();
 }
 function drawText(c, e, t) {
   const p = seg(t, e.t0, e.t1); if (p <= 0) return;
@@ -171,6 +178,7 @@ function frame(c, t) {
   // tinta
   c.globalCompositeOperation = 'multiply'; c.lineCap = 'round';
   for (const s of strokes) stroke(c, s, t, zk, vr);
+  drawSeaLife(c, t, zk); c.globalCompositeOperation = 'multiply'; c.lineCap = 'round';
   // la línea roja: a trazos, con su cabeza
   const u = Math.min(headU(t), TRAIL_END);
   if (t > T.trail[0] - .35) {

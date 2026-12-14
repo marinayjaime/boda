@@ -9,6 +9,16 @@ Historial de todo lo que se ha ido haciendo en el proyecto, sesión a sesión. L
 
 Descartadas (2026-08-20, decisión explícita del usuario, no reabrir sin que lo pida): email de confirmación automático al invitado, cierre automático del formulario tras el 1 de mayo de 2027, botón de compartir por WhatsApp.
 
+## 2026-12-14 (3) (el mar, vivo: el agua se mueve, los barcos navegan y los delfines saltan)
+
+Jaime: "Me gustaría que el agua esté todo el rato en movimiento. Que los barcos naveguen y los delfines salten".
+
+- **El agua se mueve siempre:** la aguada del mar ondula despacio y la cruzan reflejos (en el compositor, solo donde hay mar: `uSea` en `trayecto-portals/engine.js`), y cada rayita de ola se mece a su aire.
+- **El color del mar llega con el propio mar**, al dibujarse, y no al final con el de la tierra: así hay agua moviéndose durante toda la película. El color de la tierra sigue llegando al final.
+- **Los veleros navegan:** avanzan despacio en su rumbo y se mecen, con su agua debajo. Los tres veleritos pequeños de antes también.
+- **Los delfines saltan de verdad:** salen del agua, hacen el arco y vuelven a entrar, con el cerco y las gotas al salir y al caer; cada grupo salta cada 3–4 s, avanzando un poco cada vez. El primer salto es nada más dibujarse el mar.
+- Todo vive en `trayecto-portals/mar.js`. Vídeo de la cabecera y fotograma fijo, renderizados de nuevo (37,6 s, ≈4,7 MB).
+
 ## 2026-12-14 (2) (veleros y delfines en el mar del vídeo; el formulario, que se note que lo es)
 
 Jaime: en el vídeo del principio, "en la zona del mar se añada algún velero y delfines saltando, pero que estén perfectamente integrados". Y el formulario: "que se note que es un formulario… ahora está demasiado fusionado con el fondo"; "que cuando cliques sobre algún campo no se ponga un rectángulo durante la selección"; "el desplegable de necesitarás transporte también necesito que tenga diseño bonito al desplegar".

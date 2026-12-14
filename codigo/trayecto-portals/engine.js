@@ -220,7 +220,7 @@ in vec2 p; void main(){ gl_Position = vec4(p,0.,1.); }`;
 const FS = `#version 300 es
 precision highp float;
 uniform vec2 uRes, uWorld; uniform vec3 uCam; uniform float uRot, uT; uniform vec4 uWin;
-uniform sampler2D uColor, uInk, uTime, uArr;
+uniform sampler2D uColor, uInk, uTime, uArr, uSea;
 out vec4 o;
 float h(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7))) * 43758.5453); }
 float n(vec2 p){ vec2 i=floor(p), f=fract(p), u=f*f*(3.-2.*f); return mix(mix(h(i),h(i+vec2(1,0)),u.x), mix(h(i+vec2(0,1)),h(i+vec2(1,1)),u.x), u.y); }
@@ -235,7 +235,10 @@ void main(){
   vec3 paper = vec3(.961,.933,.871) * (1. - .045 * (m - .45)) ;
   paper *= 1. - .018 * smoothstep(.55, .9, n(w * vec2(.9, .05) + 3.));
   // colour: blooms by arrival time, pigment pooling at the front
-  vec3 col = texture(uColor, uv).rgb;
+  // el mar (máscara uSea) no se está quieto: su aguada ondula despacio y la cruzan reflejos
+  float sea = texture(uSea, uv).r;
+  vec2 flow = vec2(sin(w.y*.021 + uT*1.15) + .6*sin(w.x*.013 - uT*.75 + 1.7), cos(w.x*.017 + uT*.95) + .6*sin(w.y*.012 + uT*.65 + .8)) * 10. * sea;
+  vec3 col = texture(uColor, (w + flow) / uWorld).rgb;
   float T = texture(uArr, uv).r;
   float jn = (fbm(w*.0032 + 3.1) - .5) * .7 + (fbm(w*.021 + 7.) - .5) * .22 + (n(w*.09) - .5) * .06;
   float dt = uT - (T + jn);
@@ -245,6 +248,9 @@ void main(){
   vec3 pig = (1. - col) * rev * (1. + .7 * front + .12 * wet);
   float g = fbm(w * .21 + 1.7);
   pig *= .82 + .36 * g;                          // granulation: pigment settles into the paper grain
+  float swell = sin(w.y*.045 + w.x*.014 + uT*1.7 + 5.*fbm(w*.004 + 2.));
+  float glint = smoothstep(.6, .88, n(vec2(w.x*.011 + uT*.4, w.y*.034 - uT*.26)));
+  pig *= 1. + sea * (.13 * swell - .4 * glint);
   vec3 outc = paper * (1. - clamp(pig, 0., 1.));
   // ink lines: appear in stroke order (time texture = arrival time)
   vec2 ink = texture(uInk, uv).rg; vec2 tm = texture(uTime, uv).rg * 255.;
@@ -276,6 +282,8 @@ export function compositor(canvas, L) {
   tex(1, 'uInk', () => gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, IW, IH, 0, gl.RGBA, gl.UNSIGNED_BYTE, L.ink), true);
   tex(2, 'uTime', () => gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, IW, IH, 0, gl.RGBA, gl.UNSIGNED_BYTE, L.time), false);
   tex(3, 'uArr', () => gl.texImage2D(gl.TEXTURE_2D, 0, gl.R16F, L.gw, L.gh, 0, gl.RED, gl.FLOAT, L.arr), false);
+  gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+  tex(4, 'uSea', () => L.sea ? gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, L.gw, L.gh, 0, gl.RED, gl.UNSIGNED_BYTE, L.sea) : gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, 1, 1, 0, gl.RED, gl.UNSIGNED_BYTE, new Uint8Array(1)), false);
   const U = k => gl.getUniformLocation(pr, k);
   gl.uniform2f(U('uRes'), canvas.width, canvas.height); gl.uniform2f(U('uWorld'), W, H);
   gl.uniform4f(U('uWin'), L.winA[0], L.winA[1], L.winB[0], L.winB[1]);
