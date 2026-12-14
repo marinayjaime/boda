@@ -9,6 +9,12 @@ Historial de todo lo que se ha ido haciendo en el proyecto, sesión a sesión. L
 
 Descartadas (2026-08-20, decisión explícita del usuario, no reabrir sin que lo pida): email de confirmación automático al invitado, cierre automático del formulario tras el 1 de mayo de 2027, botón de compartir por WhatsApp.
 
+## 2026-12-14 (12) (el IBAN, justo después del formulario)
+
+Jaime: "el iban lo pondria justo despues del formulario".
+
+- La sección del regalo (`Gift`, `#regalo`) pasa de después de las preguntas frecuentes a **justo después del formulario**; las preguntas frecuentes cierran la página. Se ajusta el espacio de debajo para que no quede un hueco doble antes de las preguntas.
+
 ## 2026-12-14 (11) (foto nueva en «¿Te vienes?», centrada bajo el texto, que ocupa todo el ancho hasta el formulario)
 
 Jaime: "sustituir la foto del ¿Te vienes? por esta que te adjunto y la centres respecto al texto de arriba […]. Que este texto debe ocupar el máximo de margen hasta el formulario."

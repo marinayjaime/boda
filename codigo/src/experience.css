@@ -290,7 +290,7 @@ html.is-intro main>.cine-hero~*{opacity:0;transition:none}
 }
 
 /* El regalo: una sección discreta al final, con el IBAN y su botón de copiar */
-.gift{background:var(--paper);padding-block:0 clamp(72px,8vw,120px)}
+.gift{background:var(--paper);padding-block:0 clamp(12px,2vw,30px)}
 .gift-inner{max-width:640px;margin-inline:auto;padding-top:clamp(44px,5vw,68px);border-top:1px solid var(--line);text-align:center}
 .gift h2{font-size:clamp(25px,2.5vw,36px);line-height:1.12;letter-spacing:-.03em;margin:0;text-wrap:balance}
 .gift-inner>p{margin:14px auto 0;max-width:46ch;color:var(--muted);font-size:15px;line-height:1.55;text-wrap:balance}
