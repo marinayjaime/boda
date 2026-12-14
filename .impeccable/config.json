@@ -11,6 +11,15 @@
         ],
         "createdAt": "2026-12-13T15:29:04.740Z",
         "reason": "Decisión de diseño registrada en codigo/AGENTS.md (Decisiones de Jaime): dirección Atlas de luz, papel, tonos claros y oliva; anterior a esta sesión"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-14T08:31:15.995Z",
+        "reason": "Agent: .submit-button.is-sending::after (submit-run) es la línea de progreso indeterminado del botón de enviar, visible solo mientras se envía el formulario; no es contenido en marquesina"
       }
     ]
   }
