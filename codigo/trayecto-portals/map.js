@@ -137,8 +137,64 @@ export const PALMA = proj(2.648, 39.5675);
 // Mar: rayitas onduladas cerca de la costa, dos veleros en la bahía, la flecha del norte
 export const COMPASS = PORTRAIT ? [2330, 1020] : [1420, 1120];
 export const SEA_SKIP = [];     // rectángulos de texto que rellena film.js antes de buildSea()
+
+// ---------- Vida en el mar: veleros y delfines saltando ----------
+// De perfil, como en los mapas ilustrados, y con la misma pluma que la isla: se dibujan con el mar y el color les
+// llega con el del resto de la página. Van en mar abierto, lejos de Portals y de la línea roja (en los planos
+// cercanos no entran), y con tamaño para leerse en el plano general.
+const SEALIFE = [];             // sus aguadas, para buildColor()
+const SEA_ITEMS = [['boat', 2.530, 39.871, 1.15, 1], ['dolphins', 2.777, 40.023, 1, 1], ['dolphins', 2.595, 39.273, 1, -1], ['boat', 3.314, 39.258, 1.25, -1], ['boat', 3.435, 39.907, 1, 1], ['dolphin', 3.50, 39.475, .9, -1]];
+function seaLife(skip) {
+  const GREY = hex('#7f9db3'), BACK = hex('#55778f'), HULL = hex('#cb7f55'), SAIL = hex('#ecd9a8');
+  SEA_ITEMS.forEach(([kind, lon, lat, s, dir], n) => {
+    const [x0, y0] = proj(lon, lat); if (inIsland(x0, y0) || [[0, 0], [-90, -90], [90, -90], [90, 30], [-90, 30]].some(d => skip(x0 + d[0] * s, y0 + d[1] * s))) return;
+    const list = []; let seed = 4700 + n * 60;
+    const at = (ox, oy, k) => p => [x0 + (ox + p[0] * k) * dir, y0 + oy + p[1] * k];
+    const L = (X, pts, o = {}) => list.push(addStroke(pts.map(X), { w: 1.9, wob: .4, over: .8, freq: .03, ...o, seed: seed++ }, 0, 0, { col: o.col, k: 'mar' }));
+    const Wsh = (X, pts, col, a, o = {}) => SEALIFE.push({ poly: pts.map(X), col, o: { a, j: 1.6, layers: 2, edge: .2, seed: seed++, ...o } });
+    const ring = (X, cx, cy, rx, ry, a0, a1) => L(X, [...Array(11)].map((_, i) => { const a = lerp(a0, a1, i / 10); return [cx + Math.cos(a) * rx, cy + Math.sin(a) * ry]; }), { w: 1.4, col: SEA_INK, over: .3 });
+    const boat = X => {
+      L(X, [[-36, 0], [-27, 13], [25, 13], [38, 0], [-36, 0]], { smooth: false, w: 2 });
+      L(X, [[0, 0], [0, -96]], { smooth: false });
+      L(X, [[4, -90], [27, -50], [42, -9], [4, -9], [4, -90]], { smooth: false });
+      L(X, [[-4, -80], [-17, -46], [-31, -9], [-4, -9], [-4, -80]], { smooth: false });
+      L(X, [[0, -96], [12, -91], [0, -86]], { smooth: false, w: 1.5 });
+      L(X, [[8, -40], [34, -40]], { smooth: false, w: 1.2, col: SEA_INK }); L(X, [[6, -64], [20, -64]], { smooth: false, w: 1.2, col: SEA_INK });
+      L(X, [[-62, 18], [-48, 15], [-34, 19], [-20, 16]], { w: 1.4, col: SEA_INK }); L(X, [[12, 24], [28, 21], [44, 25], [58, 22]], { w: 1.4, col: SEA_INK }); L(X, [[-30, 30], [-16, 27], [-2, 31]], { w: 1.3, col: SEA_INK });
+      Wsh(X, [[-36, 0], [-27, 13], [25, 13], [38, 0]], HULL, .6); Wsh(X, [[4, -90], [27, -50], [42, -9], [4, -9]], SAIL, .45); Wsh(X, [[18, -50], [27, -50], [42, -9], [14, -9]], SAIL, .3, { edge: 0 });
+      Wsh(X, [[0, -96], [12, -91], [0, -86]], C.red, .7, { j: .6 }); Wsh(X, ellipse(2, 20, 52, 9, 14), C.sea, .32, { j: 4, edge: .1 });
+    };
+    const dolphin = X => {
+      const A = [-54, -4], B = [-2, -86], Cc = [56, -8], q = u => { const v = 1 - u; return [v * v * A[0] + 2 * u * v * B[0] + u * u * Cc[0], v * v * A[1] + 2 * u * v * B[1] + u * u * Cc[1]]; };
+      const fr = u => { const a = q(Math.max(0, u - .01)), b = q(Math.min(1, u + .01)), l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, d = [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; return { p: q(u), d, n: [d[1], -d[0]] }; };
+      const h = u => (2.6 + 11.5 * Math.pow(Math.sin(Math.PI * Math.pow(u, .9)), .7)) * (u > .84 ? lerp(1, .5, (u - .84) / .16) : 1);
+      const side = (u, k) => { const f = fr(u), t = h(u) * k; return [f.p[0] + f.n[0] * t, f.p[1] + f.n[1] * t]; }, us = [...Array(25)].map((_, i) => i / 24);
+      const f5 = fr(.52), fin = [side(.44, 1), [f5.p[0] + f5.n[0] * (h(.52) + 19) - f5.d[0] * 13, f5.p[1] + f5.n[1] * (h(.52) + 19) - f5.d[1] * 13], side(.6, 1)];
+      const top = [...us.filter(u => u < .43).map(u => side(u, 1)), ...fin, ...us.filter(u => u > .61).map(u => side(u, 1))], bot = us.map(u => side(u, -.86));
+      const f0 = fr(0), tl = k => [f0.p[0] - f0.d[0] * 19 + f0.n[0] * 14 * k, f0.p[1] - f0.d[1] * 19 + f0.n[1] * 14 * k], notch = [f0.p[0] - f0.d[0] * 9, f0.p[1] - f0.d[1] * 9];
+      const f1 = fr(1), tip = [f1.p[0] + f1.d[0] * 11 - f1.n[0] * 1.5, f1.p[1] + f1.d[1] * 11 - f1.n[1] * 1.5];
+      const f6 = fr(.62), flip = [side(.7, -.86), [f6.p[0] - f6.n[0] * (h(.62) + 17) - f6.d[0] * 4, f6.p[1] - f6.n[1] * (h(.62) + 17) - f6.d[1] * 4], side(.78, -.86)];
+      L(X, [...top, tip], { w: 2 }); L(X, [tip, ...bot.slice().reverse()], { w: 1.8 });
+      L(X, [top[0], tl(1), notch, tl(-1), bot[0]], { smooth: false, w: 1.8 }); L(X, flip, { smooth: false, w: 1.6 });
+      const fe = fr(.89); L(X, [[fe.p[0] + fe.n[0] * 3, fe.p[1] + fe.n[1] * 3], [fe.p[0] + fe.n[0] * 3 + 1.6, fe.p[1] + fe.n[1] * 3 + .6]], { w: 2.4, over: 0 });
+      L(X, [tip, side(.93, -.2)], { smooth: false, w: 1.2, over: 0 });
+      L(X, us.filter(u => u > .12 && u < .86).map(u => side(u, -.3)), { w: 1.1, col: SEA_INK });
+      // el agua: el cerco de donde sale, las gotas y la ola de donde va a caer
+      ring(X, -56, 6, 22, 6, Math.PI * .1, Math.PI * .95); ring(X, -56, 7, 36, 10, Math.PI * 1.06, Math.PI * 1.9); ring(X, -56, 8, 36, 10, Math.PI * .15, Math.PI * .8);
+      for (const [x, y, l] of [[-74, -14, 7], [-66, -30, 6], [-84, -4, 5], [-44, -34, 5]]) L(X, [[x, y], [x - l * .35, y - l]], { smooth: false, w: 1.3, col: SEA_INK, over: 0 });
+      L(X, [[66, 8], [78, 4], [90, 9], [102, 5]], { w: 1.4, col: SEA_INK });
+      Wsh(X, [tl(1), ...top, tip, ...bot.slice().reverse(), tl(-1), notch], GREY, .5); Wsh(X, [...top, ...us.filter(u => u > .05).reverse().map(u => side(u, .1))], BACK, .34, { edge: 0 }); Wsh(X, [...flip], BACK, .4, { j: .8 });
+      Wsh(X, ellipse(-52, 8, 44, 10, 14), C.sea, .34, { j: 4, edge: .1 });
+    };
+    if (kind === 'boat') boat(at(0, 0, s));
+    else { dolphin(at(0, 0, s)); if (kind === 'dolphins') dolphin(at(-118 * s, 20 * s, s * .72)); }
+    schedule(list, T.sea[0] + .15 + n * .14, T.sea[0] + .75 + n * .14, 6);
+    SEA_SKIP.push([x0 - 190 * s, y0 - 120 * s, x0 + 130 * s, y0 + 60 * s]);
+  });
+}
 export function buildSea() {
   const r = rng(515), skip = (x, y) => SEA_SKIP.some(z => x > z[0] && x < z[2] && y > z[1] && y < z[3]) || Math.hypot(x - COMPASS[0], y - COMPASS[1]) < 150;
+  seaLife(skip);
   let n = 0, tries = 0; const got = [];
   while (n < 96 && tries++ < 9000) {
     const x = ICX - IW * .62 + r() * IW * 1.24, y = ICY - IH * .64 + r() * IH * 1.28;
@@ -179,6 +235,7 @@ export function buildColor() {
   }
   // bahías: algo más hondas
   for (const [lon, lat, rx, ry, a] of [[2.655, 39.49, 150, 110, .2], [2.63, 39.44, 170, 90, .12], [3.19, 39.80, 130, 80, .16], [3.12, 39.885, 90, 50, .14]]) { const [x, y] = proj(lon, lat); wash(cx, ellipse(x, y, rx, ry, 24), C.seaDeep, { a, j: 26, layers: 3, edge: .12, seed: 6900 + rx, freq: .006 }); }
+  for (const w of SEALIFE) wash(cx, w.poly, w.col, w.o);
   // salpicaduras en el borde de la mancha
   cx.globalCompositeOperation = 'multiply';
   for (let i = 0; i < 520; i++) { const p = cs[(r() * cs.length) | 0], a = r() * TAU, d = 150 + r() * 150, x = p[0] + Math.cos(a) * d, y = p[1] + Math.sin(a) * d; if (inIsland(x, y) || distCoast(x, y) < 130) continue; dab(cx, x, y, 5 + r() * 13, r() * TAU, C.sea, .16 + r() * .2, 7000 + i); }

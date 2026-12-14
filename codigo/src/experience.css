@@ -218,3 +218,43 @@ html.is-intro main>.cine-hero~*{opacity:0;transition:none}
  .tl-item:nth-child(even) .tl-text address{margin-left:0}
  .tl-text time{font-size:clamp(44px,13vw,60px)}
 }
+
+/* El formulario, que se note que es un formulario: una tarjeta un punto más clara que el papel, con su borde y su
+   sombra, y dentro los campos en caja, del tono del papel. Al entrar en un campo cambia el borde (verde) y se aclara
+   el fondo; no aparece ningún rectángulo de selección alrededor. */
+.rsvp-right{background:#fcf8ed;border:1px solid #e3d9bf;border-radius:22px;padding:clamp(26px,3.4vw,48px);box-shadow:0 22px 48px -30px rgba(74,62,28,.42),0 2px 5px rgba(74,62,28,.05)}
+.rsvp .field{margin-bottom:22px}
+.rsvp .field label,.rsvp .field legend{font-size:13.5px;font-weight:500;margin-bottom:9px}
+.rsvp .field:focus-within>label{color:var(--ink)}
+.rsvp input:not([type=radio]):not(.honeypot):not(.select-proxy),.rsvp textarea,.select-button{width:100%;min-height:52px;padding:13px 16px;border:1px solid #d5caad;border-radius:12px;background:#f4eddc;color:var(--ink);font-size:16px;line-height:1.4;outline:0;transition:border-color .2s ease,background-color .2s ease,box-shadow .2s ease}
+.rsvp textarea{display:block;min-height:84px}
+.rsvp input:not([type=radio]):not(.honeypot):not(.select-proxy):hover,.rsvp textarea:hover,.select-button:hover{border-color:#b7ab8a}
+.rsvp input:not([type=radio]):not(.honeypot):not(.select-proxy):focus,.rsvp textarea:focus,.select-button:focus,.select.is-open .select-button{outline:0;border-color:var(--leaf);background:#fffdf6;box-shadow:inset 0 0 0 1px var(--leaf)}
+.rsvp input:-webkit-autofill{-webkit-box-shadow:0 0 0 60px #f4eddc inset;-webkit-text-fill-color:var(--ink)}
+/* sí / no: dos pastillas; la elegida, en el verde del botón */
+.rsvp .radio-group{gap:10px}
+.rsvp .radio-group label{position:relative;min-height:46px;gap:0}
+.rsvp .radio-group input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.rsvp .radio-group label>span{display:flex;align-items:center;min-height:46px;padding:0 22px;border:1px solid #d5caad;border-radius:999px;background:#f4eddc;font-size:14.5px;transition:border-color .2s ease,background-color .2s ease,color .2s ease}
+.rsvp .radio-group label:hover>span{border-color:#b7ab8a}
+.rsvp .radio-group input:checked+span{background:#374330;border-color:#374330;color:#f6f0e0}
+.rsvp .radio-group input:focus-visible+span{border-color:var(--leaf);box-shadow:inset 0 0 0 1px var(--leaf)}
+.rsvp .radio-group input:checked:focus-visible+span{box-shadow:inset 0 0 0 2px #a9b88f}
+/* el desplegable */
+.select{position:relative}
+.select-button{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;cursor:pointer}
+.select-button .is-placeholder{color:#817b6b}
+.select-button svg{flex:none;color:var(--muted);transition:transform .25s cubic-bezier(.16,1,.3,1)}
+.select.is-open .select-button svg{transform:rotate(180deg)}
+.select-list{position:absolute;z-index:6;left:0;right:0;top:60px;margin:0;padding:6px;list-style:none;background:#fffdf6;border:1px solid #d9cfb4;border-radius:14px;box-shadow:0 22px 44px -20px rgba(60,50,25,.45),0 2px 6px rgba(60,50,25,.07);transform-origin:50% 0;animation:select-in .2s cubic-bezier(.16,1,.3,1)}
+.select-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px;padding:0 14px;border-radius:9px;font-size:16px;cursor:pointer}
+.select-list li.is-active{background:#efe6cf}
+.select-list li[aria-selected=true]{font-weight:500;color:#374330}
+.select-list li svg{flex:none;color:var(--leaf)}
+@keyframes select-in{from{opacity:0;transform:translateY(-6px) scale(.98)}}
+.rsvp .select-proxy{position:absolute;left:0;top:0;width:100%;height:52px;min-height:0;padding:0;border:0;opacity:0;pointer-events:none}
+.select.is-missing .select-button{border-color:#b4553f}
+.field-error{margin:8px 2px 0;font-size:13px;line-height:1.4;color:#923b2d}
+@media(prefers-reduced-motion:reduce){.select-list{animation:none}.select-button svg{transition:none}}
+[data-motion=off] .select-list{animation:none}
+@media(max-width:560px){.rsvp-right{border-radius:18px}}

@@ -9,6 +9,16 @@ Historial de todo lo que se ha ido haciendo en el proyecto, sesión a sesión. L
 
 Descartadas (2026-08-20, decisión explícita del usuario, no reabrir sin que lo pida): email de confirmación automático al invitado, cierre automático del formulario tras el 1 de mayo de 2027, botón de compartir por WhatsApp.
 
+## 2026-12-14 (2) (veleros y delfines en el mar del vídeo; el formulario, que se note que lo es)
+
+Jaime: en el vídeo del principio, "en la zona del mar se añada algún velero y delfines saltando, pero que estén perfectamente integrados". Y el formulario: "que se note que es un formulario… ahora está demasiado fusionado con el fondo"; "que cuando cliques sobre algún campo no se ponga un rectángulo durante la selección"; "el desplegable de necesitarás transporte también necesito que tenga diseño bonito al desplegar".
+
+- **Vídeo de la cabecera:** tres veleros y tres saltos de delfines (dos parejas y uno suelto) en mar abierto, dibujados con la misma pluma cuando se dibuja el mar y coloreados con la aguada del resto (`seaLife()` en `trayecto-portals/map.js`). Están lejos de Portals y de la línea roja, así que no entran en los planos cercanos. Vídeo y fotograma fijo, renderizados de nuevo.
+- **Formulario en tarjeta:** un punto más clara que el papel, con borde, esquinas redondeadas y sombra suave. Dentro, los campos van en caja (tono del papel, borde fino).
+- **Sin rectángulo al seleccionar:** al entrar en un campo cambia el borde a verde y se aclara el fondo; ya no aparece el contorno exterior.
+- **«Sí / No» en pastillas:** la elegida, en el verde del botón.
+- **Desplegable propio** para «¿Necesitarás transporte?» (`src/Select.jsx`): lista redondeada con sombra, opción resaltada y marca en la elegida; funciona con ratón, dedo y teclado. Envía los mismos valores que antes («Sí», «No», «Aún no lo sé») en el mismo campo `Transporte`. Si se intenta enviar sin elegir, avisa debajo: «Selecciona una opción.»
+
 ## 2026-12-14 (el gran día, en una línea de tiempo vertical dibujada)
 
 Jaime: "Quiero que la sección de Un sí junto al mar. Una fiesta en la sierra. también sea dibujada de manera vertical, como un timeline, línea vertical, con eventos a ambos lados. Los eventos dibujados, igual que en el vídeo". Y los cuatro momentos: 17:00 Ermita de Portals, la ceremonia; 18:00 salida desde Portals; 18:45 llegada a Finca S'Olivaret; 03:00 salida del autobús hacia Palma. Además: el texto de apoyo de la sección, a todo el ancho de la página.
