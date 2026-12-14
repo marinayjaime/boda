@@ -23,7 +23,7 @@ function builder(V, seed0) {
   };
   const wavy = (a, b, amp = 2.4, step = 7, o = {}) => { const n = Math.max(3, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / step)), pts = []; for (let i = 0; i <= n; i++) { const u = i / n; pts.push([lerp(a[0], b[0], u), lerp(a[1], b[1], u) + (i % 2 ? -amp : amp * .4)]); } return L(pts, { smooth: true, w: .8, ...o }); };
   const hatch = (a, b, c, d, n, o = {}) => { for (let i = 1; i <= n; i++) { const u = i / (n + 1); L([[lerp(a[0], b[0], u), lerp(a[1], b[1], u)], [lerp(d[0], c[0], u), lerp(d[1], c[1], u)]], { w: .7, col: MID, over: .4, gap: 0, ...o }); } };
-  const Wsh = (pts, col, a = .5, o = {}) => washes.push({ poly: pts.map(X), col, a, j: o.j ?? .8, seed: seed++, layers: o.layers ?? 2, edge: o.edge ?? .3, dx: .6, dy: .35 });
+  const Wsh = (pts, col, a = .5, o = {}) => washes.push({ poly: pts.map(X), col, a, j: o.j ?? .8, seed: seed++, layers: o.layers ?? 2, edge: o.edge ?? .3, dx: .6, dy: .35, over: o.over });
   const blob = (cx, cy, rx, ry, col, a, o = {}) => Wsh([...Array(14)].map((_, i) => { const t = i / 14 * TAU; return [cx + Math.cos(t) * rx, cy + Math.sin(t) * ry]; }), col, a, { j: o.j ?? 1.4, edge: o.edge ?? .2 });
   return { X, ink, washes, L, edges, curl, wavy, hatch, Wsh, blob, R: rng(seed0 * 7 + 1) };
 }
@@ -229,4 +229,113 @@ export function finca(V, t0, t1) {
 
   schedule(B.ink, t0, t1, 5);
   return { ink: B.ink, washes: B.washes, center: B.X([520, 420]), R: 240 };
+}
+
+// ======================================================================================================
+// EL AUTOBÚS (para la línea de tiempo de la web): de día, saliendo de Portals; de noche, de vuelta a Palma
+// ======================================================================================================
+// Caja de 1000×750. De día mira a la derecha (hacia la finca), con el pino y el mar de Portals detrás; de noche
+// mira a la izquierda, con la sierra, la luna y un olivo. `lights` son toques de gouache (luna, estrellas) que
+// van encima de la aguada del cielo.
+export function bus(V, t0, t1, night) {
+  const B = builder(V, night ? 9800 : 9600), { L, curl, wavy, Wsh, blob, R } = B;
+  const m = night ? p => [1000 - p[0], p[1]] : p => p;
+  const bl = (pts, o) => L(pts.map(m), o), bw = (pts, col, a, o) => Wsh(pts.map(m), col, a, o);
+  const circ = (cx, cy, r, n = 22, turns = 1.08) => [...Array(Math.round(n * turns) + 1)].map((_, i) => { const a = -1.2 + i / n * TAU; return [cx + Math.cos(a) * r, cy + Math.sin(a) * r * .98]; });
+  const arc = (cx, cy, r, a0, a1, n = 12) => [...Array(n + 1)].map((_, i) => { const a = lerp(a0, a1, i / n); return [cx + Math.cos(a) * r, cy + Math.sin(a) * r]; });
+  const LEAF = hex('#7c9b57'), LEAFD = hex('#557a3f'), GLASS = hex('#9cc0cc'), WARM = hex('#f3c766'), TYRE = hex('#4a4046'), GROUND = hex('#ead7b0'), SEA = hex('#8ec4cf'), BARK = hex('#9a7d62'), SUN = hex('#f2c14e'), REDC = hex('#cf2038');
+  const NIGHT = hex('#3c4f96'), NIGHT2 = hex('#5a5f95'), HILL = hex('#2c3568'), OLIVE = hex('#8fa37a');
+  const WX = [[214, 296], [308, 390], [402, 484], [496, 578], [590, 652]], W0 = 328, W1 = 402;
+
+  // --- 1. la caja, de un tirón
+  bl([[190, 520], [190, 336], [196, 312], [214, 302]], { smooth: true, w: 1.15, over: 1.4 });
+  bl([[212, 302], [470, 299], [742, 301]], { smooth: true, w: 1.15, over: 2.2 });
+  bl([[742, 301], [786, 316], [806, 396], [814, 470], [812, 520]], { smooth: true, w: 1.15, over: 1.4 });
+  bl([[190, 520], [272, 520]], { w: 1.05 }); bl([[368, 520], [632, 520]], { w: 1.05 }); bl([[728, 520], [812, 520]], { w: 1.05 });
+  bl(arc(320, 522, 48, Math.PI, TAU), { smooth: true, w: 1 }); bl(arc(680, 522, 48, Math.PI, TAU), { smooth: true, w: 1 });
+  // --- 2. ruedas
+  for (const x of [320, 680]) { bl(circ(x, 524, 39), { smooth: true, w: 1.1, over: .3 }); bl(circ(x, 524, 21, 16), { smooth: true, w: .85, over: .3 }); bl(circ(x, 524, 6, 8), { smooth: true, w: .7, over: .2 }); }
+  // --- 3. ventanas, puerta y parabrisas
+  for (const [a, b] of WX) bl([[a, W1], [a, W0 + 4], [a + 5, W0], [b - 5, W0], [b, W0 + 4], [b, W1], [a, W1]], { w: .9, over: .5 });
+  bl([[664, 508], [664, 328], [724, 328], [724, 508]], { w: .95 }); bl([[694, 330], [694, 506]], { w: .7, col: MID }); bl([[670, 340], [688, 340], [688, 420], [670, 420], [670, 340]], { w: .65, col: MID }); bl([[700, 340], [718, 340], [718, 420], [700, 420], [700, 340]], { w: .65, col: MID });
+  bl([[738, 326], [782, 336], [800, 402], [738, 402], [738, 326]], { w: .9 });
+  bl([[802, 336], [826, 322], [831, 354], [822, 358]], { smooth: true, w: .85 });                 // retrovisor
+  // --- 4. franja, faldón, faros
+  bl([[190, 430], [420, 436], [660, 434]], { smooth: true, w: .8, col: MID }); bl([[190, 450], [420, 456], [660, 454]], { smooth: true, w: .8, col: MID });
+  bl([[728, 434], [812, 430]], { w: .8, col: MID }); bl([[728, 454], [813, 450]], { w: .8, col: MID });
+  bl([[796, 476], [813, 476], [813, 494], [797, 494], [796, 476]], { w: .8 }); bl([[776, 508], [816, 508]], { w: .9 });
+  bl([[190, 470], [202, 470], [202, 492], [190, 492]], { w: .75 });
+  // el corazón de la película, en el costado
+  const hs = 15, HP = [...Array(31)].map((_, i) => { const a = Math.PI + i / 30 * TAU, x = 16 * Math.sin(a) ** 3, y = -(13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a)); return [500 + x * hs / 16 * (night ? -1 : 1), 484 + y * hs / 16]; });
+  L(HP.map(m), { smooth: true, w: .9, col: mix3(REDC, INK, .25), over: .3, gap: 0 });
+  // --- 5. viajeros
+  for (const [i, dx] of [[0, 30], [1, 52], [2, 28], [3, 50], [3, 22]]) { const x = WX[i][0] + dx; bl(arc(x, W1 - 16, 9, Math.PI * .95, TAU * 1.02, 8).concat([[x + 13, W1 - 1]]), { smooth: true, w: .6, col: FAINT, gap: 0, over: .2 }); }
+  // --- 6. carretera, sombra y prisa
+  wavy([60, 566], [940, 564], 1.2, 26, { w: .95 });
+  for (let i = 0; i < 9; i++) { const x = 250 + i * 60 + R() * 20; bl([[x, 532 + R() * 4], [x + 26, 558]], { w: .55, col: FAINT, over: .3, gap: 0 }); }
+  for (let i = 0; i < 7; i++) { const x = 90 + R() * 800, l = 14 + R() * 30; L([[x, 584 + R() * 22], [x + l, 584 + R() * 22]], { w: .6, col: FAINT, gap: 0 }); }
+  for (const [y, a, b] of [[420, 128, 170], [472, 112, 172]]) bl([[a, y], [b, y - 2]], { w: .7, col: MID, gap: 0 });
+  bl([[168, 512], [150, 500], [132, 510], [140, 526], [158, 524]], { smooth: true, w: .65, col: FAINT, gap: 0 }); bl([[122, 520], [104, 508], [88, 522], [98, 538]], { smooth: true, w: .6, col: FAINT, gap: 0 });
+
+  const lights = [];
+  if (!night) {
+    // --- Portals: el pino, el mar y el sol de las seis
+    const tx = 94, ty = 330;
+    L([[66, 562], [76, 450], [tx - 5, ty]], { smooth: true, w: 1 }); L([[82, 562], [90, 450], [tx + 5, ty]], { smooth: true, w: 1 });
+    const PB = [[102, 262, 82, 44], [34, 318, 56, 32], [160, 232, 50, 28], [70, 198, 66, 34]];
+    for (const [cx, cy, , ry] of PB) L([[tx, ty + 4], [lerp(tx, cx, .5), lerp(ty, cy + ry * .5, .5) + 6], [cx, cy + ry * .55]], { smooth: true, w: .7, col: MID, gap: 0 });
+    for (const [cx, cy, rx, ry] of PB) curl(cx, cy, rx, ry, { loops: 11, amp: .15, w: .82 });
+    wavy([838, 440], [990, 438], 1.6, 14, { w: .8 });
+    for (let i = 0; i < 7; i++) { const x = 846 + R() * 110, y = 456 + R() * 56, l = 14 + R() * 22; wavy([x, y], [x + l, y], 1.2, 7, { w: .55, col: FAINT, gap: 0 }); }
+    L([[926, 436], [926, 386]], { w: .7 }); L([[926, 388], [954, 428], [928, 428]], { w: .7 }); L([[912, 436], [946, 437], [940, 444], [918, 444], [912, 436]], { w: .7 });   // velero
+    L(circ(800, 150, 30, 20), { smooth: true, w: .9, over: .3 });
+    for (let i = 0; i < 10; i++) { const a = i / 10 * TAU + .2; L([[800 + Math.cos(a) * 42, 150 + Math.sin(a) * 42], [800 + Math.cos(a) * (56 + (i % 2) * 9), 150 + Math.sin(a) * (56 + (i % 2) * 9)]], { w: .7, col: MID, gap: 0, over: .2 }); }
+    for (const [x, y] of [[420, 190], [520, 140], [600, 200]]) L([[x - 16, y + 4], [x - 7, y - 4], [x, y + 3], [x + 8, y - 5], [x + 17, y + 2]], { smooth: true, w: .65, col: MID, gap: 0 });   // gaviotas
+  } else {
+    // --- la sierra, la luna, las estrellas y un olivo
+    L([[20, 474], [108, 362], [186, 292], [300, 222], [398, 264], [520, 192], [640, 250], [742, 214], [832, 292], [902, 384], [982, 462]], { w: 1, over: 1.6 });
+    L([[300, 222], [330, 262], [318, 290]], { w: .6, col: MID, gap: 0 }); L([[520, 192], [556, 240], [540, 280]], { w: .6, col: MID, gap: 0 }); L([[742, 214], [716, 256]], { w: .6, col: MID, gap: 0 });
+    const moon = [...arc(812, 118, 36, -Math.PI * .55, Math.PI * .75, 16), ...arc(826, 110, 30, Math.PI * .68, -Math.PI * .48, 14)];
+    L([...moon, moon[0]], { smooth: true, w: .9, over: .2, gap: 0 });
+    const ST = [[150, 150, 9], [250, 96, 6], [356, 130, 7], [470, 84, 9], [610, 120, 6], [690, 76, 7], [900, 210, 7], [92, 250, 6], [880, 110, 5], [560, 56, 5], [330, 66, 4], [200, 200, 5], [660, 180, 5], [420, 180, 4]];
+    for (const [x, y, s] of ST) lights.push(s > 6 ? { poly: [[x, y - s * 1.5], [x + s * .3, y - s * .3], [x + s * 1.5, y], [x + s * .3, y + s * .3], [x, y + s * 1.5], [x - s * .3, y + s * .3], [x - s * 1.5, y], [x - s * .3, y - s * .3]].map(B.X) } : { x: V.ox + x * V.sc, y: V.oy + y * V.sc, r: s * .5 * V.sc });
+    lights.push({ poly: moon.map(B.X) });
+    L([[906, 562], [900, 520], [914, 486], [904, 452]], { smooth: true, w: 1 }); L([[924, 562], [920, 522], [930, 490], [922, 456]], { smooth: true, w: 1 });
+    L([[906, 470], [880, 440]], { w: .7, col: MID, gap: 0 }); L([[924, 468], [950, 436]], { w: .7, col: MID, gap: 0 });
+    curl(912, 410, 64, 44, { loops: 10, amp: .16 }); curl(872, 440, 34, 24, { loops: 8 }); curl(956, 432, 30, 22, { loops: 8 });
+    for (const y of [470, 486, 502]) bl([[826, y], [900 + (y - 470) * 1.4, y - 16 + (y - 470) * 1.5]], { w: .55, col: FAINT, gap: 0 });       // los faros
+  }
+  schedule(B.ink, t0, t1, 5);
+
+  // --- aguadas
+  if (night) {
+    const RIDGE = [[20, 474], [108, 362], [186, 292], [300, 222], [398, 264], [520, 192], [640, 250], [742, 214], [832, 292], [902, 384], [982, 462]];
+    const SKY = [...RIDGE.slice().reverse(), [984, 330], [950, 204], [852, 104], [700, 48], [520, 28], [330, 44], [170, 96], [62, 194], [22, 330]];
+    Wsh(SKY, NIGHT, .86, { j: 3, layers: 3, edge: .1 });
+    Wsh([[120, 250], [250, 130], [470, 78], [700, 96], [880, 200], [820, 150], [640, 60], [380, 56], [190, 130]], NIGHT, .3, { j: 4, edge: 0 });
+    Wsh([...RIDGE, [960, 566], [40, 566]], HILL, .8, { j: 1.6, edge: .1 });
+    Wsh([[300, 222], [330, 262], [318, 290], [398, 264]], NIGHT, .3, { j: 1, edge: 0 }); Wsh([[520, 192], [556, 240], [540, 280], [640, 250]], NIGHT, .3, { j: 1, edge: 0 });
+    Wsh([[40, 566], [960, 564], [950, 600], [60, 604]], NIGHT2, .3, { j: 2, edge: .1 });
+    blob(912, 410, 66, 46, OLIVE, .55); blob(872, 440, 34, 24, OLIVE, .5); blob(956, 432, 30, 22, OLIVE, .5); blob(924, 424, 40, 26, LEAFD, .35);
+    Wsh([[906, 562], [900, 520], [914, 486], [904, 452], [922, 456], [930, 490], [920, 522], [924, 562]], BARK, .6, { j: .5 });
+    bw([[814, 472], [968, 436], [984, 562], [814, 498]], hex('#f6e3a4'), .5, { j: 2, over: true });
+  } else {
+    Wsh([[836, 440], [992, 438], [1000, 480], [984, 522], [930, 532], [840, 530]], SEA, .5, { j: 3, edge: .1 }); blob(930, 500, 60, 26, SEA, .25);
+    Wsh([[40, 566], [960, 564], [950, 606], [60, 610]], GROUND, .5, { j: 2, edge: .1 });
+    Wsh(circ(800, 150, 30, 16, 1), SUN, .6, { j: 1 }); blob(800, 150, 62, 60, SUN, .16);
+    Wsh([[66, 562], [76, 450], [89, 330], [99, 330], [90, 450], [82, 562]], BARK, .55, { j: .5 });
+    for (const [cx, cy, rx, ry] of [[102, 262, 82, 44], [34, 318, 56, 32], [160, 232, 50, 28], [70, 198, 66, 34]]) { blob(cx, cy, rx * 1.02, ry * 1.02, hex('#c4cc7c'), .4); blob(cx + rx * .12, cy + ry * .2, rx * .8, ry * .72, LEAF, .42); blob(cx + rx * .25, cy + ry * .42, rx * .55, ry * .42, LEAFD, .4); }
+    Wsh([[912, 436], [946, 437], [940, 444], [918, 444]], hex('#cb7f55'), .5, { j: .3 });
+  }
+  // el autobús: la chapa se queda en papel (de noche, en penumbra), con su franja verde
+  const BODY = [[190, 520], [190, 336], [196, 312], [214, 302], [742, 301], [786, 316], [806, 396], [814, 470], [812, 520]];
+  bw(BODY, night ? hex('#efe6cf') : hex('#f6efdf'), 1, { j: .3, over: true });
+  bw([[190, 456], [660, 456], [728, 454], [814, 452], [812, 520], [190, 520]], night ? NIGHT2 : hex('#b9ad9c'), night ? .3 : .22, { j: .8, edge: 0 });
+  bw([[190, 430], [420, 436], [660, 434], [660, 454], [420, 456], [190, 450]], LEAF, .62, { j: .4 }); bw([[728, 434], [812, 430], [813, 450], [728, 454]], LEAF, .62, { j: .4 });
+  for (const [a, b] of WX) bw([[a, W1], [a, W0], [b, W0], [b, W1]], night ? WARM : GLASS, night ? .85 : .55, { j: .5 });
+  bw([[738, 326], [782, 336], [800, 402], [738, 402]], night ? WARM : GLASS, night ? .6 : .5, { j: .5 }); bw([[670, 340], [688, 340], [688, 420], [670, 420]], night ? WARM : GLASS, .45, { j: .3 }); bw([[700, 340], [718, 340], [718, 420], [700, 420]], night ? WARM : GLASS, .45, { j: .3 });
+  for (const x of [320, 680]) { bw(circ(x, 524, 39, 16, 1), TYRE, .7, { j: .5 }); }
+  bw([[796, 476], [813, 476], [813, 494], [797, 494]], WARM, .8, { j: .3 });
+  Wsh(HP.map(m), REDC, .75, { j: .3, edge: 0 });
+  return { ink: B.ink, washes: B.washes, center: B.X([500, 420]), R: 300, lights };
 }

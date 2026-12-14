@@ -9,6 +9,16 @@ Historial de todo lo que se ha ido haciendo en el proyecto, sesión a sesión. L
 
 Descartadas (2026-08-20, decisión explícita del usuario, no reabrir sin que lo pida): email de confirmación automático al invitado, cierre automático del formulario tras el 1 de mayo de 2027, botón de compartir por WhatsApp.
 
+## 2026-12-14 (el gran día, en una línea de tiempo vertical dibujada)
+
+Jaime: "Quiero que la sección de Un sí junto al mar. Una fiesta en la sierra. también sea dibujada de manera vertical, como un timeline, línea vertical, con eventos a ambos lados. Los eventos dibujados, igual que en el vídeo". Y los cuatro momentos: 17:00 Ermita de Portals, la ceremonia; 18:00 salida desde Portals; 18:45 llegada a Finca S'Olivaret; 03:00 salida del autobús hacia Palma. Además: el texto de apoyo de la sección, a todo el ancho de la página.
+
+- **Línea de tiempo vertical** (`VenueChapter` en `src/WeddingChapters.jsx`): por el centro baja la línea roja a trazos de la película y a cada lado se alternan el dibujo y la hora de cada momento. La línea se va trazando al bajar por la página, con su cabeza, como en el vídeo, y cada punto se llena cuando le toca (en la finca, el corazón de la película). Con «reducir movimiento» sale entera. En móvil y tableta la línea va a la izquierda y todo queda a su derecha.
+- **Cuatro dibujos fijos a pluma y acuarela**, hechos con el motor de la película (`trayecto-portals`, `?escena=`): la ermita sola sobre el papel (antes salía cruzada por la costa y el mar del mapa), el autobús saliendo de Portals (nuevo), la finca y el autobús de noche hacia Palma (nuevo). `public/video/ermita.jpg`, `bus.jpg`, `finca.jpg`, `noche.jpg`.
+- La ermita y la finca conservan su dirección y «Cómo llegar».
+- **Texto de apoyo a todo el ancho** de la página, bajo el título.
+- Horarios: son los que ha dado Jaime (antes en la web solo figuraba el de la ceremonia).
+
 ## 2026-12-13 (9) (la foto, dibujada a pluma desde cero, y su último trazo se convierte en la costa)
 
 Jaime, al ver la foto real pintada a pincel: "la foto tiene que ser un dibujo, completo desde cero, pero a más velocidad, porque son muchos elementos. Y luego al acabar no tiene que haber una transición de la foto al mapa de Mallorca dibujado. Tiene que estar unido el último trazo de la foto con el primer trazo del vídeo". Corrige la entrada (8): lo que no quería era aquel dibujo (contornos sueltos y manchas de color inventado), no que la foto fuese un dibujo.

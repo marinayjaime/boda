@@ -4,7 +4,7 @@ import { T, IS_HERO, IS_PANEL, IS_INTRO, INTRO } from './time.js';
 // ?notext=1: sin rótulos, para sacar los recortes de la ermita y de la finca que van en la sección de los dos sitios
 const NOTEXT = new URLSearchParams(location.search).has('notext');
 import { CW, CH, PORTRAIT, W, H, P, F, EV, FV, PALMA, COMPASS, TRAIL, trailAt, headU, headTime, strokes, addStroke, schedule, buildSea, buildColor, SEA_SKIP, C } from './map.js';
-import { ermita, finca } from './vignettes.js';
+import { ermita, finca, bus } from './vignettes.js';
 
 const canvas = document.getElementById('c'); canvas.width = CW; canvas.height = CH;
 const ctx = canvas.getContext('2d');
@@ -39,17 +39,24 @@ const ERM = ermita(EV, T.erm[0], T.erm[1]), FIN = finca(FV, T.fin[0], T.fin[1]);
 function bakeWashes(v) {
   v.paths = v.washes.map(p => {
     const L = p.layers, j = p.j, P0 = p.poly.map(q => [q[0] + p.dx, q[1] + p.dy]), fills = []; let last;
+    if (p.over) { const path = new Path2D(); rough(P0, j, p.seed, Math.max(.9, j * 1.1), .09).forEach((q, i) => i ? path.lineTo(q[0], q[1]) : path.moveTo(q[0], q[1])); path.closePath(); return { fills: [[path, rgba(p.col, p.a)]], edge: null, over: true }; }   // gouache: tapa lo de debajo
     for (let l = 0; l < L; l++) { last = rough(P0, j * (1 + l * .35), p.seed + l * 31, Math.max(.9, j * 1.1), .09); const path = new Path2D(); last.forEach((q, i) => i ? path.lineTo(q[0], q[1]) : path.moveTo(q[0], q[1])); path.closePath(); fills.push([path, rgba(p.col, p.a / L * (1.25 - l * .15))]); }
     return { fills, edge: p.edge > 0 ? [fills[fills.length - 1][0], rgba(mix3(p.col, [60, 50, 40], .15), p.a * p.edge)] : null };
   });
 }
 bakeWashes(ERM); bakeWashes(FIN);
+// Escenas sueltas para la línea de tiempo de la web (?panel=1&notext=1&escena=ermita|bus|noche): la ermita o el
+// autobús, solos, sobre el papel en blanco de fuera de la página (la ermita, sin la costa ni el mar que la cruzan en el
+// mapa). Imagen fija: se saca con la película ya acabada.
+const ESCENA = new URLSearchParams(location.search).get('escena'), BV = { ox: -1500, oy: 2400, sc: ESCENA === 'ermita' ? EV.sc : 240 / 1000, w: 240, h: 180 };
+const BUS = !ESCENA ? null : ESCENA === 'ermita' ? ermita(BV, 0, .5) : bus(BV, 0, .5, ESCENA === 'noche');
+if (BUS) bakeWashes(BUS);
 function drawWashes(c, v, t, tb, zk) {
   const r = (t - tb) * 300; if (r <= 0) return;
   c.save(); c.globalCompositeOperation = 'multiply';
   if (r < v.R * 1.5) { c.beginPath(); for (let i = 0; i <= 48; i++) { const a = i / 48 * TAU, rr = r * (1 + (n2(Math.cos(a) * 2.2 + 5, Math.sin(a) * 2.2 + 9, 3) - .5) * .6); const x = v.center[0] + Math.cos(a) * rr, y = v.center[1] + Math.sin(a) * rr * .8; i ? c.lineTo(x, y) : c.moveTo(x, y); } c.closePath(); c.clip(); }
   c.lineJoin = 'round'; c.lineWidth = .45 * zk;
-  for (const p of v.paths) { for (const [path, col] of p.fills) { c.fillStyle = col; c.fill(path); } if (p.edge) { c.strokeStyle = p.edge[1]; c.stroke(p.edge[0]); } }
+  for (const p of v.paths) { c.globalCompositeOperation = p.over ? 'source-over' : 'multiply'; for (const [path, col] of p.fills) { c.fillStyle = col; c.fill(path); } if (p.edge) { c.strokeStyle = p.edge[1]; c.stroke(p.edge[0]); } }
   c.restore();
 }
 
@@ -110,6 +117,7 @@ const follow = t => { const s = SPR[clamp(Math.round((t - T.back1[1]) * 240), 0,
 const land = (c, t, t1, zt) => { const dt = t - t1, b = 1 + .05 * Math.exp(-9 * dt) * Math.cos(20 * dt); return { cx: c.cx + 2.2 / zt * Math.exp(-8 * dt) * Math.sin(52 * dt), cy: c.cy, z: c.z * b, rot: .007 * Math.exp(-8 * dt) * Math.sin(38 * dt) }; };
 const HEROCAM = PORTRAIT ? { cx: 1440, cy: 2250, z: .32 } : { cx: 2285, cy: 1335, z: .37 };
 function camera(t) {
+  if (BUS) return ESCENA === 'ermita' ? { cx: BV.ox + 131, cy: BV.oy + 86, z: 4.16 } : { cx: BV.ox + 120, cy: BV.oy + 84, z: 4.16 };
   if (IS_HERO) { const d = eoq(seg(t, 0, T.end)); return { cx: HEROCAM.cx, cy: HEROCAM.cy, z: HEROCAM.z * (.94 + .06 * d) }; }
   if (IS_INTRO && t < INTRO.out[1]) {
     const CI = { cx: LINK.C0[0], cy: LINK.C0[1], z: ZP * 1.04 };
@@ -158,6 +166,8 @@ function frame(c, t) {
   const hw = CW / 2 / z + 40, hh = CH / 2 / z + 40, vr = [cam.cx - hw, cam.cy - hh, cam.cx + hw, cam.cy + hh];
   // aguadas de las viñetas (llegan desde un punto, con borde irregular)
   drawWashes(c, ERM, t, T.ermBloom, zk); drawWashes(c, FIN, t, T.finBloom, zk);
+  if (BUS) { drawWashes(c, BUS, t, .5, zk); c.globalCompositeOperation = 'source-over'; c.fillStyle = 'rgba(250,240,205,.94)';      // gouache: la luna y las estrellas
+    for (const l of BUS.lights ?? []) { c.beginPath(); if (l.poly) l.poly.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); else c.arc(l.x, l.y, l.r, 0, TAU); c.fill(); } }
   // tinta
   c.globalCompositeOperation = 'multiply'; c.lineCap = 'round';
   for (const s of strokes) stroke(c, s, t, zk, vr);

@@ -36,9 +36,16 @@ node core/render/video.mjs "$P" --fps 24 --workers 5 --q 'panel=1&intro=1' --siz
 ffmpeg -nostdin -y -loglevel error -i "$P/out/cabecera.mp4" -vf "fade=t=out:st=36.85:d=0.7:color=0xF5EEDE,scale=$CS" $ENC -crf 30 "$WEB/cabecera.mp4"
 ffmpeg -nostdin -y -loglevel error -ss 36.6 -i "$P/out/cabecera.mp4" -frames:v 1 -update 1 -q:v 3 "$WEB/cabecera.jpg"
 
-# 5. los dos sitios (sección «Un sí junto al mar…»): la ermita y la finca ya dibujadas, sin rótulos, imagen fija 4:3
-node core/render/still.mjs "$P" 12.4 27.0 --q 'panel=1&notext=1' --size 1200x1200 --prefix sitio_ --out "$P/out"
-ffmpeg -nostdin -y -loglevel error -i "$P/out/sitio_12.4.jpg" -vf "crop=1200:900:0:60" -q:v 3 "$WEB/ermita.jpg"
+# 5. la finca ya dibujada, en su sitio del mapa y sin rótulos, imagen fija 4:3 (línea de tiempo de «Un sí junto al mar…»)
+node core/render/still.mjs "$P" 27.0 --q 'panel=1&notext=1' --size 1200x1200 --prefix sitio_ --out "$P/out"
 ffmpeg -nostdin -y -loglevel error -i "$P/out/sitio_27.0.jpg" -vf "crop=1200:900:0:90" -q:v 3 "$WEB/finca.jpg"
+
+# 6) Las escenas sueltas para la línea de tiempo de la web, sobre papel en blanco (?escena=ermita, sin la costa ni
+#    el mar del mapa; ?escena=bus, el autobús de día saliendo de Portals; ?escena=noche, de vuelta a Palma): imágenes
+#    fijas 4:3. La ermita de aquí sustituye a la del paso 5; la finca sigue saliendo de allí.
+for e in ermita bus noche; do
+  node core/render/still.mjs "$P" 31.0 --q "panel=1&notext=1&escena=$e" --size 1200x1200 --prefix "${e}_" --out "$P/out"
+  ffmpeg -nostdin -y -loglevel error -i "$P/out/${e}_31.0.jpg" -vf "crop=1200:900:0:150" -q:v 3 "$WEB/$e.jpg"
+done
 
 echo "Hecho: $P/de-portals-a-alaro.mp4"
