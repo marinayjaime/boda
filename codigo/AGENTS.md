@@ -32,7 +32,7 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 
 ## Decisiones de Jaime
 - Dirección elegida: primera imagen mostrada, Atlas de luz, papel escultórico, tonos claros, oliva y tipografía editorial.
-- Conservar todos los archivos fotográficos, textos reales, siete preguntas y respuestas, campos e integraciones de la web original.
+- Conservar todos los archivos fotográficos, textos reales, las preguntas y respuestas (nueve desde el 14 de diciembre de 2026: las siete originales más dos que pidió Jaime), campos e integraciones de la web original.
 - Entrega ZIP independiente para Claude. No publicar ni modificar el repositorio de producción.
 - Probar RSVP en modo demo. La conexión original queda disponible en src/config.js.
 - Ajuste posterior: autobús 3D real con geometría, ruedas, carretera, paisaje, control de reproducción, avance y cámara. Recorrido abstracto, no cartografía inventada. Mantener bus-route.png como alternativa accesible.

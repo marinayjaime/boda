@@ -39,7 +39,7 @@ Las dos imágenes nuevas son generadas. No son fotografías verificadas de la ru
 
 Los 26 archivos gráficos originales están intactos, verificados con SHA-256. Se conservan las 14 fotos y su orden, los pies originales (incluidos «Texto pendiente.»), las fotos de portada, medallón, pie y alojamientos. El gráfico del autobús original queda archivado, sustituido visualmente por petición del usuario.
 
-Se mantienen fecha, hora, direcciones, vestimenta, datos climáticos, cuatro alojamientos, código «Próximamente», enlaces, transporte organizado, siete preguntas y respuestas, siete campos y opciones de RSVP, Google Calendar y archivo .ics. El fin a las 23:00 del calendario procede del original; no se presenta como hora confirmada de fin de fiesta.
+Se mantienen fecha, hora, direcciones, vestimenta, datos climáticos, cuatro alojamientos, código «Próximamente», enlaces, transporte organizado, nueve preguntas y respuestas (las siete originales y dos añadidas), siete campos y opciones de RSVP, Google Calendar y archivo .ics. El fin a las 23:00 del calendario procede del original; no se presenta como hora confirmada de fin de fiesta.
 
 ## Formulario
 

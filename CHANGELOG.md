@@ -9,6 +9,14 @@ Historial de todo lo que se ha ido haciendo en el proyecto, sesión a sesión. L
 
 Descartadas (2026-08-20, decisión explícita del usuario, no reabrir sin que lo pida): email de confirmación automático al invitado, cierre automático del formulario tras el 1 de mayo de 2027, botón de compartir por WhatsApp.
 
+## 2026-12-14 (6) (dos preguntas frecuentes nuevas)
+
+Jaime: añadir «¿A qué hora tengo que estar en la ermita?» (la ceremonia es a las 17:00, estar alrededor de las 16:30) y la de las alergias.
+
+- **¿A qué hora tengo que estar en la ermita?** «La ceremonia empieza a las 17:00. Lo ideal es llegar alrededor de las 16:30.» Va la primera.
+- **Tengo una alergia o intolerancia, ¿qué hago?** «Indícanoslo en el formulario de confirmación, en el campo «Alergias o restricciones alimentarias», y lo tendremos en cuenta.» Con enlace al formulario. La redacción de esta respuesta es de Claude (Jaime solo pidió la pregunta). Va antes de la del plazo para confirmar.
+- Ahora son nueve preguntas: `scripts/check-content.mjs` comprueba nueve. Las respuestas con enlace ya no dependen de la posición de la pregunta, sino de su texto.
+
 ## 2026-12-14 (5) (preguntas frecuentes: sin numerar y dos respuestas más cortas)
 
 Jaime: que las preguntas no vayan enumeradas, y quitar un fragmento de la primera respuesta y otro de la última.

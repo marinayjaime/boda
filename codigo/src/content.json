@@ -127,6 +127,10 @@
   ],
   "faq": [
     {
+      "question": "¿A qué hora tengo que estar en la ermita?",
+      "answer": "La ceremonia empieza a las 17:00. Lo ideal es llegar alrededor de las 16:30."
+    },
+    {
       "question": "¿Hay aparcamiento?",
       "answer": "Sí, hay aparcamiento disponible en el mismo recinto de la finca."
     },
@@ -149,6 +153,10 @@
     {
       "question": "¿Hará mucho calor?",
       "answer": "Sí. Nosotros ya hemos hecho las paces con que el peinado no llegará entero a las 18:00 — os recomendamos lo mismo."
+    },
+    {
+      "question": "Tengo una alergia o intolerancia, ¿qué hago?",
+      "answer": "Indícanoslo en el formulario de confirmación, en el campo «Alergias o restricciones alimentarias», y lo tendremos en cuenta."
     },
     {
       "question": "¿Hasta cuándo puedo confirmar mi asistencia?",
