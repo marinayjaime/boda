@@ -170,7 +170,7 @@ export const C = {
   sea: hex('#8cc7c9'), seaDeep: hex('#5faab6'), straw: hex('#e6d79f'), olive: hex('#c3c98b'), green: hex('#a9bd76'), soil: hex('#dcae84'),
   sierra: hex('#98ad74'), violet: hex('#6c6a92'), pine: hex('#6f9355'), red: hex('#cf2038'),
 };
-export function buildColor() {
+export function buildColor(pools = []) {
   const c = document.createElement('canvas'); c.width = W; c.height = H; const cx = c.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, W, H);
   const r = rng(77);
   // mar: manchas a lo largo de la costa, que se deshacen hacia fuera
@@ -182,6 +182,15 @@ export function buildColor() {
   }
   // bahías: algo más hondas
   for (const [lon, lat, rx, ry, a] of [[2.655, 39.49, 150, 110, .2], [2.63, 39.44, 170, 90, .12], [3.19, 39.80, 130, 80, .16], [3.12, 39.885, 90, 50, .14]]) { const [x, y] = proj(lon, lat); wash(cx, ellipse(x, y, rx, ry, 24), C.seaDeep, { a, j: 26, layers: 3, edge: .12, seed: 6900 + rx, freq: .006 }); }
+  // mar abierto: donde navegan los veleros y saltan los delfines la mancha se alarga hasta ellos, unida a la de la costa
+  pools.forEach(([xa, xb, y, k], n) => {
+    const xm = (xa + xb) / 2, blobs = [], nx = Math.max(2, Math.round((xb - xa) / 95) + 1); let best = cs[0], bd = 1e9;
+    for (const p of cs) { const d = Math.hypot(p[0] - xm, p[1] - y); if (d < bd) { bd = d; best = p; } }
+    for (let i = 0; i < nx; i++) blobs.push([lerp(xa, xb, i / (nx - 1)), y, 112 + r() * 50]);
+    const nc = Math.ceil(bd / 100); for (let i = 1; i < nc; i++) blobs.push([lerp(xm, best[0], i / nc), lerp(y, best[1], i / nc), 105 + r() * 50]);
+    blobs.forEach(([x, yy, rx0], i) => { const rx = Math.min(rx0, (W - 70 - x) / 1.3, (x - 70) / 1.3); if (rx < 30) return;      // sin salirse del papel pintado
+      for (let q = 0; q < 2; q++) wash(cx, ellipse(x + (r() - .5) * 60, yy + (r() - .5) * 44, rx * (q ? 1.25 : 1), rx * (.6 + r() * .3), 20, r()), r() < .2 ? C.seaDeep : C.sea, { a: ((q ? .08 : .15) + r() * .06) * k, j: rx * .2, layers: 2, edge: .1, seed: 6950 + n * 60 + i * 2 + q, freq: .012 }); });
+  });
   // salpicaduras en el borde de la mancha
   cx.globalCompositeOperation = 'multiply';
   for (let i = 0; i < 520; i++) { const p = cs[(r() * cs.length) | 0], a = r() * TAU, d = 150 + r() * 150, x = p[0] + Math.cos(a) * d, y = p[1] + Math.sin(a) * d; if (inIsland(x, y) || distCoast(x, y) < 130) continue; dab(cx, x, y, 5 + r() * 13, r() * TAU, C.sea, .16 + r() * .2, 7000 + i); }

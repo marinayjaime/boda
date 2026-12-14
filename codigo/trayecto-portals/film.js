@@ -3,9 +3,10 @@ import { clamp, lerp, ss, TAU, rng, n2, hex, mix3, INK, PAPER, rgba, rough, arri
 import { T, IS_HERO, IS_PANEL, IS_INTRO, INTRO } from './time.js';
 // ?notext=1: sin rótulos, para sacar los recortes de la ermita y de la finca que van en la sección de los dos sitios
 const NOTEXT = new URLSearchParams(location.search).has('notext');
-import { buildSeaLife, drawSeaLife } from './mar.js';
+import { buildSeaLife, drawSeaLife, POOLS } from './mar.js';
 import { CW, CH, PORTRAIT, W, H, ISLAND, P, F, EV, FV, PALMA, COMPASS, TRAIL, trailAt, headU, headTime, strokes, addStroke, schedule, buildSea, buildColor, SEA_SKIP, C } from './map.js';
-import { ermita, finca, bus } from './vignettes.js';
+import { ermita, finca } from './vignettes.js';
+import { buildScene, LOOP } from './escenas.js';
 
 const canvas = document.getElementById('c'); canvas.width = CW; canvas.height = CH;
 const ctx = canvas.getContext('2d');
@@ -51,8 +52,19 @@ bakeWashes(ERM); bakeWashes(FIN);
 // autobús, solos, sobre el papel en blanco de fuera de la página (la ermita, sin la costa ni el mar que la cruzan en el
 // mapa). Imagen fija: se saca con la película ya acabada.
 const ESCENA = new URLSearchParams(location.search).get('escena'), BV = { ox: -1500, oy: 2400, sc: ESCENA === 'ermita' ? EV.sc : 240 / 1000, w: 240, h: 180 };
-const BUS = !ESCENA ? null : ESCENA === 'ermita' ? ermita(BV, 0, .5) : bus(BV, 0, .5, ESCENA === 'noche');
+const BUS = ESCENA === 'ermita' ? ermita(BV, 0, .5) : null;
 if (BUS) bakeWashes(BUS);
+// El autobús (?escena=bus, de día; ?escena=noche, de vuelta) es una escena animada en bucle (escenas.js): el tiempo
+// que llega a render() es el del bucle; la película, detrás, está ya acabada. Los lados se funden con el papel.
+const SCENE = ESCENA === 'bus' || ESCENA === 'noche' ? buildScene(ESCENA === 'noche') : null;
+let ST = 0, EDGE = null;
+function sceneEdge(c) {            // el papel, encima, solo en los bordes de la escena: una máscara blanda e irregular
+  const m = document.createElement('canvas'); m.width = CW; m.height = CH; const x = m.getContext('2d'), tf = c.getTransform(), R = rng(771);
+  x.drawImage(glc, 0, 0); x.globalCompositeOperation = 'destination-out'; x.setTransform(tf); x.translate(BV.ox, BV.oy); x.scale(BV.sc, BV.sc); x.filter = 'blur(13px)';
+  for (let l = 0; l < 3; l++) { const pts = [], a = 92 + l * 20, b = 908 - l * 20, o = R() * 40; for (let y = -160; y <= 900; y += 9) pts.push([b + (n2(y * .016 + o, l * 7.3 + 1, 5) - .5) * 80, y]); for (let y = 900; y >= -160; y -= 9) pts.push([a + (n2(y * .016 + o, l * 7.3 + 40, 6) - .5) * 80, y]);
+    x.fillStyle = `rgba(0,0,0,${l ? .5 : 1})`; x.beginPath(); pts.forEach((p, i) => i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1])); x.closePath(); x.fill(); }
+  return m;
+}
 function drawWashes(c, v, t, tb, zk) {
   const r = (t - tb) * 300; if (r <= 0) return;
   c.save(); c.globalCompositeOperation = 'multiply';
@@ -106,7 +118,7 @@ const SEA = (() => { const k = document.createElement('canvas'); k.width = GW; k
 src.push({ x: W / 2, y: H / 2, t: T.sea[0] + .15, v: 2600, R: 1e5, noise: .8, mask: (x, y) => SEA[clamp(Math.floor(y * GH / H), 0, GH - 1) * GW + clamp(Math.floor(x * GW / W), 0, GW - 1)] > 150 });
 const arr = q.get('full') ? new Float32Array(GW * GH).fill(0) : arrivalField(W, H, GW, GH, src, { amp: 170, creep: .05 });
 const glc = document.createElement('canvas'); glc.width = CW; glc.height = CH;
-const comp = compositor(glc, { W, H, color: buildColor(), ink: new Uint8Array(4), time: new Uint8Array([255, 255, 255, 255]), inkW: 1, inkH: 1, winA: [0, 1], winB: [0, 1], arr, gw: GW, gh: GH, sea: SEA });
+const comp = compositor(glc, { W, H, color: buildColor(POOLS), ink: new Uint8Array(4), time: new Uint8Array([255, 255, 255, 255]), inkW: 1, inkH: 1, winA: [0, 1], winB: [0, 1], arr, gw: GW, gh: GH, sea: SEA });
 
 // ---------- Cámara ----------
 const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2, eoq = x => 1 - Math.pow(1 - x, 4);
@@ -123,7 +135,8 @@ const follow = t => { const s = SPR[clamp(Math.round((t - T.back1[1]) * 240), 0,
 const land = (c, t, t1, zt) => { const dt = t - t1, b = 1 + .05 * Math.exp(-9 * dt) * Math.cos(20 * dt); return { cx: c.cx + 2.2 / zt * Math.exp(-8 * dt) * Math.sin(52 * dt), cy: c.cy, z: c.z * b, rot: .007 * Math.exp(-8 * dt) * Math.sin(38 * dt) }; };
 const HEROCAM = PORTRAIT ? { cx: 1440, cy: 2250, z: .32 } : { cx: 2285, cy: 1335, z: .37 };
 function camera(t) {
-  if (BUS) return ESCENA === 'ermita' ? { cx: BV.ox + 131, cy: BV.oy + 86, z: 4.16 } : { cx: BV.ox + 120, cy: BV.oy + 84, z: 4.16 };
+  if (BUS) return { cx: BV.ox + 131, cy: BV.oy + 86, z: 4.16 };
+  if (SCENE) return { cx: BV.ox + 120, cy: BV.oy + 84, z: 4.16 };
   if (IS_HERO) { const d = eoq(seg(t, 0, T.end)); return { cx: HEROCAM.cx, cy: HEROCAM.cy, z: HEROCAM.z * (.94 + .06 * d) }; }
   if (IS_INTRO && t < INTRO.out[1]) {
     const CI = { cx: LINK.C0[0], cy: LINK.C0[1], z: ZP * 1.04 };
@@ -192,6 +205,7 @@ function frame(c, t) {
     stroke(c, { st: heartSt, t0: T.heart[0], dur: T.heart[1] - T.heart[0], bb: [F[0] - 30, F[1] - 30, F[0] + 30, F[1] + 30], col: mix3(RED, INK, .25) }, t, zk, vr);
   }
   if (!IS_HERO && !NOTEXT) for (const e of TX) { if (IS_PANEL && (e.id === 'date' || e.id === 'title' || e.id === 'n')) continue; drawText(c, e, t); }
+  if (SCENE) { c.save(); c.translate(BV.ox, BV.oy); c.scale(BV.sc, BV.sc); SCENE.draw(c, ST, zk); c.restore(); EDGE ??= sceneEdge(c); c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'source-over'; c.drawImage(EDGE, 0, 0); }
   c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'source-over';
   return cam;
 }
@@ -200,8 +214,9 @@ const tmp = document.createElement('canvas'); tmp.width = CW; tmp.height = CH; c
 const acc = document.createElement('canvas'); acc.width = CW; acc.height = CH; const actx = acc.getContext('2d');
 const FAST = IS_HERO ? [] : [[T.zoom1[0] - .05, T.zoom1[1] + .12], [T.zoom2[0] - .05, T.zoom2[1] + .12], [T.back1[0], T.back1[1]], ...(IS_INTRO ? [[INTRO.link[0] + .1, INTRO.link[1]]] : [])];
 const NOBLUR = q.get('noblur');
-window.DUR = T.end;
+window.DUR = SCENE ? LOOP : T.end;
 window.render = t => {
+  if (SCENE) { ST = t; t = T.end; }
   t = Math.min(t, T.end - 1e-4);
   if (!NOBLUR && FAST.some(w => t > w[0] && t < w[1])) {
     const N = 20, sh = .6 / 24;

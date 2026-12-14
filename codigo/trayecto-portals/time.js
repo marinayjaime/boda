@@ -21,7 +21,7 @@ const FILM = {
   finAddr: [23.6, 24.3],
   back2: [27.4, 29.0],       // la página entera
   allColor: 27.6,            // el color termina de llegar al resto de la isla
-  end: 32.0,
+  end: 35.5,                 // el plano final se queda: los veleros navegan y los delfines saltan un rato antes de volver a empezar
 };
 
 // Portada de la web (?hero=1): la misma página, sin zooms ni rótulos. La isla se dibuja entera,

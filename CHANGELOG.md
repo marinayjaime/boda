@@ -9,6 +9,14 @@ Historial de todo lo que se ha ido haciendo en el proyecto, sesión a sesión. L
 
 Descartadas (2026-08-20, decisión explícita del usuario, no reabrir sin que lo pida): email de confirmación automático al invitado, cierre automático del formulario tras el 1 de mayo de 2027, botón de compartir por WhatsApp.
 
+## 2026-12-14 (4) (el plano final dura más; los dos autobuses de la línea de tiempo, animados; asteriscos en rojo)
+
+Jaime: dejar más tiempo la escena final del vídeo (al menos 3 s antes de volver a empezar), los asteriscos del formulario en rojo, el autobús de las 18:00 animado sobre la carretera con veleros navegando y delfines saltando en bucle, el de las 03:00 animado con solo veleros dormidos y la luna reflejada en el mar, y que los delfines del vídeo de arriba salten sobre agua, no sobre blanco.
+
+- **Vídeo de la cabecera:** el plano final (la isla entera, con los veleros y los delfines) dura ahora unos 6 s antes de fundirse y volver a empezar (41,1 s en total, ≈5,0 MB). **El mar se alarga hasta donde saltan los delfines y navegan los veleros**, unido a la mancha de la costa, para que no salten sobre el papel en blanco (`POOLS` en `mar.js`, pintado en `buildColor` de `map.js`).
+- **Línea de tiempo, 18:00 y 03:00:** ya no son imágenes fijas, sino dos vídeos en bucle sin costura de 12 s (`trayecto-portals/escenas.js` → `public/video/bus.mp4` y `noche.mp4`, 960×720, ≈0,4 MB cada uno). De día el autobús va por la carretera de la costa (giran las ruedas, se mece) y pasan veleros navegando, delfines saltando, pinos y gaviotas. De noche vuelve con las ventanas y los faros encendidos; en el mar solo hay veleros fondeados, dormidos (sin velas, con su luz y sus «z»), y la luna llena con su reflejo temblando en el agua. Solo se reproducen mientras están a la vista; con «reducir movimiento» se ve su imagen fija (`bus.jpg`, `noche.jpg`). La ermita y la finca siguen siendo imágenes fijas.
+- **Formulario:** el asterisco de los campos obligatorios, en el rojo de la línea de la ruta (`#cf2038`).
+
 ## 2026-12-14 (3) (el mar, vivo: el agua se mueve, los barcos navegan y los delfines saltan)
 
 Jaime: "Me gustaría que el agua esté todo el rato en movimiento. Que los barcos naveguen y los delfines salten".

@@ -33,19 +33,25 @@ cp "$P/out/poster-v/t_31.9.jpg" "$P/poster-vertical.jpg"
 WEB="$P/../public/video"
 mkdir -p "$WEB"
 node core/render/video.mjs "$P" --fps 24 --workers 5 --q 'panel=1&intro=1' --size 1200x1200 --out "$P/out/cabecera.mp4"
-ffmpeg -nostdin -y -loglevel error -i "$P/out/cabecera.mp4" -vf "fade=t=out:st=36.85:d=0.7:color=0xF5EEDE,scale=$CS" $ENC -crf 30 "$WEB/cabecera.mp4"
-ffmpeg -nostdin -y -loglevel error -ss 36.6 -i "$P/out/cabecera.mp4" -frames:v 1 -update 1 -q:v 3 "$WEB/cabecera.jpg"
+ffmpeg -nostdin -y -loglevel error -i "$P/out/cabecera.mp4" -vf "fade=t=out:st=40.35:d=0.7:color=0xF5EEDE,scale=$CS" $ENC -crf 30 "$WEB/cabecera.mp4"
+ffmpeg -nostdin -y -loglevel error -ss 40.1 -i "$P/out/cabecera.mp4" -frames:v 1 -update 1 -q:v 3 "$WEB/cabecera.jpg"
 
 # 5. la finca ya dibujada, en su sitio del mapa y sin rótulos, imagen fija 4:3 (línea de tiempo de «Un sí junto al mar…»)
 node core/render/still.mjs "$P" 27.0 --q 'panel=1&notext=1' --size 1200x1200 --prefix sitio_ --out "$P/out"
 ffmpeg -nostdin -y -loglevel error -i "$P/out/sitio_27.0.jpg" -vf "crop=1200:900:0:90" -q:v 3 "$WEB/finca.jpg"
 
-# 6) Las escenas sueltas para la línea de tiempo de la web, sobre papel en blanco (?escena=ermita, sin la costa ni
-#    el mar del mapa; ?escena=bus, el autobús de día saliendo de Portals; ?escena=noche, de vuelta a Palma): imágenes
-#    fijas 4:3. La ermita de aquí sustituye a la del paso 5; la finca sigue saliendo de allí.
-for e in ermita bus noche; do
-  node core/render/still.mjs "$P" 31.0 --q "panel=1&notext=1&escena=$e" --size 1200x1200 --prefix "${e}_" --out "$P/out"
-  ffmpeg -nostdin -y -loglevel error -i "$P/out/${e}_31.0.jpg" -vf "crop=1200:900:0:150" -q:v 3 "$WEB/$e.jpg"
+# 6) Las escenas sueltas para la línea de tiempo de la web, sobre papel en blanco, 4:3.
+#    ?escena=ermita: la ermita sin la costa ni el mar del mapa, imagen fija (sustituye a la del paso 5; la finca sigue
+#    saliendo de allí).
+node core/render/still.mjs "$P" 31.0 --q "panel=1&notext=1&escena=ermita" --size 1200x1200 --prefix "ermita_" --out "$P/out"
+ffmpeg -nostdin -y -loglevel error -i "$P/out/ermita_31.0.jpg" -vf "crop=1200:900:0:150" -q:v 3 "$WEB/ermita.jpg"
+#    ?escena=bus (18:00, el autobús por la costa: pasan veleros y saltan delfines) y ?escena=noche (03:00, la vuelta:
+#    veleros dormidos y la luna reflejada en el mar): vídeos en bucle sin costura de 12 s (escenas.js), con su primer
+#    fotograma como imagen fija (póster, y lo que se ve sin movimiento).
+for e in bus noche; do
+  node core/render/video.mjs "$P" --fps 24 --workers 5 --q "panel=1&notext=1&escena=$e" --size 1200x1200 --out "$P/out/$e.mp4"
+  ffmpeg -nostdin -y -loglevel error -i "$P/out/$e.mp4" -vf "crop=1200:900:0:150,scale=960:720:flags=lanczos:$CS" $ENC -crf 29 "$WEB/$e.mp4"
+  ffmpeg -nostdin -y -loglevel error -i "$P/out/$e.mp4" -frames:v 1 -update 1 -vf "crop=1200:900:0:150" -q:v 3 "$WEB/$e.jpg"
 done
 
 echo "Hecho: $P/de-portals-a-alaro.mp4"

@@ -4,20 +4,34 @@ import content from './content.json';
 const external={target:'_blank',rel:'noopener noreferrer'};
 
 // El gran día, en una línea de tiempo vertical dibujada como la película: la línea roja a trazos de la ruta baja por el
-// centro y a cada lado se alternan los cuatro momentos, cada uno con su ilustración a pluma y acuarela, ya dibujada y
-// fija (trayecto-portals, `sh build.sh` → public/video/ermita.jpg, bus.jpg, finca.jpg y noche.jpg). La línea se va
-// trazando al bajar por la página, con su cabeza, como en el vídeo; sin movimiento, sale entera.
+// centro y a cada lado se alternan los cuatro momentos, cada uno con su ilustración a pluma y acuarela (trayecto-portals,
+// `sh build.sh` → public/video/). La ermita y la finca, ya dibujadas y fijas; los dos autobuses, vivos: un vídeo corto en
+// bucle (bus.mp4, noche.mp4) que solo corre mientras está a la vista, con su imagen fija de póster. La línea se va
+// trazando al bajar por la página, con su cabeza, como en el vídeo; sin movimiento, sale entera y todo queda quieto.
 const [ERMITA,FINCA]=content.locations;
 const MOMENTS=[
  {time:'17:00',date:'2027-07-03T17:00',kicker:'La ceremonia',title:ERMITA.name,place:ERMITA,img:'ermita',alt:'La Ermita de Portals dibujada a pluma y acuarela, entre pinos.'},
- {time:'18:00',date:'2027-07-03T18:00',kicker:'El autobús',title:'Salida desde Portals',img:'bus',alt:'Un autobús dibujado a pluma y acuarela sale de Portals, con un pino y el mar al fondo.'},
+ {time:'18:00',date:'2027-07-03T18:00',kicker:'El autobús',title:'Salida desde Portals',img:'bus',loop:true,alt:'Un autobús dibujado a pluma y acuarela recorre la costa; por el mar pasan veleros y saltan delfines.'},
  {time:'18:45',date:'2027-07-03T18:45',kicker:'La celebración',title:`Llegada a ${FINCA.name}`,place:FINCA,img:'finca',heart:true,alt:"La Finca S'Olivaret dibujada a pluma y acuarela, entre olivos."},
- {time:'03:00',date:'2027-07-04T03:00',kicker:'El autobús',title:'Salida hacia Palma',img:'noche',alt:'El autobús dibujado de noche, con las ventanas encendidas, bajo la luna y la sierra.'}
+ {time:'03:00',date:'2027-07-04T03:00',kicker:'El autobús',title:'Salida hacia Palma',img:'noche',loop:true,alt:'El autobús, de noche y con las ventanas encendidas, vuelve por la costa; en el mar duermen los veleros y se refleja la luna.'}
 ];
 // un tramo de la línea, con el pulso de la mano (cada tramo, el suyo)
 const wobble=seed=>{let d='M8 0';for(let i=1;i<=10;i++){const y=i*40,x=8+Math.sin(seed*7.3+i*1.9)*1.5+Math.sin(seed*3.1+i*.7)*1.1;d+=` Q${(8+Math.sin(seed*5.7+i*2.6)*2.2).toFixed(1)} ${y-20} ${x.toFixed(1)} ${y}`;}return d;};
 const HEART_D='M12 20.5C6.2 16 3 13 3 9.2 3 6.6 5 4.8 7.3 4.8c1.9 0 3.6 1.1 4.7 3 1.1-1.9 2.8-3 4.7-3C19 4.8 21 6.6 21 9.2c0 3.8-3.2 6.8-9 11.3z';
 const DOT_D='M12 4.2c4.6-.3 8.1 3.2 7.9 7.7-.2 4.4-3.8 8-8.2 7.9-4.4-.1-7.7-3.6-7.6-8 .1-4.2 3.4-7.5 7.6-7.7 1-.1 1.9.1 2.7.4';
+// la ilustración de un momento: imagen fija, o vídeo en bucle (los autobuses) que corre solo mientras se ve
+function Art({m,motion}){
+ const ref=useRef(null),live=m.loop&&motion;
+ useEffect(()=>{
+  const v=ref.current;if(!live||!v)return;
+  const io=new IntersectionObserver(([e])=>{if(e.isIntersecting){v.muted=true;v.play().catch(()=>{});}else v.pause();},{rootMargin:'160px 0px'});
+  io.observe(v);return()=>{io.disconnect();v.pause();};
+ },[live]);
+ const still=`./video/${m.img}.jpg`;
+ return live
+  ?<video ref={ref} className="tl-art reveal" muted loop playsInline preload="none" poster={still} width="1200" height="900" aria-label={`Vídeo sin sonido, en bucle. ${m.alt}`} disablePictureInPicture tabIndex={-1}><source src={`./video/${m.img}.mp4`} type="video/mp4"/></video>
+  :<img className="tl-art reveal" src={still} width="1200" height="900" alt={m.alt} loading="lazy"/>;
+}
 export function VenueChapter({motion=true}){
  const list=useRef(null);
  useEffect(()=>{
@@ -41,7 +55,7 @@ export function VenueChapter({motion=true}){
  return <section id="detalles" className="venue-chapter section" aria-labelledby="detail-title">
   <div className="chapter-intro"><p className="eyebrow">El gran día · 03.07.2027</p><h2 id="detail-title">Un sí junto al mar. <em>Una fiesta en la sierra.</em></h2><p>{content.locationIntro}</p></div>
   <ol className="timeline" ref={list}>{MOMENTS.map((m,i)=><li key={m.time} className="tl-item">
-   <img className="tl-art reveal" src={`./video/${m.img}.jpg`} width="1200" height="900" alt={m.alt} loading="lazy"/>
+   <Art m={m} motion={motion}/>
    <span className="tl-mark" aria-hidden="true">
     <svg className="tl-node" viewBox="0 0 24 24" width="24" height="24"><path d={m.heart?HEART_D:DOT_D}/></svg>
     {i<MOMENTS.length-1&&<span className="tl-seg"><svg viewBox="0 0 16 400" preserveAspectRatio="none"><path d={wobble(i+1)} vectorEffect="non-scaling-stroke"/></svg><i className="tl-head"/></span>}

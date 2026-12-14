@@ -258,3 +258,6 @@ html.is-intro main>.cine-hero~*{opacity:0;transition:none}
 @media(prefers-reduced-motion:reduce){.select-list{animation:none}.select-button svg{transition:none}}
 [data-motion=off] .select-list{animation:none}
 @media(max-width:560px){.rsvp-right{border-radius:18px}}
+
+/* Los campos obligatorios: el asterisco, en el rojo de la línea de la ruta */
+.rsvp .field label>span:not(.radio-group span),.rsvp .field legend>span{color:#cf2038;font-weight:600}
