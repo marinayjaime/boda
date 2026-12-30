@@ -383,8 +383,6 @@ main section[id][id] .rsvp-copy>p{font-size:inherit;line-height:1.6}
 .stays-note strong{font-weight:600}
 @media(max-width:850px){.stays-art{margin-inline:auto}}
 
-/* Aviso bajo «Un mensaje para los novios». */
-.rsvp .field-note{margin:8px 0 0;font-size:14px;line-height:1.5;color:#5d5a4e}
 /* Pie: los mensajes de los invitados, en una tira que pasa sola. Se para al poner el ratón encima o con el botón. */
 .messages{padding:clamp(34px,4vw,56px) 0 clamp(44px,5vw,72px);border-top:1px solid var(--line);background:var(--paper);overflow:hidden}
 .messages-head{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-inline:var(--pad);margin-bottom:28px}

@@ -9,6 +9,10 @@ Historial de todo lo que se ha ido haciendo en el proyecto, sesión a sesión. L
 
 Descartadas (2026-08-20, decisión explícita del usuario, no reabrir sin que lo pida): email de confirmación automático al invitado, cierre automático del formulario tras el 1 de mayo de 2027, botón de compartir por WhatsApp.
 
+## 2026-12-30 (24) (fuera el aviso bajo el mensaje)
+
+- Jaime: quitado «Aparecerá al final de esta web, con tu nombre.» de debajo de «Un mensaje para los novios». Lo demás sigue igual.
+
 ## 2026-12-30 (23) (los mensajes de los invitados, en el pie)
 
 - Vuelve a haber pie, pero solo con **«Vuestros mensajes»**: lo que la gente escribe en «Un mensaje para los novios» va pasando de derecha a izquierda, con el nombre de pila. Se para al poner el ratón encima o con un botón; con las animaciones desactivadas es una fila que se desliza a mano. Sin mensajes, el pie no aparece.
