@@ -9,6 +9,10 @@ Historial de todo lo que se ha ido haciendo en el proyecto, sesión a sesión. L
 
 Descartadas (2026-08-20, decisión explícita del usuario, no reabrir sin que lo pida): email de confirmación automático al invitado, cierre automático del formulario tras el 1 de mayo de 2027, botón de compartir por WhatsApp.
 
+## 2026-12-30 (19) (el IBAN real)
+
+- El IBAN de la sección del regalo ya es el de verdad (antes, un marcador inventado). Dígitos de control comprobados.
+
 ## 2026-12-30 (18) (foto aérea de la finca en vez de la ilustración)
 
 - Jaime: "quita la ilustración y pondremos esta foto únicamente". En «Alojamiento», la **foto aérea de la finca** (`finca-olivaret.jpg`), con el nombre del hotel y el código en negrita debajo. La escena animada (vídeo y código) se elimina; sigue en el historial de git.
