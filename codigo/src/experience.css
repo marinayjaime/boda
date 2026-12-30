@@ -369,3 +369,7 @@ html.is-intro main>.cine-hero~*{opacity:0;transition:none}
 .stays-row{align-items:center}
 /* «canciones enviadas», más grande: acompaña a la cifra en vez de quedarse en letra pequeña. */
 .rsvp .rsvp-stats p{font-size:20px;line-height:1.3}
+/* Todos los títulos de sección, al mismo tamaño: el de «Tiempo previsto». «Confirma tu asistencia» es un subtítulo y va por debajo. */
+main section[id][id] h2{font-size:clamp(28px,2.5vw,38px);line-height:1.1;letter-spacing:-.03em}
+main section[id][id] .rsvp-copy h3{font-size:21px;line-height:1.3;margin-bottom:14px}
+main section[id][id] .rsvp-copy h2{margin-bottom:12px}
