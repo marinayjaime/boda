@@ -9,6 +9,10 @@ Historial de todo lo que se ha ido haciendo en el proyecto, sesión a sesión. L
 
 Descartadas (2026-08-20, decisión explícita del usuario, no reabrir sin que lo pida): email de confirmación automático al invitado, cierre automático del formulario tras el 1 de mayo de 2027, botón de compartir por WhatsApp.
 
+## 2026-12-30 (21) (título al compartir)
+
+- En la vista previa del enlace, el título es solo «Marina & Jaime»; la fecha queda en la descripción (salía dos veces). La pestaña del navegador sigue llevando la fecha.
+
 ## 2026-12-30 (20) (la foto que sale al compartir por WhatsApp)
 
 - La vista previa del enlace lleva ahora la **foto del arranque de la cabecera** (en blanco y negro, los dos riéndose), fundida en el papel por los lados para que las dos caras salgan enteras en el formato apaisado de WhatsApp: `compartir-marina-jaime.jpg`, que se genera con `trayecto-portals/tools/compartir.py`. La anterior (`og-image.jpg`) se queda sin usar.
