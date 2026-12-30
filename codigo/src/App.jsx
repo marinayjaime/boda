@@ -73,11 +73,27 @@ function parseMessages(csv){
 // Pie: los mensajes del formulario, pasando despacio de derecha a izquierda. Sin mensajes no hay pie.
 // La tira va duplicada para que el bucle no tenga costura; la copia no existe para los lectores de pantalla.
 function Messages({items,motion}){
- const group=useRef(null),track=useRef(null);
- // Misma velocidad (45 px/s) haya tres mensajes o sesenta.
- useEffect(()=>{if(!motion||!group.current)return;const o=new ResizeObserver(()=>{if(group.current)track.current?.style.setProperty('--loop',`${Math.max(12,group.current.offsetWidth/45)}s`);});o.observe(group.current);return()=>o.disconnect();},[motion,items]);
+ const view=useRef(null),group=useRef(null),track=useRef(null),pos=useRef(0);
+ // Avanza sola a 45 px/s y se puede arrastrar (dedo, ratón o trackpad). Al soltar conserva el impulso y vuelve poco a poco a su paso.
+ useEffect(()=>{
+  const win=view.current,strip=track.current,one=group.current;if(!motion||!win||!strip||!one)return;
+  const PACE=-45;let width=one.getBoundingClientRect().width,speed=PACE,drag=null,last=0,raf=0;
+  const draw=()=>{if(width>0){pos.current%=width;if(pos.current>0)pos.current-=width;}strip.style.transform=`translate3d(${pos.current}px,0,0)`;};
+  const tick=now=>{const dt=Math.min(.05,(now-(last||now))/1000);last=now;if(!drag){speed+=(PACE-speed)*(1-Math.exp(-dt/.45));pos.current+=speed*dt;draw();}raf=requestAnimationFrame(tick);};
+  const down=e=>{if(drag||e.button!==0)return;drag={id:e.pointerId,x:e.clientX,t:e.timeStamp};speed=0;win.setPointerCapture(e.pointerId);win.classList.add('is-dragging');};
+  const move=e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x,dt=Math.max(1,e.timeStamp-drag.t)/1000;if(!dx)return;pos.current+=dx;speed=speed*.6+dx/dt*.4;drag.x=e.clientX;drag.t=e.timeStamp;draw();};
+  // Si el dedo se ha quedado quieto antes de soltar, no hay impulso.
+  const up=e=>{if(!drag||e.pointerId!==drag.id)return;speed=e.timeStamp-drag.t>90?0:Math.max(-2200,Math.min(2200,speed));drag=null;win.classList.remove('is-dragging');};
+  const wheel=e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();pos.current-=e.deltaX;speed=0;draw();};
+  const size=new ResizeObserver(()=>{width=one.getBoundingClientRect().width;});size.observe(one);
+  // Fuera de la pantalla no gasta batería.
+  const seen=new IntersectionObserver(([e])=>{cancelAnimationFrame(raf);last=0;if(e.isIntersecting)raf=requestAnimationFrame(tick);});seen.observe(win);
+  const on=[['pointerdown',down],['pointermove',move],['pointerup',up],['pointercancel',up],['wheel',wheel]];
+  on.forEach(([n,f])=>win.addEventListener(n,f,{passive:false}));
+  return()=>{cancelAnimationFrame(raf);size.disconnect();seen.disconnect();on.forEach(([n,f])=>win.removeEventListener(n,f));win.classList.remove('is-dragging');strip.style.transform='';};
+ },[motion,items]);
  const list=copy=><ul className="messages-group" ref={copy?null:group} aria-hidden={copy||undefined}>{items.map((m,i)=><li key={i} className={m.texto.length<=45?'is-short':m.texto.length>150?'is-long':undefined}><p>{m.texto}</p>{m.nombre&&<span>{m.nombre}</span>}</li>)}</ul>;
- return <footer className="messages" aria-labelledby="messages-title"><div className="messages-head"><h2 id="messages-title">Vuestros <em>mensajes.</em></h2></div><div className={`messages-window${motion?' is-moving':''}`} tabIndex={motion?undefined:0} role={motion?undefined:'group'} aria-label={motion?undefined:'Mensajes'}><div className="messages-track" ref={track}>{list(false)}{motion&&list(true)}</div></div></footer>;
+ return <footer className="messages" aria-labelledby="messages-title"><div className="messages-head"><h2 id="messages-title">Vuestros <em>mensajes.</em></h2></div><div ref={view} className={`messages-window${motion?' is-moving':''}`} tabIndex={motion?undefined:0} role={motion?undefined:'group'} aria-label={motion?undefined:'Mensajes'}><div className="messages-track" ref={track}>{list(false)}{motion&&list(true)}</div></div></footer>;
 }
 export function App(){
  const [motion]=useMotion();const root=useRef(null);
@@ -85,7 +101,7 @@ export function App(){
  const [stats,setStats]=useState(null),[messages,setMessages]=useState([]);
  // Google falla de vez en cuando al servir la pestaña: hasta tres intentos.
  useEffect(()=>{const controller=new AbortController();let timer=0;
-  const load=tries=>fetch(RSVP_CONFIG.messages,{signal:controller.signal}).then(r=>r.ok?r.text():Promise.reject()).then(t=>{const list=parseMessages(t);if(!list.length)throw 0;setMessages(own=>[...own,...list]);}).catch(()=>{if(tries>1&&!controller.signal.aborted)timer=setTimeout(load,2500,tries-1);});
+  const load=tries=>fetch(RSVP_CONFIG.messages,{signal:controller.signal,cache:'no-store'}).then(r=>r.ok?r.text():Promise.reject()).then(t=>{const list=parseMessages(t);if(!list.length)throw 0;setMessages(own=>[...own,...list]);}).catch(()=>{if(tries>1&&!controller.signal.aborted)timer=setTimeout(load,2500,tries-1);});
   load(3);return()=>{controller.abort();clearTimeout(timer);};
  },[]);
  useEffect(()=>{if(RSVP_CONFIG.demo)return;const controller=new AbortController();fetch(RSVP_CONFIG.endpoint,{signal:controller.signal}).then(r=>r.ok?r.json():Promise.reject()).then(d=>setStats({canciones:Number(d.canciones)||0})).catch(()=>{});return()=>controller.abort();},[]);

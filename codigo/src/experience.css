@@ -383,7 +383,7 @@ main section[id][id] .rsvp-copy>p{font-size:inherit;line-height:1.6}
 .stays-note strong{font-weight:600}
 @media(max-width:850px){.stays-art{margin-inline:auto}}
 
-/* Pie: los mensajes de los invitados, en tarjetas que pasan solas. No se paran nunca, tampoco con el ratón encima (Jaime).
+/* Pie: los mensajes de los invitados, en tarjetas que pasan solas. No se paran con el ratón encima (Jaime); solo mientras se arrastran, y al soltar siguen solas.
    Cuanto más corto el mensaje, más grande la letra; los largos llevan una tarjeta más ancha, para que todas midan parecido de alto. */
 .messages{padding:clamp(34px,4vw,56px) 0 clamp(30px,4vw,56px);border-top:1px solid var(--line);background:var(--paper);overflow:hidden}
 .messages-head{padding-inline:var(--pad);margin-bottom:14px}
@@ -398,7 +398,8 @@ main section[id][id] .rsvp-copy>p{font-size:inherit;line-height:1.6}
 .messages-group .is-short p{font-size:25px;line-height:1.28;letter-spacing:-.015em;text-wrap:balance}
 .messages-group .is-long p{font-size:16.5px;line-height:1.55}
 .messages-group span{display:block;margin-top:20px;padding-top:13px;border-top:1px solid #e3d9bf;font-size:16px;line-height:1.4;color:var(--leaf)}
-.messages-window.is-moving{overflow:hidden}
-.is-moving .messages-track{animation:messages-loop var(--loop,40s) linear infinite}
+/* El dedo en horizontal mueve las tarjetas; en vertical, la página. */
+.messages-window.is-moving{overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.messages-window.is-dragging{cursor:grabbing}
+.is-moving .messages-track{will-change:transform}
 .is-moving .messages-group{min-width:100vw}
-@keyframes messages-loop{to{transform:translateX(-50%)}}

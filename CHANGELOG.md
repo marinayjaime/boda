@@ -9,6 +9,11 @@ Historial de todo lo que se ha ido haciendo en el proyecto, sesión a sesión. L
 
 Descartadas (2026-08-20, decisión explícita del usuario, no reabrir sin que lo pida): email de confirmación automático al invitado, cierre automático del formulario tras el 1 de mayo de 2027, botón de compartir por WhatsApp.
 
+## 2026-12-30 (27) (las tarjetas del pie se pueden deslizar)
+
+- Las tarjetas de «Vuestros mensajes» se deslizan con el dedo en el móvil y arrastrando con el ratón (o con dos dedos en el trackpad) en el ordenador, en los dos sentidos y sin final. Al soltar conservan el impulso un momento y **siguen moviéndose solas**.
+- Los mensajes se piden siempre frescos (`cache:'no-store'`): el navegador guardaba la copia anterior unos minutos y una corrección en la hoja no se veía al recargar.
+
 ## 2026-12-30 (26) (los mensajes del pie, en tarjetas)
 
 - Jaime: fuera el botón de pausar y los mensajes en **tarjetas**, no en texto plano. Mismo estilo que las demás tarjetas de la web (crema, filete fino, esquinas redondeadas), con el nombre abajo. Los mensajes cortos van con letra más grande y los largos en una tarjeta más ancha. **No se paran nunca**, tampoco con el ratón encima.
