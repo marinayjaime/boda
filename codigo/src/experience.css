@@ -373,3 +373,5 @@ html.is-intro main>.cine-hero~*{opacity:0;transition:none}
 main section[id][id] h2{font-size:clamp(28px,2.5vw,38px);line-height:1.1;letter-spacing:-.03em}
 main section[id][id] .rsvp-copy h3{font-size:21px;line-height:1.3;margin-bottom:14px}
 main section[id][id] .rsvp-copy h2{margin-bottom:12px}
+/* El texto bajo «¿Te vienes?», al mismo tamaño que el de debajo de «Alojamiento» (el tamaño base). */
+main section[id][id] .rsvp-copy>p{font-size:inherit;line-height:1.6}

@@ -9,6 +9,10 @@ Historial de todo lo que se ha ido haciendo en el proyecto, sesión a sesión. L
 
 Descartadas (2026-08-20, decisión explícita del usuario, no reabrir sin que lo pida): email de confirmación automático al invitado, cierre automático del formulario tras el 1 de mayo de 2027, botón de compartir por WhatsApp.
 
+## 2026-12-30 (15) (texto de «¿Te vienes?»)
+
+- «Nos haría mucha ilusión contar contigo…» va al mismo tamaño que el texto de «Alojamiento» (16 px).
+
 ## 2026-12-30 (14) (todos los títulos de sección, iguales)
 
 - Jaime: los títulos de sección tienen que medir todos lo mismo, como el de «Tiempo previsto». Antes iban de 25 a 88 px; ahora todos van de 28 px (móvil) a 38 px (pantalla grande), con una sola regla al final de `src/experience.css`.
