@@ -9,6 +9,11 @@ Historial de todo lo que se ha ido haciendo en el proyecto, sesión a sesión. L
 
 Descartadas (2026-08-20, decisión explícita del usuario, no reabrir sin que lo pida): email de confirmación automático al invitado, cierre automático del formulario tras el 1 de mayo de 2027, botón de compartir por WhatsApp.
 
+## 2026-12-30 (6) (enlace de Booking)
+
+- Jaime: el botón de Booking abre con la fecha de hoy. **Reproducido en ordenador**: Booking descarta las fechas de los enlaces externos (probado con `dest_id`, `aid`, `label`, procedencia, fechas por partes y fechas más cercanas: ninguna variante las conserva). En móvil sí las respeta.
+- El botón lleva ahora a la página de Mallorca (`/region/es/mallorca.es.html` con las fechas): en móvil salen puestas del 2 al 4 de julio de 2027; en ordenador abre en Mallorca con las fechas vacías, para elegirlas.
+
 ## 2026-12-30 (5) (solo S'Olivaret en «Alojamiento»)
 
 - Fuera Casa Rural Ca'n Beia, Can Xim y El Nido de Alaró, por decisión de Jaime. Queda el Hotel Rural S'Olivaret y el botón de Booking. Las fotos siguen en `codigo/public/assets/`, sin usar.
