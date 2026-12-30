@@ -9,6 +9,11 @@ Historial de todo lo que se ha ido haciendo en el proyecto, sesión a sesión. L
 
 Descartadas (2026-08-20, decisión explícita del usuario, no reabrir sin que lo pida): email de confirmación automático al invitado, cierre automático del formulario tras el 1 de mayo de 2027, botón de compartir por WhatsApp.
 
+## 2026-12-30 (7) (recomendación de Palma y tarjeta de la finca mínima)
+
+- Texto de «Alojamiento», dado por Jaime: «Para aquellos que venís de fuera y os queréis quedar algunos días más en la isla, os recomendamos quedaros en Palma. Aun así, la finca donde nos casamos nos ha facilitado un promocode por si queréis quedaros en la propia finca.».
+- La tarjeta del Hotel Rural S'Olivaret queda solo con la foto, el nombre y el código promocional (sin aviso, descripción ni enlace al mapa).
+
 ## 2026-12-30 (6) (enlace de Booking)
 
 - Jaime: el botón de Booking abre con la fecha de hoy. **Reproducido en ordenador**: Booking descarta las fechas de los enlaces externos (probado con `dest_id`, `aid`, `label`, procedencia, fechas por partes y fechas más cercanas: ninguna variante las conserva). En móvil sí las respeta.

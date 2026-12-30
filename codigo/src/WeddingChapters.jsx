@@ -70,18 +70,16 @@ export function VenueChapter({motion=true}){
  </section>;
 }
 // Alojamiento: una lista corta y fina. A la izquierda el título, la nota y el enlace a Booking; a la derecha los
-// sitios (desde el 30-12-2026, solo la finca), cada uno con su foto pequeña, una línea de texto y el enlace al mapa. La finca de la boda va la primera, en una
-// tarjeta un punto más clara, con su aviso. Todo a la vista: sin desplegables.
+// sitios (desde el 30-12-2026, solo la finca), en una tarjeta clara con su foto pequeña, el nombre y el código
+// promocional, sin descripción ni enlace. Todo a la vista: sin desplegables.
 export function StayExplorer(){
  return <section id="alojamiento" className="stays section" aria-labelledby="stay-title">
   <div className="stays-head reveal"><p className="eyebrow">Para quedarse un poco más</p><h2 id="stay-title">Alojamiento</h2><p>{content.stayIntro}</p></div>
-  <ul className="stays-list">{content.stays.map(s=><li key={s.name} className={`stays-row reveal${s.badge?' is-venue':''}`}>
+  <ul className="stays-list">{content.stays.map(s=><li key={s.name} className={"stays-row is-venue reveal"}>
    <div className="stays-thumb"><img src={'./'+s.image.src} alt={s.image.alt} width={s.image.width} height={s.image.height} loading="lazy"/></div>
    <div className="stays-text">
-    {s.badge&&<p className="stays-badge">{s.badge}</p>}
     <h3>{s.name}</h3>
-    {s.paragraphs.map((t,j)=><p key={j} className={j?'stays-note':undefined}>{t}</p>)}
-    <a href={s.link} {...external} className="stays-map">Ver en Google Maps <ArrowUpRight size={15}/></a>
+    {s.paragraphs.map((t,j)=><p key={j} className="stays-note">{t}</p>)}
    </div>
   </li>)}</ul>
   <a href={content.booking} {...external} className="button button--outline stays-more reveal">Ver más alojamientos en Mallorca <ArrowUpRight size={18}/></a>

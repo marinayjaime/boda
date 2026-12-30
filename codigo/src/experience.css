@@ -365,3 +365,5 @@ html.is-intro main>.cine-hero~*{opacity:0;transition:none}
 .rsvp-right{align-self:start}
 /* El texto bajo «Tiempo previsto», al mismo tamaño que el de debajo de «Alojamiento» (.stays-head>p, el tamaño base). */
 .weather .weather-note{font-size:inherit}
+/* La tarjeta de la finca lleva solo el nombre y el código: el texto, centrado respecto a la foto. */
+.stays-row{align-items:center}
