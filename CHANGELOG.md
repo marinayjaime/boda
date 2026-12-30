@@ -9,6 +9,11 @@ Historial de todo lo que se ha ido haciendo en el proyecto, sesión a sesión. L
 
 Descartadas (2026-08-20, decisión explícita del usuario, no reabrir sin que lo pida): email de confirmación automático al invitado, cierre automático del formulario tras el 1 de mayo de 2027, botón de compartir por WhatsApp.
 
+## 2026-12-30 (25) (el pie, conectado a la hoja sin tocar el script)
+
+- Jaime no quiere tocar el Apps Script: los mensajes se leen ahora de una pestaña nueva de la hoja, **«Mensajes»**, publicada como CSV. Solo lleva nombre de pila y mensaje; «Confirmaciones» sigue privada. `google-apps-script.gs` vuelve a como estaba.
+- Salen todos los mensajes, también los antiguos. Para ocultar uno: escribir cualquier cosa en su fila, en la columna I de «Confirmaciones». Los cambios tardan unos minutos. Sustituye a lo dicho en (23) sobre el script y la columna «Mostrar en la web».
+
 ## 2026-12-30 (24) (fuera el aviso bajo el mensaje)
 
 - Jaime: quitado «Aparecerá al final de esta web, con tu nombre.» de debajo de «Un mensaje para los novios». Lo demás sigue igual.

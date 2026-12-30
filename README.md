@@ -32,6 +32,6 @@ GitHub Pages se actualiza en 1–2 minutos tras cada `push`. Si solo se cambia `
 
 ## Formulario (RSVP)
 
-Envía cada confirmación como fila nueva a la hoja "Confirmaciones" de Google Sheets (nombre, email, asistencia, transporte, alergias, canción, mensaje) y muestra el contador en vivo. Los mensajes para los novios salen en el pie de la web; en la columna «Mostrar en la web» de la hoja, «no» oculta uno y «sí» enseña uno antiguo. La URL del Apps Script está en `codigo/src/config.js`; `demo: true` desactiva los envíos para hacer pruebas.
+Envía cada confirmación como fila nueva a la hoja "Confirmaciones" de Google Sheets (nombre, email, asistencia, transporte, alergias, canción, mensaje) y muestra el contador en vivo. Los mensajes para los novios salen en el pie de la web: se leen de la pestaña «Mensajes» de la hoja, la única publicada (nombre de pila y mensaje). Para ocultar uno, se escribe cualquier cosa en su fila, en la columna I de «Confirmaciones». La URL del Apps Script está en `codigo/src/config.js`; `demo: true` desactiva los envíos para hacer pruebas.
 
 Si se edita el script en Apps Script, hay que volver a **Implementar > Gestionar implementaciones > editar (lápiz) > Nueva versión** para que los cambios se apliquen a la URL publicada.
