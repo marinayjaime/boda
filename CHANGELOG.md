@@ -9,6 +9,10 @@ Historial de todo lo que se ha ido haciendo en el proyecto, sesión a sesión. L
 
 Descartadas (2026-08-20, decisión explícita del usuario, no reabrir sin que lo pida): email de confirmación automático al invitado, cierre automático del formulario tras el 1 de mayo de 2027, botón de compartir por WhatsApp.
 
+## 2026-12-30 (9) (aparcamiento)
+
+- Respuesta de «¿Hay aparcamiento?», dada por Jaime: «Sí, hay aparcamiento disponible tanto en la Ermita como en la finca de S'Olivaret.»
+
 ## 2026-12-30 (8) («canciones enviadas» más grande)
 
 - En el contador del formulario, «canciones enviadas» pasa a 20 px (antes 13 en ordenador y 10 en móvil).
