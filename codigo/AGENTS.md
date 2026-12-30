@@ -30,6 +30,7 @@
 - 30 de diciembre de 2026 (2): «Alojamiento» lleva **solo la foto aérea de la finca** dada por Jaime (`public/assets/finca-olivaret.jpg`) y debajo el nombre del hotel y el código, en negrita. Se probó una escena animada en acuarela, con y sin pancarta, y Jaime la descartó: no volver a proponerla.
 - 30 de diciembre de 2026 (3): **el IBAN de `gift.iban` ya es el real**, dado por Jaime (dígitos de control comprobados). No cambiarlo salvo que lo pida.
 - 30 de diciembre de 2026 (4): al compartir el enlace sale **la foto original en blanco y negro, sin tono ni efectos** (`public/assets/marina-jaime-bn.jpg`, `tools/compartir.py`), con el título «Marina & Jaime» sin fecha (la fecha, solo en la descripción).
+- 30 de diciembre de 2026 (5): Jaime pide **los mensajes de los invitados pasando en el pie** (`Messages` en `App.jsx`). El pie es solo eso, y no existe si no hay mensajes. Los datos salen de `google-apps-script.gs`, que Jaime tiene que publicar a mano; la columna «Mostrar en la web» de la hoja oculta («no») o rescata («sí») mensajes. No quitar el aviso de debajo del campo: es lo que dice a la gente que su mensaje será público.
 
 # Prototype Instructions
 

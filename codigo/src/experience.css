@@ -382,3 +382,24 @@ main section[id][id] .rsvp-copy>p{font-size:inherit;line-height:1.6}
 .stays-art .stays-text>p{max-width:none}
 .stays-note strong{font-weight:600}
 @media(max-width:850px){.stays-art{margin-inline:auto}}
+
+/* Aviso bajo «Un mensaje para los novios». */
+.rsvp .field-note{margin:8px 0 0;font-size:14px;line-height:1.5;color:#5d5a4e}
+/* Pie: los mensajes de los invitados, en una tira que pasa sola. Se para al poner el ratón encima o con el botón. */
+.messages{padding:clamp(34px,4vw,56px) 0 clamp(44px,5vw,72px);border-top:1px solid var(--line);background:var(--paper);overflow:hidden}
+.messages-head{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-inline:var(--pad);margin-bottom:28px}
+.messages-head h2{margin:0;font-size:clamp(28px,2.5vw,38px);line-height:1.1;letter-spacing:-.03em}
+.messages-head button{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:1px solid #d5caad;border-radius:50%;background:none;color:var(--ink);cursor:pointer}
+.messages-head button:focus-visible,.messages-window:focus-visible{outline:2px solid #55663f;outline-offset:3px}
+.messages-window{overflow-x:auto}
+.messages-track{display:flex;width:max-content;min-width:100%}
+.messages-group{display:flex;flex:none;align-items:flex-start;justify-content:space-around;margin:0;padding:0;list-style:none}
+.messages-group li{flex:none;width:max-content;max-width:min(360px,78vw);margin-inline:clamp(20px,2.4vw,38px)}
+.messages-group p{margin:0;font-size:18px;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere}
+.messages-group span{display:block;margin-top:8px;font-size:15px;color:var(--leaf)}
+.messages-window.is-moving{overflow:hidden}
+.is-moving .messages-track{animation:messages-loop var(--loop,40s) linear infinite}
+.is-moving .messages-group{min-width:100vw}
+.is-paused .messages-track{animation-play-state:paused}
+@media(hover:hover){.messages-window:hover .messages-track{animation-play-state:paused}}
+@keyframes messages-loop{to{transform:translateX(-50%)}}

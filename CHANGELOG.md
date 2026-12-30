@@ -9,6 +9,13 @@ Historial de todo lo que se ha ido haciendo en el proyecto, sesión a sesión. L
 
 Descartadas (2026-08-20, decisión explícita del usuario, no reabrir sin que lo pida): email de confirmación automático al invitado, cierre automático del formulario tras el 1 de mayo de 2027, botón de compartir por WhatsApp.
 
+## 2026-12-30 (23) (los mensajes de los invitados, en el pie)
+
+- Vuelve a haber pie, pero solo con **«Vuestros mensajes»**: lo que la gente escribe en «Un mensaje para los novios» va pasando de derecha a izquierda, con el nombre de pila. Se para al poner el ratón encima o con un botón; con las animaciones desactivadas es una fila que se desliza a mano. Sin mensajes, el pie no aparece.
+- Bajo el campo se avisa: «Aparecerá al final de esta web, con tu nombre.» Máximo, 300 caracteres.
+- `google-apps-script.gs` devuelve ahora los mensajes: **hay que pegarlo en Apps Script y publicar una versión nueva**. Hasta entonces la web sigue igual, sin pie.
+- En la hoja, la columna «Mostrar en la web» (se crea sola): «no» oculta un mensaje. Los enviados antes de este cambio no salen salvo que se ponga «sí», porque se escribieron sin saber que se publicarían.
+
 ## 2026-12-30 (22) (al compartir, la foto original)
 
 - Jaime: la foto de la vista previa "tiene que ser la original". Fuera el tono sepia y los lados fundidos: es la foto que ha pasado, en su blanco y negro, solo recortada a cuadrado (`marina-jaime-bn.jpg`, 642×642) para que las apps no corten la cabeza a Marina.
