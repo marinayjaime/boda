@@ -383,21 +383,22 @@ main section[id][id] .rsvp-copy>p{font-size:inherit;line-height:1.6}
 .stays-note strong{font-weight:600}
 @media(max-width:850px){.stays-art{margin-inline:auto}}
 
-/* Pie: los mensajes de los invitados, en una tira que pasa sola. Se para al poner el ratón encima o con el botón. */
-.messages{padding:clamp(34px,4vw,56px) 0 clamp(44px,5vw,72px);border-top:1px solid var(--line);background:var(--paper);overflow:hidden}
-.messages-head{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-inline:var(--pad);margin-bottom:28px}
+/* Pie: los mensajes de los invitados, en tarjetas que pasan solas. No se paran nunca, tampoco con el ratón encima (Jaime).
+   Cuanto más corto el mensaje, más grande la letra; los largos llevan una tarjeta más ancha, para que todas midan parecido de alto. */
+.messages{padding:clamp(34px,4vw,56px) 0 clamp(30px,4vw,56px);border-top:1px solid var(--line);background:var(--paper);overflow:hidden}
+.messages-head{padding-inline:var(--pad);margin-bottom:14px}
 .messages-head h2{margin:0;font-size:clamp(28px,2.5vw,38px);line-height:1.1;letter-spacing:-.03em}
-.messages-head button{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:1px solid #d5caad;border-radius:50%;background:none;color:var(--ink);cursor:pointer}
-.messages-head button:focus-visible,.messages-window:focus-visible{outline:2px solid #55663f;outline-offset:3px}
 .messages-window{overflow-x:auto}
+.messages-window:focus-visible{outline:2px solid #55663f;outline-offset:3px}
 .messages-track{display:flex;width:max-content;min-width:100%}
-.messages-group{display:flex;flex:none;align-items:flex-start;justify-content:space-around;margin:0;padding:0;list-style:none}
-.messages-group li{flex:none;width:max-content;max-width:min(360px,78vw);margin-inline:clamp(20px,2.4vw,38px)}
-.messages-group p{margin:0;font-size:18px;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere}
-.messages-group span{display:block;margin-top:8px;font-size:15px;color:var(--leaf)}
+.messages-group{display:flex;flex:none;align-items:stretch;justify-content:space-around;margin:0;padding:14px 0 34px;list-style:none}
+.messages-group li{display:flex;flex:none;flex-direction:column;width:min(320px,80vw);min-height:200px;margin-inline:11px;padding:26px 26px 20px;border:1px solid #e3d9bf;border-radius:20px;background:#fcf8ed;box-shadow:0 10px 24px -14px rgba(74,62,30,.28)}
+.messages-group li.is-long{width:min(500px,86vw)}
+.messages-group p{margin:auto 0;font-size:18px;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere;text-wrap:pretty}
+.messages-group .is-short p{font-size:25px;line-height:1.28;letter-spacing:-.015em;text-wrap:balance}
+.messages-group .is-long p{font-size:16.5px;line-height:1.55}
+.messages-group span{display:block;margin-top:20px;padding-top:13px;border-top:1px solid #e3d9bf;font-size:16px;line-height:1.4;color:var(--leaf)}
 .messages-window.is-moving{overflow:hidden}
 .is-moving .messages-track{animation:messages-loop var(--loop,40s) linear infinite}
 .is-moving .messages-group{min-width:100vw}
-.is-paused .messages-track{animation-play-state:paused}
-@media(hover:hover){.messages-window:hover .messages-track{animation-play-state:paused}}
 @keyframes messages-loop{to{transform:translateX(-50%)}}

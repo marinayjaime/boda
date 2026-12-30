@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, lazy, Suspense } from 'react';
-import { List, X, Plus, Minus, CalendarBlank, Sun, Moon, Drop, Check, Copy, SpotifyLogo, Pause, Play } from '@phosphor-icons/react';
+import { List, X, Plus, Minus, CalendarBlank, Sun, Moon, Drop, Check, Copy, SpotifyLogo } from '@phosphor-icons/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import content from './content.json';
@@ -64,18 +64,20 @@ function Gift(){
  </div></section>;
 }
 function FAQ(){const [open,setOpen]=useState(new Set([0]));return <section className="faq section" id="faq" aria-labelledby="faq-title"><div className="faq-heading reveal"><p className="eyebrow">Antes de que preguntes</p><h2 id="faq-title">Preguntas <em>frecuentes.</em></h2></div><div className="faq-list reveal">{content.faq.map((q,i)=><div className="faq-item" key={q.question}><h3><button aria-expanded={open.has(i)} aria-controls={`faq-answer-${i}`} onClick={()=>setOpen(s=>{const next=new Set(s);next.has(i)?next.delete(i):next.add(i);return next;})}><span>{q.question}</span>{open.has(i)?<Minus size={20}/>:<Plus size={20}/>}</button></h3><div id={`faq-answer-${i}`} hidden={!open.has(i)} className="faq-answer"><p>{q.question.startsWith('Tengo una alergia')?<>Indícanoslo en el <a href="#confirmar">formulario de confirmación</a>, en el campo «Alergias o restricciones alimentarias», y lo tendremos en cuenta.</>:q.answer}</p></div></div>)}</div></section>;}
+// Firmas corregidas a mano: quien escribió solo «M» en el formulario es Mari Luz. Se mira también el texto, por si otra persona firma igual.
+const signature=(name,text)=>name==='M'&&text.includes('mí niña de novia')?'Mari Luz':name;
 // CSV de una columna: cada celda es «Nombre | mensaje»; las que llevan comas, comillas o saltos de línea vienen entre comillas. El más nuevo, primero.
 function parseMessages(csv){
- return [...csv.matchAll(/(?:^|\n)(?:"((?:[^"]|"")*)"|([^\r\n]*))/g)].map(m=>(m[1]!==undefined?m[1].replace(/""/g,'"'):m[2]).trim()).map(c=>{const i=c.indexOf(' | ');return i<0?null:{nombre:c.slice(0,i).trim(),texto:c.slice(i+3).trim()};}).filter(m=>m?.texto).reverse();
+ return [...csv.matchAll(/(?:^|\n)(?:"((?:[^"]|"")*)"|([^\r\n]*))/g)].map(m=>(m[1]!==undefined?m[1].replace(/""/g,'"'):m[2]).trim()).map(c=>{const i=c.indexOf(' | ');return i<0?null:{nombre:signature(c.slice(0,i).trim(),c.slice(i+3)),texto:c.slice(i+3).trim()};}).filter(m=>m?.texto).reverse();
 }
 // Pie: los mensajes del formulario, pasando despacio de derecha a izquierda. Sin mensajes no hay pie.
 // La tira va duplicada para que el bucle no tenga costura; la copia no existe para los lectores de pantalla.
 function Messages({items,motion}){
- const [paused,setPaused]=useState(false),group=useRef(null),track=useRef(null);
+ const group=useRef(null),track=useRef(null);
  // Misma velocidad (45 px/s) haya tres mensajes o sesenta.
  useEffect(()=>{if(!motion||!group.current)return;const o=new ResizeObserver(()=>{if(group.current)track.current?.style.setProperty('--loop',`${Math.max(12,group.current.offsetWidth/45)}s`);});o.observe(group.current);return()=>o.disconnect();},[motion,items]);
- const list=copy=><ul className="messages-group" ref={copy?null:group} aria-hidden={copy||undefined}>{items.map((m,i)=><li key={i}><p>{m.texto}</p>{m.nombre&&<span>{m.nombre}</span>}</li>)}</ul>;
- return <footer className="messages" aria-labelledby="messages-title"><div className="messages-head"><h2 id="messages-title">Vuestros <em>mensajes.</em></h2>{motion&&<button type="button" onClick={()=>setPaused(p=>!p)} aria-label={paused?'Reanudar los mensajes':'Pausar los mensajes'}>{paused?<Play size={17}/>:<Pause size={17}/>}</button>}</div><div className={`messages-window${motion?' is-moving':''}${paused?' is-paused':''}`} tabIndex={motion?undefined:0} role={motion?undefined:'group'} aria-label={motion?undefined:'Mensajes'}><div className="messages-track" ref={track}>{list(false)}{motion&&list(true)}</div></div></footer>;
+ const list=copy=><ul className="messages-group" ref={copy?null:group} aria-hidden={copy||undefined}>{items.map((m,i)=><li key={i} className={m.texto.length<=45?'is-short':m.texto.length>150?'is-long':undefined}><p>{m.texto}</p>{m.nombre&&<span>{m.nombre}</span>}</li>)}</ul>;
+ return <footer className="messages" aria-labelledby="messages-title"><div className="messages-head"><h2 id="messages-title">Vuestros <em>mensajes.</em></h2></div><div className={`messages-window${motion?' is-moving':''}`} tabIndex={motion?undefined:0} role={motion?undefined:'group'} aria-label={motion?undefined:'Mensajes'}><div className="messages-track" ref={track}>{list(false)}{motion&&list(true)}</div></div></footer>;
 }
 export function App(){
  const [motion]=useMotion();const root=useRef(null);

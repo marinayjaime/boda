@@ -9,6 +9,11 @@ Historial de todo lo que se ha ido haciendo en el proyecto, sesión a sesión. L
 
 Descartadas (2026-08-20, decisión explícita del usuario, no reabrir sin que lo pida): email de confirmación automático al invitado, cierre automático del formulario tras el 1 de mayo de 2027, botón de compartir por WhatsApp.
 
+## 2026-12-30 (26) (los mensajes del pie, en tarjetas)
+
+- Jaime: fuera el botón de pausar y los mensajes en **tarjetas**, no en texto plano. Mismo estilo que las demás tarjetas de la web (crema, filete fino, esquinas redondeadas), con el nombre abajo. Los mensajes cortos van con letra más grande y los largos en una tarjeta más ancha. **No se paran nunca**, tampoco con el ratón encima.
+- El mensaje firmado «M» sale como **«Mari Luz»** (corregido en la web, `signature()` en `App.jsx`; la hoja no se ha tocado).
+
 ## 2026-12-30 (25) (el pie, conectado a la hoja sin tocar el script)
 
 - Jaime no quiere tocar el Apps Script: los mensajes se leen ahora de una pestaña nueva de la hoja, **«Mensajes»**, publicada como CSV. Solo lleva nombre de pila y mensaje; «Confirmaciones» sigue privada. `google-apps-script.gs` vuelve a como estaba.
