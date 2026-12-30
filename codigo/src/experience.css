@@ -375,11 +375,10 @@ main section[id][id] .rsvp-copy h3{font-size:21px;line-height:1.3;margin-bottom:
 main section[id][id] .rsvp-copy h2{margin-bottom:12px}
 /* El texto bajo «¿Te vienes?», al mismo tamaño que el de debajo de «Alojamiento» (el tamaño base). */
 main section[id][id] .rsvp-copy>p{font-size:inherit;line-height:1.6}
-/* Alojamiento: la finca animada, suelta sobre el papel como los dibujos de la línea de tiempo, con el nombre y el código debajo.
-   El dibujo trae aire arriba y a los lados: se compensa para que quede a la altura del título. */
-.stays-art{max-width:640px;margin-left:auto;text-align:center}
-.stays-art .tl-art{width:100%;margin-top:-5%}
-.stays-art .stays-text{margin-top:-3%}
+/* Alojamiento: la foto aérea de la finca, con el nombre y el código debajo. */
+.stays-art{max-width:600px;margin-left:auto;text-align:center}
+.stays-photo{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:18px}
+.stays-art .stays-text{margin-top:20px}
 .stays-art .stays-text>p{max-width:none}
-@media(max-width:850px){.stays-art{margin-inline:auto}.stays-list{margin-top:14px}.stays-art .tl-art{width:calc(100% + 32px);max-width:none;margin:0 -16px}}
 .stays-note strong{font-weight:600}
+@media(max-width:850px){.stays-art{margin-inline:auto}}
