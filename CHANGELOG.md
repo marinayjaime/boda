@@ -9,6 +9,14 @@ Historial de todo lo que se ha ido haciendo en el proyecto, sesión a sesión. L
 
 Descartadas (2026-08-20, decisión explícita del usuario, no reabrir sin que lo pida): email de confirmación automático al invitado, cierre automático del formulario tras el 1 de mayo de 2027, botón de compartir por WhatsApp.
 
+## 2026-12-30 (16) (la finca, animada en acuarela, con el código promocional)
+
+Jaime: "en alojamiento, me gustaría que también fuese algo en acuarela animado con nuestro promocode, como las animaciones de Salida desde Portals y demás".
+
+- En «Alojamiento», en lugar de la tarjeta con la foto, una **escena a pluma y acuarela en bucle** (12 s, 0,5 MB): la finca con la sierra detrás, olivos que se mecen, la piscina con un flotador en forma de corazón y una **tela tendida entre dos olivos con BODAJAUMEMARINA**. La tela ondea poco para que el código se lea siempre.
+- Debajo, el nombre del hotel y el código escrito, para poder copiarlo. Solo se reproduce a la vista; con «reducir movimiento» sale la imagen fija.
+- Es un dibujo ilustrativo de la finca, no un retrato exacto. Código en `codigo/trayecto-portals/promo.js` (`?escena=promo`); si cambia el código promocional hay que cambiarlo ahí (`CODE`) y volver a generar el vídeo, además de en `content.json`. La foto `stay-olivaret` se queda sin usar.
+
 ## 2026-12-30 (15) (texto de «¿Te vienes?»)
 
 - «Nos haría mucha ilusión contar contigo…» va al mismo tamaño que el texto de «Alojamiento» (16 px).

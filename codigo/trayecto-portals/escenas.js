@@ -8,15 +8,15 @@ import { rng, hex, mix3, lerp, rgba, n2, TAU, INK, PAPER } from './engine.js';
 import { piece, drawPiece, boatPieces, dolphinPiece, drawJump, SEA_INK } from './mar.js';
 
 export const LOOP = 12;
-const D = { w: 4, wob: 1, over: 4, freq: .015, step: 3, smooth: false }, EW = 1.9;      // la pluma, a la escala de la caja
+export const D = { w: 4, wob: 1, over: 4, freq: .015, step: 3, smooth: false }, EW = 1.9;      // la pluma, a la escala de la caja
 const MID = mix3(INK, PAPER, .2), FAINT = mix3(INK, PAPER, .42);
 const LEAF = hex('#7c9b57'), LEAFD = hex('#557a3f'), LEAFS = hex('#c4cc7c'), GLASS = hex('#9cc0cc'), WARM = hex('#f3c766'), TYRE = hex('#4a4046'), GROUND = hex('#ead7b0'), SEA = hex('#8ec4cf'), SEAD = hex('#5faab6'), BARK = hex('#9a7d62'), SUN = hex('#f2c14e'), RED = hex('#cf2038');
 const NIGHT = hex('#3c4f96'), NIGHT2 = hex('#5a5f95'), DEEP = hex('#27356f'), MOON = [250, 240, 205], PALE = [236, 228, 205];
-const circ = (cx, cy, r, n = 22, turns = 1.08) => [...Array(Math.round(n * turns) + 1)].map((_, i) => { const a = -1.2 + i / n * TAU; return [cx + Math.cos(a) * r, cy + Math.sin(a) * r * .98]; });
+export const circ = (cx, cy, r, n = 22, turns = 1.08) => [...Array(Math.round(n * turns) + 1)].map((_, i) => { const a = -1.2 + i / n * TAU; return [cx + Math.cos(a) * r, cy + Math.sin(a) * r * .98]; });
 const arc = (cx, cy, r, a0, a1, n = 12) => [...Array(n + 1)].map((_, i) => { const a = lerp(a0, a1, i / n); return [cx + Math.cos(a) * r, cy + Math.sin(a) * r]; });
-const blob = (cx, cy, rx, ry) => [...Array(14)].map((_, i) => { const t = i / 14 * TAU; return [cx + Math.cos(t) * rx, cy + Math.sin(t) * ry]; });
-const wavy = (a, b, amp, step) => { const n = Math.max(3, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / step)); return [...Array(n + 1)].map((_, i) => { const u = i / n; return [lerp(a[0], b[0], u), lerp(a[1], b[1], u) + (i % 2 ? -amp : amp * .4)]; }); };
-const mod = (a, n) => ((a % n) + n) % n, cyc = (t, k, ph = 0) => Math.sin(TAU * k * t / LOOP + ph);     // k veces por bucle
+export const blob = (cx, cy, rx, ry) => [...Array(14)].map((_, i) => { const t = i / 14 * TAU; return [cx + Math.cos(t) * rx, cy + Math.sin(t) * ry]; });
+export const wavy = (a, b, amp, step) => { const n = Math.max(3, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / step)); return [...Array(n + 1)].map((_, i) => { const u = i / n; return [lerp(a[0], b[0], u), lerp(a[1], b[1], u) + (i % 2 ? -amp : amp * .4)]; }); };
+export const mod = (a, n) => ((a % n) + n) % n, cyc = (t, k, ph = 0) => Math.sin(TAU * k * t / LOOP + ph);     // k veces por bucle
 
 // ---------- piezas ----------
 function busPiece(night) {

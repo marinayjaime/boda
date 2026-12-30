@@ -56,7 +56,7 @@ const BUS = ESCENA === 'ermita' ? ermita(BV, 0, .5) : null;
 if (BUS) bakeWashes(BUS);
 // El autobús (?escena=bus, de día; ?escena=noche, de vuelta) es una escena animada en bucle (escenas.js): el tiempo
 // que llega a render() es el del bucle; la película, detrás, está ya acabada. Los lados se funden con el papel.
-const SCENE = ESCENA === 'bus' || ESCENA === 'noche' ? buildScene(ESCENA === 'noche') : null;
+const SCENE = ESCENA === 'bus' || ESCENA === 'noche' ? buildScene(ESCENA === 'noche') : ESCENA === 'promo' ? (await import('./promo.js')).buildPromo() : null;      // promo: la finca con el código del hotel (promo.js)
 let ST = 0, EDGE = null;
 function sceneEdge(c) {            // el papel, encima, solo en los bordes de la escena: una máscara blanda e irregular
   const m = document.createElement('canvas'); m.width = CW; m.height = CH; const x = m.getContext('2d'), tf = c.getTransform(), R = rng(771);
