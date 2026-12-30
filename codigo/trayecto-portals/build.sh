@@ -50,8 +50,8 @@ ffmpeg -nostdin -y -loglevel error -i "$P/out/ermita_31.0.jpg" -vf "crop=1200:90
 #    ?escena=bus (18:00, el autobús por la costa: pasan veleros y saltan delfines) y ?escena=noche (03:30, la vuelta:
 #    veleros dormidos y la luna reflejada en el mar): vídeos en bucle sin costura de 12 s (escenas.js), con su primer
 #    fotograma como imagen fija (póster, y lo que se ve sin movimiento).
-#    ?escena=promo (promo.js): la finca con el código promocional en una tela, para «Alojamiento».
-for e in bus noche promo; do
+#    ?escena=hotel (hotel.js): la finca de frente, con la piscina y un coche que llega, para «Alojamiento».
+for e in bus noche hotel; do
   node core/render/video.mjs "$P" --fps 24 --workers 5 --q "panel=1&notext=1&escena=$e" --size 1200x1200 --out "$P/out/$e.mp4"
   ffmpeg -nostdin -y -loglevel error -i "$P/out/$e.mp4" -vf "crop=1200:900:0:150,scale=960:720:flags=lanczos:$CS" $ENC -crf 29 "$WEB/$e.mp4"
   ffmpeg -nostdin -y -loglevel error -i "$P/out/$e.mp4" -frames:v 1 -update 1 -vf "crop=1200:900:0:150" -q:v 3 "$WEB/$e.jpg"

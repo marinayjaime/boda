@@ -382,3 +382,4 @@ main section[id][id] .rsvp-copy>p{font-size:inherit;line-height:1.6}
 .stays-art .stays-text{margin-top:-3%}
 .stays-art .stays-text>p{max-width:none}
 @media(max-width:850px){.stays-art{margin-inline:auto}.stays-list{margin-top:14px}.stays-art .tl-art{width:calc(100% + 32px);max-width:none;margin:0 -16px}}
+.stays-note strong{font-weight:600}

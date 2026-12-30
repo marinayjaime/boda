@@ -70,17 +70,17 @@ export function VenueChapter({motion=true}){
  </section>;
 }
 // Alojamiento: una lista corta y fina. A la izquierda el título, la nota y el enlace a Booking; a la derecha los
-// sitios (desde el 30-12-2026, solo la finca): su ilustración animada, con el código promocional en una tela tendida entre
-// dos olivos (trayecto-portals/promo.js), y debajo el nombre y el código escrito, para poder copiarlo.
-const PROMO={img:'promo',loop:true,alt:"La finca S'Olivaret dibujada a pluma y acuarela, con la sierra detrás y la piscina delante; entre dos olivos ondea una tela con el código BODAJAUMEMARINA."};
+// sitios (desde el 30-12-2026, solo la finca): su ilustración animada (trayecto-portals/hotel.js) y debajo el
+// nombre y el código promocional, en negrita.
+const HOTEL={img:'hotel',loop:true,alt:"La finca S'Olivaret dibujada a pluma y acuarela, con la sierra detrás y la piscina delante; llega un coche con maletas, pasan nubes y pájaros y un flotador en forma de corazón va por el agua."};
 export function StayExplorer({motion=true}){
  return <section id="alojamiento" className="stays section" aria-labelledby="stay-title">
   <div className="stays-head reveal"><p className="eyebrow">Para quedarse un poco más</p><h2 id="stay-title">Alojamiento</h2><p>{content.stayIntro}</p></div>
   <ul className="stays-list">{content.stays.map(s=><li key={s.name} className="stays-art">
-   <Art m={PROMO} motion={motion}/>
+   <Art m={HOTEL} motion={motion}/>
    <div className="stays-text reveal">
     <h3>{s.name}</h3>
-    {s.paragraphs.map((t,j)=><p key={j} className="stays-note">{t}</p>)}
+    {s.paragraphs.map((t,j)=><p key={j} className="stays-note">{t.split(/(?<=: )/).map((x,k)=>k?<strong key={k}>{x}</strong>:x)}</p>)}
    </div>
   </li>)}</ul>
   <a href={content.booking} {...external} className="button button--outline stays-more reveal">Ver más alojamientos en Mallorca <ArrowUpRight size={18}/></a>

@@ -9,6 +9,14 @@ Historial de todo lo que se ha ido haciendo en el proyecto, sesión a sesión. L
 
 Descartadas (2026-08-20, decisión explícita del usuario, no reabrir sin que lo pida): email de confirmación automático al invitado, cierre automático del formulario tras el 1 de mayo de 2027, botón de compartir por WhatsApp.
 
+## 2026-12-30 (17) (la finca de «Alojamiento», sin pancarta y con mucho más movimiento)
+
+Jaime: "quita la pancarta del promocode […] el promocode que aparece abajo lo pondría en negrita. Añadiría más animaciones […], casi no se nota que se mueva nada".
+
+- **Fuera la pancarta.** El código queda solo debajo del dibujo, en **negrita**.
+- **Mucho más movimiento**: cruza un coche rojo con maletas en la baca, pasan nubes por delante del sol y una bandada de pájaros, sale humo de la chimenea, dos chorros caen en la piscina, el corazón va de lado a lado, la lavanda y los olivos se mecen y sueltan hojas.
+- La escena pasa a llamarse `hotel` (`trayecto-portals/hotel.js`, `?escena=hotel` → `public/video/hotel.mp4` y `.jpg`; 0,7 MB). El código ya no está dibujado en el vídeo: basta con cambiarlo en `content.json`.
+
 ## 2026-12-30 (16) (la finca, animada en acuarela, con el código promocional)
 
 Jaime: "en alojamiento, me gustaría que también fuese algo en acuarela animado con nuestro promocode, como las animaciones de Salida desde Portals y demás".

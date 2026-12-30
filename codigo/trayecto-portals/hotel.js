@@ -1,13 +1,11 @@
-// La escena animada de «Alojamiento» (?panel=1&notext=1&escena=promo): la finca de frente, con la sierra detrás, la
-// piscina delante y, tendida entre dos olivos, una tela con el código promocional del hotel. Caja de 1000×750 y bucle
-// de LOOP segundos sin costura, como los autobuses (escenas.js): todo se mueve un número entero de veces por bucle.
-// La tela ondea poco a propósito: el código tiene que leerse en cualquier fotograma, también en el móvil.
+// La escena animada de «Alojamiento» (?panel=1&notext=1&escena=hotel): la finca de frente, con la sierra detrás y la
+// piscina delante. Caja de 1000×750 y bucle de LOOP segundos sin costura, como los autobuses (escenas.js): todo se mueve
+// un número entero de veces por bucle. Tiene que notarse que está viva: pasan nubes y pájaros, llega un coche con
+// maletas, sale humo de la chimenea, los olivos se mecen y sueltan hojas, y la piscina tiene chorros, ondas y un flotador.
 import { rng, hex, mix3, lerp, rgba, n2, TAU, INK, PAPER } from './engine.js';
 import { piece, drawPiece } from './mar.js';
 import { LOOP, D, EW, circ, blob, wavy, mod, cyc } from './escenas.js';
 
-const CODE = 'BODAJAUMEMARINA', FONT = '500 54px JostMJ';
-await document.fonts.load(FONT, CODE);
 const MID = mix3(INK, PAPER, .2), FAINT = mix3(INK, PAPER, .42);
 const STONE = hex('#ecd3a6'), SHADE = hex('#c9a877'), ROOF = hex('#cf8658'), SHUT = hex('#7c9b57'), GLASS = hex('#8fa9ad'), WOOD = hex('#9a6f4e'), GROUND = hex('#ead7b0'), LAWN = hex('#b3c878'), OLIVE = hex('#a3b184'), OLIVED = hex('#71865c'), OLIVEL = hex('#ccd3a4'), BARK = hex('#9a7d62'), CYP = hex('#5f8250'), SIERRA = hex('#a9bfae'), SIERRA2 = hex('#7f9f8c'), POOL = hex('#63c2c8'), POOLD = hex('#3f9fae'), SUN = hex('#f2c14e'), RED = hex('#cf2038'), CLOTH = hex('#fbf6e8');
 const S = { smooth: true };
@@ -62,7 +60,27 @@ function olive(seed, side) {                 // tronco retorcido (fijo: de él c
   return { t, k };
 }
 
-export function buildPromo() {
+// un coche pequeño y redondo, con maletas en la baca; el origen, en el suelo, a media batalla; mira a la derecha
+function carPiece() {
+  const p = piece(13000, D, EW), L = p.L, W = p.W;
+  const body = [[-78, -14], [-80, -34], [-70, -44], [-48, -48], [-32, -74], [-8, -80], [18, -78], [38, -50], [66, -44], [78, -34], [80, -14]];
+  for (const [q, col] of [[[[-34, -84], [-34, -106], [2, -106], [2, -84]], WOOD], [[[5, -84], [5, -99], [25, -99], [25, -84]], SHUT], [[[-28, -107], [-28, -119], [-4, -119], [-4, -107]], ROOF]]) { W(q, PAPER, 1, { j: .5, over: true }); W(q, col, .85, { j: 1 }); L([...q, q[0]], { w: 2.8, over: 1 }); const x = (q[0][0] + q[2][0]) / 2; L([[x - 4, q[1][1]], [x - 3, q[1][1] - 5], [x + 3, q[1][1] - 5], [x + 4, q[1][1]]], { w: 2.2, over: 0 }); }
+  W(body, PAPER, 1, { j: .6, over: true }); W(body, RED, .78, { j: 1.2 }); W([[-79, -26], [80, -26], [80, -14], [-78, -14]], RED, .4, { j: 1.5, edge: 0 });
+  for (const q of [[[-41, -50], [-27, -70], [-9, -74], [-9, -50]], [[-3, -50], [-3, -74], [15, -72], [29, -50]]]) { W(q, PAPER, 1, { j: .4, over: true }); W(q, GLASS, .5, { j: 1 }); L([...q, q[0]], { w: 2.6, over: 1 }); }
+  L([...body, body[0]], { ...S, w: 3.8, over: 1 }); L([[-34, -84], [27, -84]], { w: 3 }); L([[-28, -84], [-26, -77]], { w: 2.2, over: 0 }); L([[21, -84], [19, -78]], { w: 2.2, over: 0 });
+  L([[-6, -50], [-6, -18]], { w: 2.4, col: MID }); L([[32, -48], [34, -18]], { w: 2.4, col: MID }); L([[2, -40], [11, -40]], { w: 2.6 }); L([[-84, -15], [84, -15]], { w: 3.4 });
+  W(circ(71, -33, 5.5, 10, 1), SUN, .9, { j: .4 }); L(circ(71, -33, 5.5, 10), { ...S, w: 2.4, over: 0 });
+  return p;
+}
+function tyrePiece() { const p = piece(13100, D, EW); p.W(circ(0, 0, 14.5, 14, 1), PAPER, 1, { j: .3, over: true }); p.W(circ(0, 0, 14.5, 14, 1), hex('#4a4046'), .8, { j: .8 }); p.L(circ(0, 0, 14.5), { ...S, w: 3.2, over: 0 }); p.W(circ(0, 0, 6.5, 10, 1), CLOTH, 1, { j: .3, over: true }); p.L(circ(0, 0, 6.5, 12), { ...S, w: 2.2, over: 0 }); p.L([[-5, 0], [5, 0]], { w: 2, over: 0 }); p.L([[0, -5], [0, 5]], { w: 2, over: 0 }); return p; }
+function cloudPiece(seed, w) {
+  const p = piece(seed, D, EW), k = w / 100, q = [[-50, 10], [-54, -4], [-38, -14], [-30, -28], [-8, -34], [6, -24], [22, -30], [38, -18], [40, -6], [54, 0], [48, 11]].map(([x, y]) => [x * k, y * k]);
+  p.W(q, PAPER, .95, { j: 2, over: true }); p.W(q, hex('#cfe0e4'), .3, { j: 3, edge: .1 }); p.W([[-48, 10], [-30, 0], [10, 2], [50, 0], [48, 11]].map(([x, y]) => [x * k, y * k]), hex('#a9c6d2'), .3, { j: 3, edge: 0 });
+  p.L([...q, q[0]], { ...S, w: 3, col: MID, over: 1 }); return p;
+}
+function tuftPiece(seed) { const p = piece(seed, D, EW), r = rng(seed); for (let i = 0; i < 7; i++) { const x = (i - 3) * 3.4, tx = (i - 3) * 8 + r() * 4, h = 26 + r() * 14; p.L([[x, 0], [lerp(x, tx, .4), -h * .55], [tx, -h]], { ...S, w: 2.2, col: OLIVED, over: 0 }); p.W(blob(tx, -h - 3, 3.6, 8), hex('#8f7fb8'), .85, { j: .8 }); } return p; }
+
+export function buildHotel() {
   const land = piece(12000, D, EW), sky = piece(12020, D, EW), pool = piece(12040, D, EW), rays = piece(12060, D, EW), gull = piece(12070, D, EW), R = rng(12001);
   // la sierra, en dos planos
   const r1 = [[60, 300], [130, 236], [190, 252], [262, 168], [318, 190], [372, 136], [440, 178], [508, 146], [560, 186], [640, 126], [702, 178], [760, 160], [836, 226], [940, 290]];
@@ -90,48 +108,52 @@ export function buildPromo() {
   const float = piece(12300, D, EW), sh = piece(12320, D, EW); sh.W(blob(2, 12, 40, 12), POOLD, .5, { j: 2, edge: 0 }); float.W(HP, CLOTH, 1, { j: .5, over: true }); float.W(HP, RED, .82, { j: 1 }); float.L(HP, { ...S, w: 3.4, over: 1 }); float.L([[-22, -6], [-17, -10], [-10, -11]], { ...S, w: 3, col: CLOTH, light: true, over: 0 });
   const house = housePiece(), cyps = [[214, 398, 150], [790, 398, 132], [182, 402, 112]].map(([x, y, h], i) => ({ x, y, p: cypress(12400 + i * 50, h), ph: i * 1.9 }));
   const trees = [[150, 566, 1], [850, 566, -1]].map(([x, y, s], i) => ({ x, y, ph: i * 2.2, ...olive(12600 + i * 200, s) }));
-  // ---- la tela: una caja plana (X0–X1 × Y0–Y1) que cada fotograma se deforma con cloth()
-  const X0 = 206, X1 = 794, Y0 = 414, Y1 = 502, border = piece(12900, D, EW), stitch = piece(12920, D, EW);
-  const side = (a, b, n) => [...Array(n + 1)].map((_, i) => [lerp(a[0], b[0], i / n), lerp(a[1], b[1], i / n)]);
-  const cloth = (x, y, t) => {
-    const u = (x - X0) / (X1 - X0), v = (y - Y0) / (Y1 - Y0), w = TAU * 4 * t / LOOP, e = .35 + .65 * Math.sin(Math.PI * Math.min(1, Math.max(0, u)));
-    return [x + 3.2 * v * Math.sin(TAU * 3 * t / LOOP + u * 3), y + 18 * 4 * u * (1 - u) - 9 + e * (2 + 3.6 * v) * Math.sin(w - u * 8.5) + e * 1.6 * Math.sin(TAU * 7 * t / LOOP - u * 15)];
-  };
-  const outline = [...side([X0, Y0], [X1, Y0], 40), ...side([X1, Y0], [X1, Y1], 6), ...side([X1, Y1], [X0, Y1], 40), ...side([X0, Y1], [X0, Y0], 6)];
-  for (const [a, b] of [[[X0, Y0], [X1, Y0]], [[X1, Y0], [X1, Y1]], [[X1, Y1], [X0, Y1]], [[X0, Y1], [X0, Y0]]]) border.L(side(a, b, 24), { w: 4, over: 2 });
-  for (const y of [Y0 + 9, Y1 - 9]) border.L(side([X0 + 8, y], [X1 - 8, y], 30), { w: 2.6, col: mix3(RED, INK, .1), over: 0 });
-  const m = document.createElement('canvas').getContext('2d'); m.font = FONT; const LS = 1.5, width = m.measureText(CODE).width + LS * (CODE.length - 1), fit = Math.min(1, (X1 - X0 - 44) / width);
-  const letters = [...CODE].map((ch, i) => ({ ch, x: (X0 + X1) / 2 - width * fit / 2 + (m.measureText(CODE.slice(0, i)).width + LS * i + m.measureText(ch).width / 2) * fit }));
-  const path = (c, q) => { c.beginPath(); q.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); };
-  function drawCloth(c, t, zk) {
-    // las cuerdas, del tronco a las esquinas
-    c.globalCompositeOperation = 'multiply'; c.strokeStyle = rgba(INK, .9); c.lineWidth = 3 * zk; c.lineCap = 'round';
-    for (const [tx, cx] of [[158, X0], [842, X1]]) for (const [ty, cy] of [[400, Y0], [500, Y1]]) { const q = cloth(cx, cy, t); c.beginPath(); c.moveTo(tx, ty); c.quadraticCurveTo((tx + q[0]) / 2, (ty + q[1]) / 2 + 4, q[0], q[1]); c.stroke(); }
-    c.globalCompositeOperation = 'source-over'; c.fillStyle = rgba(CLOTH, .985); path(c, outline.map(p => cloth(p[0], p[1], t))); c.closePath(); c.fill();
-    // la sombra de los pliegues, a la aguada: donde la tela baja
-    c.save(); c.clip(); c.globalCompositeOperation = 'multiply';
-    for (let i = 0; i < 48; i++) { const a = lerp(X0, X1, i / 48), b = lerp(X0, X1, (i + 1) / 48) + .6, u = i / 48, s = Math.cos(TAU * 4 * t / LOOP - u * 8.5), k = Math.max(0, s) * .3; if (k < .01) continue; c.fillStyle = rgba(hex('#d8c08e'), k); path(c, [cloth(a, Y0 - 4, t), cloth(b, Y0 - 4, t), cloth(b, Y1 + 4, t), cloth(a, Y1 + 4, t)]); c.fill(); }
-    c.restore();
-    c.globalCompositeOperation = 'multiply'; c.lineCap = 'round';
-    for (const s of border.ink) { const st = s.st; c.strokeStyle = rgba(s.col, st.alpha); for (let i = 1; i < st.P.length; i++) { const a = cloth(st.P[i - 1][0], st.P[i - 1][1], t), b = cloth(st.P[i][0], st.P[i][1], t); c.lineWidth = st.W[i] * zk; c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); } }
-    // el código, letra a letra sobre la tela
-    c.fillStyle = rgba(INK, .95); c.font = FONT; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; const yb = (Y0 + Y1) / 2 + 19 * fit;
-    for (const l of letters) { const p = cloth(l.x, yb, t), a = cloth(l.x - 12, yb, t), b = cloth(l.x + 12, yb, t); c.save(); c.translate(p[0], p[1]); c.rotate(Math.atan2(b[1] - a[1], b[0] - a[0])); c.scale(fit, fit); c.fillText(l.ch, 0, 0); c.restore(); }
-  }
-
+  // ---- lo que pasa y lo que se mueve
+  const car = carPiece(), tyre = tyrePiece(), puff = piece(13200, D, EW), clouds = [[13300, 128, 78, 0], [13340, 88, 44, 330]].map(([sd, w, y, x]) => ({ p: cloudPiece(sd, w), y, x }));
+  puff.W([[18, 12], [0, 0], [-18, 10], [-10, 26], [8, 24]], CLOTH, .8, { j: 2, over: true }); puff.L([[18, 12], [0, 0], [-18, 10], [-10, 26], [8, 24], [18, 12]], { ...S, w: 2.8, col: MID, over: 1 });
+  const tufts = [[226, 512], [262, 520], [738, 520], [776, 511], [402, 526], [598, 526], [206, 622], [800, 624]].map(([x, y], i) => ({ x, y, ph: i * 1.3, p: tuftPiece(13400 + i * 20) }));
+  const leaf = [0, 1].map(i => { const p = piece(13600 + i * 9, D, EW); p.W([[-8, 0], [0, -4], [8, 0], [0, 4]], i ? OLIVED : OLIVE, .95, { j: .5 }); p.L([[-8, 0], [0, -4], [8, 0], [0, 4], [-8, 0]], { ...S, w: 2, over: 0 }); return p; });
+  const leaves = [...Array(14)].map((_, i) => ({ side: i % 2, x: (R() - .5) * 90, y: 300 + R() * 50, vx: 120 + R() * 130, vy: 170 + R() * 70, per: 2 + (i % 3 === 0), ph: R(), a: R() * TAU }));
+  const jets = [[322, 74], [678, -74]].map(([x, dx], i) => ({ x, dx, ph: i * .4 }));
+  const ring = (c, x, y, r, a) => { c.globalCompositeOperation = 'source-over'; c.strokeStyle = rgba([236, 250, 248], a); c.lineWidth = 2; c.beginPath(); c.ellipse(x, y, r, r * .32, 0, 0, TAU); c.stroke(); };
   const at = (c, x, y, f) => { c.save(); c.translate(x, y); f(); c.restore(); };
   const draw = (c, t, zk) => {
+    const U = t / LOOP;
     c.save(); c.lineCap = 'round'; c.lineJoin = 'round';
-    drawPiece(c, sky, zk); at(c, 770, 74, () => { c.rotate(.2 * cyc(t, 2)); c.scale(1 + .05 * cyc(t, 3), 1 + .05 * cyc(t, 3)); drawPiece(c, rays, zk); });
-    for (const [x, y, k, ph] of [[300, 92, 1, 0], [420, 62, 2, 2], [560, 88, 1, 4]]) at(c, x + 16 * cyc(t, 1, ph), y + 5 * cyc(t, k, ph), () => { c.scale(1, 1 + .28 * cyc(t, 6, ph)); drawPiece(c, gull, zk); });
+    drawPiece(c, sky, zk); at(c, 770, 74, () => { c.rotate(TAU / 10 * 2 * U); c.scale(1 + .1 * cyc(t, 4), 1 + .1 * cyc(t, 4)); drawPiece(c, rays, zk); });
+    clouds.forEach((q, n) => { const P = 560 - n * 60; for (let i = -1; i < 3; i++) at(c, i * P + mod(q.x + P * U, P), q.y + 3 * cyc(t, 2, n * 2), () => drawPiece(c, q.p, zk)); });
+    // una bandada que cruza de derecha a izquierda, aleteando
+    for (const [dx, dy, ph] of [[0, 0, 0], [44, -18, 1.1], [52, 20, 2.3], [98, -34, 3.1], [108, 34, 4.4]]) at(c, 1040 - 1240 * mod(U + .55, 1) + dx, 128 + dy * .7 + 16 * cyc(t, 2, dx * .01) , () => { c.scale(1.05, .8 + .6 * cyc(t, 22, ph)); drawPiece(c, gull, zk); });
     drawPiece(c, land, zk);
-    for (const q of cyps) at(c, q.x, q.y, () => { c.transform(1, 0, .022 * cyc(t, 3, q.ph), 1, 0, 0); drawPiece(c, q.p, zk); });
-    drawPiece(c, house, zk); drawPiece(c, pool, zk);
-    for (const w of waves) at(c, w.x + 7 * cyc(t, w.k, w.ph), w.y + 1.6 * cyc(t, w.k + 1, w.ph), () => drawPiece(c, w.p, zk, 1, 1, .72 + .28 * cyc(t, w.k + 2, w.ph)));
-    at(c, 560 + 46 * cyc(t, 1), 614 + 5 * cyc(t, 2, 1), () => { drawPiece(c, sh, zk); c.translate(0, 1.8 * cyc(t, 5)); c.rotate(.09 * cyc(t, 2, .6)); drawPiece(c, float, zk); });
+    for (const q of cyps) at(c, q.x, q.y, () => { c.transform(1, 0, .075 * cyc(t, 4, q.ph) + .03 * cyc(t, 7, q.ph), 1, 0, 0); drawPiece(c, q.p, zk); });
+    // el humo de la chimenea: sube, crece y se lo lleva el aire
+    for (let i = 0; i < 5; i++) { const u = mod(U * 4 + i / 5, 1); at(c, 601 + 74 * u * u + 6 * Math.sin(u * 7), 184 - 82 * u, () => { c.scale(.32 + .75 * u, .32 + .75 * u); drawPiece(c, puff, zk, 1, 1, Math.min(1, u * 6) * (1 - u) ** .8); }); }
+    drawPiece(c, house, zk);
+    // el coche, que cruza por el camino, botando y levantando polvo
+    at(c, -130 + 1260 * mod(U + .3, 1), 484, () => {
+      for (let i = 0; i < 4; i++) { const u = mod(U * 14 + i / 4, 1); at(c, -88 - 62 * u, -22 - 20 * u, () => { c.scale(.3 + .6 * u, .3 + .6 * u); drawPiece(c, puff, zk, 1, 1, Math.sin(Math.PI * u)); }); }
+      c.globalCompositeOperation = 'multiply'; c.fillStyle = rgba(SHADE, .4); c.beginPath(); c.ellipse(0, 1, 88, 7, 0, 0, TAU); c.fill();
+      at(c, 0, 2 * cyc(t, 26) + 1.2 * cyc(t, 17, 1), () => { c.rotate(.014 * cyc(t, 15)); drawPiece(c, car, zk); });
+      for (const x of [-46, 46]) at(c, x, -14, () => { c.rotate(TAU * 14 * U); drawPiece(c, tyre, zk); });
+    });
+    drawPiece(c, pool, zk);
+    for (const w of waves) at(c, w.x + 20 * cyc(t, w.k, w.ph), w.y + 3 * cyc(t, w.k + 1, w.ph), () => drawPiece(c, w.p, zk, 1, 1, .6 + .4 * cyc(t, w.k + 2, w.ph)));
+    // dos chorros desde el bordillo del fondo, hacia el centro: gotas que corren por la parábola y ondas donde caen
+    for (const j of jets) {
+      const pt = u => [j.x + j.dx * u, 548 - 4 * 46 * u * (1 - u) + 46 * u];
+      for (let i = 0; i < 3; i++) { const u = mod(U * 9 + i / 3 + j.ph, 1); ring(c, j.x + j.dx, 596, 6 + 34 * u, .95 * (1 - u)); }
+      c.globalCompositeOperation = 'source-over'; c.lineCap = 'round';
+      for (const [w, col, a] of [[7, POOLD, .75], [3.6, [240, 251, 250], .95]]) { c.strokeStyle = rgba(col, a); c.lineWidth = w; for (let i = 0; i < 9; i++) { const u = mod(U * 18 + i / 9 + j.ph, 1), v = Math.min(1, u + .075), p = pt(u), q = pt(v); c.beginPath(); c.moveTo(p[0], p[1]); c.lineTo(q[0], q[1]); c.stroke(); } }
+      c.fillStyle = rgba([240, 251, 250], .95); for (let i = 0; i < 5; i++) { const u = mod(U * 16 + i / 5 + j.ph, 1), d = (i - 2) * 9; c.beginPath(); c.arc(j.x + j.dx + d * u * 1.6, 594 - 60 * u * (1 - u), 2.2, 0, TAU); c.fill(); }
+    }
+    const fx = 500 + 170 * cyc(t, 1), fy = 616 + 7 * cyc(t, 2, 1);
+    for (let i = 0; i < 2; i++) { const u = mod(U * 6 + i / 2, 1); ring(c, fx, fy + 12, 34 + 26 * u, .8 * (1 - u)); }
+    at(c, fx, fy, () => { drawPiece(c, sh, zk); c.translate(0, 3 * cyc(t, 7)); c.rotate(.2 * cyc(t, 3, .6)); drawPiece(c, float, zk); });
+    for (const q of tufts) at(c, q.x, q.y, () => { c.transform(1, 0, .2 * cyc(t, 4, q.ph) + .08 * cyc(t, 9, q.ph), 1, 0, 0); drawPiece(c, q.p, zk); });
     for (const q of trees) at(c, q.x, q.y, () => drawPiece(c, q.t, zk));
-    drawCloth(c, t, zk);
-    for (const q of trees) at(c, q.x, q.y - 200, () => { c.rotate(.02 * cyc(t, 3, q.ph) + .009 * cyc(t, 5, q.ph)); c.translate(0, 200); drawPiece(c, q.k, zk); });
+    for (const q of trees) at(c, q.x, q.y - 200, () => { const g = .06 * cyc(t, 4, q.ph) + .025 * cyc(t, 7, q.ph); c.rotate(g); c.scale(1 + .025 * cyc(t, 5, q.ph), 1 - .025 * cyc(t, 5, q.ph)); c.translate(0, 200); drawPiece(c, q.k, zk); });
+    // hojas que se sueltan y se van con el aire
+    for (const [i, l] of leaves.entries()) { const u = mod(U * l.per + l.ph, 1), x0 = l.side ? 850 : 150; at(c, x0 + l.x + (l.side ? -1 : 1) * l.vx * u + 16 * Math.sin(u * 9 + l.a), l.y + l.vy * u + 10 * Math.sin(u * 12 + l.a), () => { c.rotate(l.a + u * 9); c.scale(1, .5 + .5 * Math.abs(Math.sin(u * 14))); drawPiece(c, leaf[i % 2], zk, 1, 1, Math.min(1, u * 8, (1 - u) * 5)); }); }
     c.restore();
   };
   return { draw };
