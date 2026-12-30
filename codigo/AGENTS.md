@@ -29,6 +29,7 @@
 - 30 de diciembre de 2026: con «No podré asistir» el formulario deja **solo nombre y asistencia** (el resto se oculta y no se envía). **La salida del autobús hacia Palma es a las 03:30** (ya no a las 03:00). El texto bajo «Tiempo previsto» va al mismo tamaño que el de debajo de «Alojamiento». **En «Alojamiento» solo queda el Hotel Rural S'Olivaret** (código promocional BODAJAUMEMARINA) y el botón de Booking; Jaime quitó los otros tres. Las preguntas frecuentes son **ocho** (fuera «¿Hará mucho calor?») y la segunda es la del código de vestimenta. **Todos los títulos de sección (`h2`) miden lo mismo que «Tiempo previsto»**, con una sola regla al final de `experience.css`: no volver a darles tamaños distintos. Confirmar antes del **1 de abril de 2027**.
 - 30 de diciembre de 2026 (2): «Alojamiento» lleva **solo la foto aérea de la finca** dada por Jaime (`public/assets/finca-olivaret.jpg`) y debajo el nombre del hotel y el código, en negrita. Se probó una escena animada en acuarela, con y sin pancarta, y Jaime la descartó: no volver a proponerla.
 - 30 de diciembre de 2026 (3): **el IBAN de `gift.iban` ya es el real**, dado por Jaime (dígitos de control comprobados). No cambiarlo salvo que lo pida.
+- 30 de diciembre de 2026 (4): al compartir el enlace sale **la foto original en blanco y negro, sin tono ni efectos** (`public/assets/marina-jaime-bn.jpg`, `tools/compartir.py`), con el título «Marina & Jaime» sin fecha (la fecha, solo en la descripción).
 
 # Prototype Instructions
 

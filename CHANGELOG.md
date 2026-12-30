@@ -9,6 +9,10 @@ Historial de todo lo que se ha ido haciendo en el proyecto, sesión a sesión. L
 
 Descartadas (2026-08-20, decisión explícita del usuario, no reabrir sin que lo pida): email de confirmación automático al invitado, cierre automático del formulario tras el 1 de mayo de 2027, botón de compartir por WhatsApp.
 
+## 2026-12-30 (22) (al compartir, la foto original)
+
+- Jaime: la foto de la vista previa "tiene que ser la original". Fuera el tono sepia y los lados fundidos: es la foto que ha pasado, en su blanco y negro, solo recortada a cuadrado (`marina-jaime-bn.jpg`, 642×642) para que las apps no corten la cabeza a Marina.
+
 ## 2026-12-30 (21) (título al compartir)
 
 - En la vista previa del enlace, el título es solo «Marina & Jaime»; la fecha queda en la descripción (salía dos veces). La pestaña del navegador sigue llevando la fecha.
