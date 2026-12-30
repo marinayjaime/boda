@@ -9,6 +9,10 @@ Historial de todo lo que se ha ido haciendo en el proyecto, sesión a sesión. L
 
 Descartadas (2026-08-20, decisión explícita del usuario, no reabrir sin que lo pida): email de confirmación automático al invitado, cierre automático del formulario tras el 1 de mayo de 2027, botón de compartir por WhatsApp.
 
+## 2026-12-30 (13) (confirmar antes del 1 de abril)
+
+- La fecha límite para confirmar pasa del 1 de mayo al **1 de abril de 2027** (solo aparece en las preguntas frecuentes).
+
 ## 2026-12-30 (12) (fuera «¿Hará mucho calor?»)
 
 - Se quita la pregunta «¿Hará mucho calor?». Quedan ocho.
