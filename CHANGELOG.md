@@ -9,6 +9,10 @@ Historial de todo lo que se ha ido haciendo en el proyecto, sesión a sesión. L
 
 Descartadas (2026-08-20, decisión explícita del usuario, no reabrir sin que lo pida): email de confirmación automático al invitado, cierre automático del formulario tras el 1 de mayo de 2027, botón de compartir por WhatsApp.
 
+## 2026-12-30 (11) (código de vestimenta)
+
+- «¿Cuál es el código de vestimenta?» pasa a ser la segunda pregunta, con la respuesta de Jaime: «El que queráis, no os vamos a juzgar.»
+
 ## 2026-12-30 (10) (dónde alojarse)
 
 - Respuesta de «¿Dónde puedo alojarme?», dada por Jaime: «Si venís de fuera de la isla y os queréis quedar algunos días más, os recomendaríamos algún alojamiento por el centro de Palma, ya que es lo más accesible para moveros. Escribidnos si necesitáis ayuda.» Ya no enlaza a la sección «Alojamiento».

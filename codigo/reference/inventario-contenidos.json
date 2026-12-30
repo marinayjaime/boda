@@ -82,6 +82,10 @@
       "answer": "La ceremonia empieza a las 17:00. Lo ideal es llegar alrededor de las 16:30."
     },
     {
+      "question": "¿Cuál es el código de vestimenta?",
+      "answer": "El que queráis, no os vamos a juzgar."
+    },
+    {
       "question": "¿Hay aparcamiento?",
       "answer": "Sí, hay aparcamiento disponible tanto en la Ermita como en la finca de S'Olivaret."
     },
@@ -96,10 +100,6 @@
     {
       "question": "¿Habrá transporte?",
       "answer": "Sí, organizaremos autobús que hace todo el trayecto: sale de la ceremonia en la Ermita de Portals hacia la finca en Alaró, y de vuelta a Palma al acabar la fiesta. Indícanoslo en el formulario de confirmación para saber cuántos autobuses necesitamos."
-    },
-    {
-      "question": "¿Cuál es el código de vestimenta?",
-      "answer": "Elegante de verano — tonos tierra y frescos bienvenidos. (Si vienes en bañador no te juzgaremos)."
     },
     {
       "question": "¿Hará mucho calor?",
