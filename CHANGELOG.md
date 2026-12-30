@@ -9,6 +9,10 @@ Historial de todo lo que se ha ido haciendo en el proyecto, sesión a sesión. L
 
 Descartadas (2026-08-20, decisión explícita del usuario, no reabrir sin que lo pida): email de confirmación automático al invitado, cierre automático del formulario tras el 1 de mayo de 2027, botón de compartir por WhatsApp.
 
+## 2026-12-30 (3) (texto nuevo bajo «Alojamiento»)
+
+- Texto dado por Jaime: «Para aquellos que venís de fuera y os queréis quedar algunos días más en la isla, os recomendamos algunos hoteles, tanto en el centro como cerca de la celebración de la boda.» (sustituye a «Alaró es un pueblo pequeño…»).
+
 ## 2026-12-30 (2) (autobús a Palma a las 03:30 y texto del tiempo más grande)
 
 - La **salida del autobús hacia Palma** pasa de las 03:00 a las **03:30**.
