@@ -9,6 +9,11 @@ Historial de todo lo que se ha ido haciendo en el proyecto, sesión a sesión. L
 
 Descartadas (2026-08-20, decisión explícita del usuario, no reabrir sin que lo pida): email de confirmación automático al invitado, cierre automático del formulario tras el 1 de mayo de 2027, botón de compartir por WhatsApp.
 
+## 2026-12-30 (5) (solo S'Olivaret en «Alojamiento»)
+
+- Fuera Casa Rural Ca'n Beia, Can Xim y El Nido de Alaró, por decisión de Jaime. Queda el Hotel Rural S'Olivaret y el botón de Booking. Las fotos siguen en `codigo/public/assets/`, sin usar.
+- La pregunta «¿Dónde puedo alojarme?» ya no habla de «algunas opciones cerca de Alaró»: «Tienes nuestra recomendación en la sección Alojamiento, un poco más arriba».
+
 ## 2026-12-30 (4) (código promocional del hotel)
 
 - El código promocional del Hotel Rural S'Olivaret es **BODAJAUMEMARINA** (antes ponía «Próximamente»).

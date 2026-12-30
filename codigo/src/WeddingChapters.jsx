@@ -69,8 +69,8 @@ export function VenueChapter({motion=true}){
   </li>)}</ol>
  </section>;
 }
-// Alojamiento: una lista corta y fina. A la izquierda el título, la nota y el enlace a Booking; a la derecha los cuatro
-// sitios, cada uno con su foto pequeña, una línea de texto y el enlace al mapa. La finca de la boda va la primera, en una
+// Alojamiento: una lista corta y fina. A la izquierda el título, la nota y el enlace a Booking; a la derecha los
+// sitios (desde el 30-12-2026, solo la finca), cada uno con su foto pequeña, una línea de texto y el enlace al mapa. La finca de la boda va la primera, en una
 // tarjeta un punto más clara, con su aviso. Todo a la vista: sin desplegables.
 export function StayExplorer(){
  return <section id="alojamiento" className="stays section" aria-labelledby="stay-title">

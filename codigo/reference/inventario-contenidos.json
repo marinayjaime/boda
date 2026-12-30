@@ -75,54 +75,6 @@
       ],
       "link": "https://www.google.com/maps/search/?api=1&query=Hotel+Rural+S%27Olivaret+%26+Spa+Alar%C3%B3+Mallorca",
       "badge": "Es la propia finca de la boda"
-    },
-    {
-      "name": "Casa Rural Ca'n Beia",
-      "image": {
-        "class": "stay-card__photo",
-        "src": "assets/stay-canbeia.jpg",
-        "alt": "Piscina de Casa Rural Ca'n Beia",
-        "width": "700",
-        "height": "365",
-        "loading": "lazy"
-      },
-      "paragraphs": [
-        "Molino de aceite del s. XIX en el propio pueblo de Alaró, con sauna y piscina de temporada."
-      ],
-      "link": "https://www.google.com/maps/search/?api=1&query=Casa+Rural+Ca%27n+Beia+Alar%C3%B3+Mallorca",
-      "badge": null
-    },
-    {
-      "name": "Can Xim · Turismo de Interior",
-      "image": {
-        "class": "stay-card__photo",
-        "src": "assets/stay-canxim.jpg",
-        "alt": "Habitación de Can Xim · Turismo de Interior",
-        "width": "700",
-        "height": "365",
-        "loading": "lazy"
-      },
-      "paragraphs": [
-        "En pleno pueblo de Alaró, con piscina y restaurante à la carte."
-      ],
-      "link": "https://www.google.com/maps/search/?api=1&query=Can+Xim+Turismo+de+Interior+Alar%C3%B3+Mallorca",
-      "badge": null
-    },
-    {
-      "name": "El Nido de Alaró",
-      "image": {
-        "class": "stay-card__photo",
-        "src": "assets/stay-elnido.jpg",
-        "alt": "Habitación de El Nido de Alaró",
-        "width": "700",
-        "height": "365",
-        "loading": "lazy"
-      },
-      "paragraphs": [
-        "Turismo de interior con piscina al aire libre, jardín y terraza, en el pueblo."
-      ],
-      "link": "https://www.google.com/maps/search/?api=1&query=El+Nido+de+Alar%C3%B3+Turismo+de+Interior+Mallorca",
-      "badge": null
     }
   ],
   "faq": [
@@ -140,7 +92,7 @@
     },
     {
       "question": "¿Dónde puedo alojarme?",
-      "answer": "Hemos recopilado algunas opciones cerca de Alaró en la sección Alojamiento , un poco más arriba."
+      "answer": "Tienes nuestra recomendación en la sección Alojamiento, un poco más arriba."
     },
     {
       "question": "¿Habrá transporte?",
