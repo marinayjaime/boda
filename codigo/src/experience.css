@@ -358,3 +358,6 @@ html.is-intro main>.cine-hero~*{opacity:0;transition:none}
  .stays-text>p{font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){.stays-thumb img,.stays-map svg{transition:none}}
+/* Con «No podré asistir» se ocultan (y se desactivan: ni se exigen ni se envían) todos los campos que van detrás. */
+.rsvp-rest{min-width:0;margin:0;padding:0;border:0}
+.rsvp-rest[hidden]{display:none}

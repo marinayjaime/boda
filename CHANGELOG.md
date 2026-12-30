@@ -9,6 +9,13 @@ Historial de todo lo que se ha ido haciendo en el proyecto, sesión a sesión. L
 
 Descartadas (2026-08-20, decisión explícita del usuario, no reabrir sin que lo pida): email de confirmación automático al invitado, cierre automático del formulario tras el 1 de mayo de 2027, botón de compartir por WhatsApp.
 
+## 2026-12-30 (con «No podré asistir», el formulario se queda en nombre y asistencia)
+
+Jaime: "en el formulario si marcas no podré asistir, desaparecen el resto de campos para rellenar".
+
+- Al marcar **«No podré asistir»** desaparecen acompañante, transporte, alergias, canción y mensaje: ni se exigen ni se envían (en la hoja quedan en blanco). Si se vuelve a «Sí, allí estaré», reaparecen con lo que ya se hubiera escrito.
+- El aviso tras enviar un «no» es «Tu respuesta se ha enviado. ¡Gracias por avisarnos!» (antes daba las gracias «por acompañarnos»).
+
 ## 2026-12-14 (14) (alojamiento rediseñado: título «Alojamiento» y lista compacta)
 
 Jaime: "esto de Despertar en Mallorca. lo cambiaría por Alojamiento. y haría un rediseño mejor. Ahora me parece muy tosco y demasiado grande, no sé, no es estiloso".
