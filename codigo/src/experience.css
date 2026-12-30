@@ -367,3 +367,5 @@ html.is-intro main>.cine-hero~*{opacity:0;transition:none}
 .weather .weather-note{font-size:inherit}
 /* La tarjeta de la finca lleva solo el nombre y el código: el texto, centrado respecto a la foto. */
 .stays-row{align-items:center}
+/* «canciones enviadas», más grande: acompaña a la cifra en vez de quedarse en letra pequeña. */
+.rsvp .rsvp-stats p{font-size:20px;line-height:1.3}

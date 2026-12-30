@@ -9,6 +9,10 @@ Historial de todo lo que se ha ido haciendo en el proyecto, sesión a sesión. L
 
 Descartadas (2026-08-20, decisión explícita del usuario, no reabrir sin que lo pida): email de confirmación automático al invitado, cierre automático del formulario tras el 1 de mayo de 2027, botón de compartir por WhatsApp.
 
+## 2026-12-30 (8) («canciones enviadas» más grande)
+
+- En el contador del formulario, «canciones enviadas» pasa a 20 px (antes 13 en ordenador y 10 en móvil).
+
 ## 2026-12-30 (7) (recomendación de Palma y tarjeta de la finca mínima)
 
 - Texto de «Alojamiento», dado por Jaime: «Para aquellos que venís de fuera y os queréis quedar algunos días más en la isla, os recomendamos quedaros en Palma. Aun así, la finca donde nos casamos nos ha facilitado un promocode por si queréis quedaros en la propia finca.».
