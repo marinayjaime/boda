@@ -9,6 +9,12 @@ Historial de todo lo que se ha ido haciendo en el proyecto, sesión a sesión. L
 
 Descartadas (2026-08-20, decisión explícita del usuario, no reabrir sin que lo pida): email de confirmación automático al invitado, cierre automático del formulario tras el 1 de mayo de 2027, botón de compartir por WhatsApp.
 
+## 2026-12-30 (2) (autobús a Palma a las 03:30 y texto del tiempo más grande)
+
+- La **salida del autobús hacia Palma** pasa de las 03:00 a las **03:30**.
+- El texto bajo «Tiempo previsto» va al **mismo tamaño que el de debajo de «Alojamiento»** (16 px; antes 12).
+- La tarjeta del formulario se ajusta a su contenido: con «No podré asistir» ya no queda un hueco vacío abajo.
+
 ## 2026-12-30 (con «No podré asistir», el formulario se queda en nombre y asistencia)
 
 Jaime: "en el formulario si marcas no podré asistir, desaparecen el resto de campos para rellenar".

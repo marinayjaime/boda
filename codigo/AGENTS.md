@@ -26,6 +26,7 @@
 - 14 de diciembre de 2026 (12): **la sección del IBAN (`Gift`) va justo después del formulario**, antes de las preguntas frecuentes (que cierran la página), no al final.
 - 14 de diciembre de 2026 (13): a Jaime tampoco le convenció el brochazo ("el efecto de pintura arrastrada"). **Decisión, a propuesta de Marina: sin efectos. La foto aparece, se queda quieta y baja de opacidad hasta desaparecer; después empieza la animación** (`photo()` en `trayecto-portals/film.js`, `INTRO` en `time.js`; la cabecera dura 38,25 s). Ya no existe `brochazo.js`. No volver a proponer transiciones elaboradas para la foto si no las piden.
 - 14 de diciembre de 2026 (14): la sección de alojamiento se titula **«Alojamiento»** y es una **lista compacta** (foto pequeña, nombre, una línea, enlace al mapa; la finca de la boda destacada en una tarjeta clara). A Jaime la versión anterior (foto enorme + desplegable numerado) le parecía "tosca y demasiado grande": **preferir piezas pequeñas y finas a las grandes**.
+- 30 de diciembre de 2026: con «No podré asistir» el formulario deja **solo nombre y asistencia** (el resto se oculta y no se envía). **La salida del autobús hacia Palma es a las 03:30** (ya no a las 03:00). El texto bajo «Tiempo previsto» va al mismo tamaño que el de debajo de «Alojamiento».
 
 # Prototype Instructions
 

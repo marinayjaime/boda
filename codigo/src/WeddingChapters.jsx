@@ -13,7 +13,7 @@ const MOMENTS=[
  {time:'17:00',date:'2027-07-03T17:00',kicker:'La ceremonia',title:ERMITA.name,place:ERMITA,img:'ermita',alt:'La Ermita de Portals dibujada a pluma y acuarela, entre pinos.'},
  {time:'18:00',date:'2027-07-03T18:00',kicker:'El autobús',title:'Salida desde Portals',img:'bus',loop:true,alt:'Un autobús dibujado a pluma y acuarela recorre la costa; por el mar pasan veleros y saltan delfines.'},
  {time:'18:45',date:'2027-07-03T18:45',kicker:'La celebración',title:`Llegada a ${FINCA.name}`,place:FINCA,img:'finca',heart:true,alt:"La Finca S'Olivaret dibujada a pluma y acuarela, entre olivos."},
- {time:'03:00',date:'2027-07-04T03:00',kicker:'El autobús',title:'Salida hacia Palma',img:'noche',loop:true,alt:'El autobús, de noche y con las ventanas encendidas, vuelve por la costa; en el mar duermen los veleros y se refleja la luna.'}
+ {time:'03:30',date:'2027-07-04T03:30',kicker:'El autobús',title:'Salida hacia Palma',img:'noche',loop:true,alt:'El autobús, de noche y con las ventanas encendidas, vuelve por la costa; en el mar duermen los veleros y se refleja la luna.'}
 ];
 // un tramo de la línea, con el pulso de la mano (cada tramo, el suyo)
 const wobble=seed=>{let d='M8 0';for(let i=1;i<=10;i++){const y=i*40,x=8+Math.sin(seed*7.3+i*1.9)*1.5+Math.sin(seed*3.1+i*.7)*1.1;d+=` Q${(8+Math.sin(seed*5.7+i*2.6)*2.2).toFixed(1)} ${y-20} ${x.toFixed(1)} ${y}`;}return d;};

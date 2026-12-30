@@ -361,3 +361,7 @@ html.is-intro main>.cine-hero~*{opacity:0;transition:none}
 /* Con «No podré asistir» se ocultan (y se desactivan: ni se exigen ni se envían) todos los campos que van detrás. */
 .rsvp-rest{min-width:0;margin:0;padding:0;border:0}
 .rsvp-rest[hidden]{display:none}
+/* La tarjeta mide lo que mide el formulario: al plegarse no queda papel vacío debajo. */
+.rsvp-right{align-self:start}
+/* El texto bajo «Tiempo previsto», al mismo tamaño que el de debajo de «Alojamiento» (.stays-head>p, el tamaño base). */
+.weather .weather-note{font-size:inherit}

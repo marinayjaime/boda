@@ -2,7 +2,7 @@
 // Caja de 1000×750, bucle de LOOP segundos sin costura: todo lo que se mueve lo hace un número entero de veces por
 // bucle. El autobús va por la carretera de la costa (las ruedas giran, la carrocería se mece) y el paisaje pasa:
 //  · de día (18:00, salida desde Portals): veleros navegando y delfines saltando, pinos en la orilla, el sol;
-//  · de noche (03:00, vuelta a Palma): solo veleros dormidos, fondeados, y la luna reflejada en el mar.
+//  · de noche (03:30, vuelta a Palma): solo veleros dormidos, fondeados, y la luna reflejada en el mar.
 // Se dibuja por capas, de atrás adelante; la chapa del autobús es gouache (tapa lo que pasa por detrás).
 import { rng, hex, mix3, lerp, rgba, n2, TAU, INK, PAPER } from './engine.js';
 import { piece, drawPiece, boatPieces, dolphinPiece, drawJump, SEA_INK } from './mar.js';

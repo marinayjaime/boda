@@ -47,7 +47,7 @@ ffmpeg -nostdin -y -loglevel error -i "$P/out/sitio_27.0.jpg" -vf "crop=1200:900
 #    saliendo de allí).
 node core/render/still.mjs "$P" 31.0 --q "panel=1&notext=1&escena=ermita" --size 1200x1200 --prefix "ermita_" --out "$P/out"
 ffmpeg -nostdin -y -loglevel error -i "$P/out/ermita_31.0.jpg" -vf "crop=1200:900:0:150" -q:v 3 "$WEB/ermita.jpg"
-#    ?escena=bus (18:00, el autobús por la costa: pasan veleros y saltan delfines) y ?escena=noche (03:00, la vuelta:
+#    ?escena=bus (18:00, el autobús por la costa: pasan veleros y saltan delfines) y ?escena=noche (03:30, la vuelta:
 #    veleros dormidos y la luna reflejada en el mar): vídeos en bucle sin costura de 12 s (escenas.js), con su primer
 #    fotograma como imagen fija (póster, y lo que se ve sin movimiento).
 for e in bus noche; do
